@@ -3,6 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from itertools import combinations
 from pathlib import Path
+from types import SimpleNamespace
 import json
 import sys
 import tempfile
@@ -102,6 +103,56 @@ class CostCriticalSolverTest(unittest.TestCase):
 
 
 class BudgetStudyTest(unittest.TestCase):
+    def test_preflight_checks_output_filesystem_before_creating_directories(self):
+        spec = study.default_spec()
+        required = spec['execution']['min_free_disk_gib'] + 4.
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp).resolve()
+            output = parent / 'new_parent' / 'run'
+            for free_gib in (required - 1., required + 1.):
+                with self.subTest(free_gib=free_gib), \
+                        patch.object(study, 'read_library', return_value=({}, {})), \
+                        patch.object(study.core, 'available_ram', return_value=100.), \
+                        patch.object(study.shutil, 'disk_usage',
+                                     return_value=SimpleNamespace(free=free_gib * 2**30)) as usage, \
+                        patch.object(Path, 'mkdir', side_effect=RuntimeError('preflight passed')) as mkdir:
+                    expected = 'preflight failed' if free_gib < required else 'preflight passed'
+                    with self.assertRaisesRegex(RuntimeError, expected):
+                        study.execute(spec, parent / 'library', output, False,
+                                      plan_fn=lambda *_: {})
+                    usage.assert_called_once_with(parent)
+                    self.assertEqual(mkdir.call_count, int(free_gib >= required))
+                self.assertFalse(output.parent.exists())
+
+    def test_preflight_resolves_output_symlink_to_storage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp).resolve()
+            storage = parent / 'storage'
+            storage.mkdir()
+            link = parent / 'alias'
+            link.symlink_to(storage, target_is_directory=True)
+            with patch.object(study, 'read_library', return_value=({}, {})), \
+                    patch.object(study.core, 'available_ram', return_value=100.), \
+                    patch.object(study.shutil, 'disk_usage',
+                                 return_value=SimpleNamespace(free=0)) as usage:
+                with self.assertRaisesRegex(RuntimeError, 'preflight failed'):
+                    study.execute(study.default_spec(), parent / 'library', link / 'new' / 'run',
+                                  False, plan_fn=lambda *_: {})
+                usage.assert_called_once_with(storage)
+            self.assertFalse((storage / 'new').exists())
+
+    def test_existing_output_is_preserved_before_preflight(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sentinel = root / 'keep.txt'
+            sentinel.write_text('existing result')
+            with patch.object(study.shutil, 'disk_usage') as usage:
+                with self.assertRaises(FileExistsError):
+                    study.execute(study.default_spec(), root / 'library', root, False,
+                                  plan_fn=lambda *_: {})
+                usage.assert_not_called()
+            self.assertEqual(sentinel.read_text(), 'existing result')
+
     def test_config_and_predeclared_count(self):
         spec = study.default_spec()
         path = study.BASE / 'configs/library_lowk_cost_20261124.json'

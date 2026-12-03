@@ -1,5 +1,10 @@
 # 3D LiDAR Optimal Deployment
 
+**진행 스냅샷 (2026-12-03 11:25 KST):** TR-C 후보 생성·최종 선택 비교는
+**3,881/7,360개 완료(52.73%)**, 두 CPU 작업 실행 중이었습니다. 이는 작업 완료율이지
+성능이나 최종 검증 결과가 아닙니다. [연구 인덱스](docs/research/README.md)에서
+진행 중인 실험과 별도 완료된 [영종 4개 교차로 파일럿](data/public/yeongjong_20261202/README.md)을 구분합니다.
+
 **연구 질문 (2026-11-18 방향 정리):** A: 전체 topology 배치 library와 B: 구성 요소·연결부
 배치 library를 새 도로에 전이·조합하여, 처음부터 계산하는 것보다 적은 비용으로 좋은 배치를
 구할 수 있는가? 이후 대형 도로망의 전역 센서 배분·목표 coverage 필요 대수와 제약부 재최적화로 확장합니다.
@@ -16,18 +21,271 @@ K별 최대 union coverage의 문제 정의, 최고 feasible 배치 보존, 상�
 판정을 고정했습니다. 두 트랙은 공통 형식을 사용하며 source 생성과 새 지도 전이 실험은 구분합니다.
 
 **2026-11-27 통합 정리:** [실험환경·계산 수식·A/B 알고리즘·전체 이력·TR-C 준비도](RESEARCH_STATUS_20261127.md).
-현재는 library 재사용의 개발용 제약부 비교와 결과 검수까지 완료한 단계입니다. 미사용 도로 평가,
-통제된 품질/시간 비교·구축비 상각, 임의 도로망의 필요 센서 수 검증은 남아 있습니다.
-아래 날짜별 기록의 과거 '현재 방향'은 당시 상태이며, 최신 범위는 이 통합 문서를 먼저 봅니다.
+이 문서는 11월 27일의 통합 기록입니다. 이후 고정 설정의 미사용 synthetic geometry 평가와
+12월 2일 검수를 완료했습니다. 최신 환경·수식·수치·검증 한계는
+[최신 검수 보고서](docs/research/RESERVED_AUDIT_20261202.md)와 바로 아래 절을 먼저 봅니다.
+통제된 품질/시간 비교·구축비 상각, 실도로 및 임의 도로망의 필요 센서 수 검증은 남아 있습니다.
 
 **GitHub에서 읽는 순서와 결과:** [연구 인덱스 및 versioned 요약 CSV](docs/research/README.md).
 최신 검수 결과의 작은 표와 provenance는 저장소에 포함했습니다. `results/`의 원본 pose/mask,
 대용량 로그·3D 자료는 여전히 제외되며, 아래 해당 경로 링크는 로컬 결과용입니다.
 
-## Library 이점 원인 분리: 고정 Q 실험 추가 (2026-11-27)
+## TR-C 후속 비교와 영종하늘도시 공개지도 사례 (2026-12-02)
+
+[비교 프로토콜](docs/research/TRC_COMPARISON_PROTOCOL.md)과
+영문 논문 초안을 작성했습니다. 초안의 성능표는 아래 완료된
+미사용 synthetic geometry 평가와 별도 영종 공개지도 파일럿에 근거합니다. 동일 시간 비교와 현장 검증은 **TBD**입니다.
+편집 가능한 LaTeX 원고와 빌드·제출 파일 안내도 준비했습니다. Elsevier review 형식의
+수식·표·BibTeX·별도 Highlights·커버레터 초안이며, 저자 정보와 미완료 연구는 TBD로 유지합니다.
+
+- `trc_comparison.py`: library / geometry-union / random 후보에 동일한
+  GREEDY+제약 보정·교환 탐색 및 MILP를 교차 적용합니다. 전체 후보의 순수 GREEDY,
+  GREEDY+보정·교환, 제한시간 MILP와 독립적인 장시간 reference도 포함합니다.
+- 각 K/방법은 fresh process에서 geometry·후보 생성·visibility·선택 시간을 계측합니다.
+  기본 online soft budget은 60초, reference solver는 1,800초입니다. 해당 시각까지 관측한
+  feasible 해만 quality-time에 반영하고, 미달/실패를 0점이나 시간 내 성공으로 바꾸지 않습니다.
+- 같은 품질 도달 시간과 source 구축비의 상각을 별도로 저장합니다. 과거 source worker 시간 합은
+  비용 대용값이며, 통제된 새 구축 시간이나 실제 시설 견적이 아닙니다.
+- `trc_realroad.py`: 실도로 mesh/설치 후보/중요구역/비용 입력 검증과 비라이브러리 기준선,
+  구간별 coverage·비용/중요구역 요구·필요 K의 인증 구간 계산을 제공합니다.
+  이 범용 경로에는 라이브러리 전이가 없습니다. 임의 도로망 자동 분해도 구현하지 않았습니다.
+- 별도 [영종 공개지도 파일럿](data/public/yeongjong_20261202/README.md): 네 교차로에서 센서 두 대,
+  기존 가로등만 쓰는 경우와 신규 지주를 최대 하나 허용하는 경우를 비교했습니다.
+  중산초교 앞은 기하 후보 대비 라이브러리 후보에서 접근로 관측 76.0% → 78.5%, 최장 연속
+  미관측 거리 26m → 16m였습니다. 네 곳 모두 신규 지주를 허용해도 전체 후보 최적값이
+  올라가지 않았습니다. 이는 공개지도·가정한 높이·제한된 후보에서의 결과입니다.
+  [32행 원자료](data/public/yeongjong_20261202/decision_pilot_v1/decisions.csv) · [학교 앞 배치도](data/public/yeongjong_20261202/decision_pilot_v1/yeongjong_school.pdf).
+
+**정식 개발 비교 첫 실행 기록:** 2026-12-02 **10:20:03 KST**에 **7,360 jobs**
+(온라인 7,176 + reference 184)를 백그라운드로 시작했습니다. 실행 root는
+`/mnt/hdd/hj_ws_results/trc_factorial_development_20261202/`이며, 시작 확인 시 상태는
+`running`입니다. 설정 시간 합 약 **211.6시간**은 소요 시간 예측이나 전체 hard timeout이 아닙니다.
+기존 개발 geometry의 정식 비교이지, 미사용 지도 또는 영종 실도로 검증은 아닙니다.
+실제 설정·명령·자동 검산 범위는 [정식 실행 기록](docs/research/TRC_FORMAL_VALIDATION_20261202.md)에
+정리했습니다. 기존 결과는 보존하고, 동결 source로 실행하며 중간 성능 로그로 방법을 조정하지 않습니다.
+
+**12월 2일 중단 확인:** 11:07:09 KST에 **27/7,360 완료 후 `failed`**로 종료했습니다.
+28번째 작업 `job_00027`의 오류는 `Feasibility replay mismatch`이며 이 이전 실행의 worker는 종료됐습니다.
+이후 원래 동결 코드와 동일 후보로 실제 실패 조건을 재현하여, 비용 합산 순서에 따른
+`5.198938999999999` 대 `5.198939` 차이가 원인임을 확인했습니다. 새 GREEDY 경로의
+계산·저장 순서를 고정했으며 제약 검산을 완화하지 않았습니다. 실패 조건 재검산과 회귀 70개를
+통과했습니다. 원래 27개 결과는 보존하며
+새 성능 집계에는 재사용하지 않습니다. [수정·재시작 기록](docs/research/TRC_RESTART_20261202.md).
+
+**수정 후 재시작:** 2026-12-02 **12:01:20 KST**, 새 root
+`/mnt/hdd/hj_ws_results/trc_factorial_development_20261202_r1/`에서 동일 설정의 **7,360개 전체를
+새로 실행**했습니다. 시작 확인 시 `running`, 1개 완료·`job_00001` 진행 중이었으며 현재 상태는
+manifest로 확인합니다. 회귀 **70개**, 문법/4개 dry-run, 별도
+`trc_restart_smoke_20261202/`의 **40/40 작업 + 종료 후 자동 검산**을 통과했습니다.
+새 동결 코드는 검산한 smoke와 일치하며 source library·작업 순서·제약·시간 예산은 첫 실행과 같습니다.
+실행 중 성능 분석이나 조건 조정은 하지 않습니다. 이는 시작 확인이지 정식 실험 완료가 아닙니다.
+
+**CARLA 1.0 설치만 완료:** [분리 설치 기록](docs/research/CARLA_INSTALL_20261202.md).
+HDD의 별도 패키지·Python 환경에 설치했으며 압축 무결성·의존성을 확인했습니다.
+사용자 요청에 따라 서버 실행·시나리오·센서 검증은 하지 않았고 기존 실험의 검증 결과로 포함하지 않습니다.
+
+**12월 2일 16:12 KST, 동일 실행을 CPU 작업 2개로 전환:** 완료 257개를 그대로 유지했고
+기존 `job_00257`을 재시작하지 않고 `job_00258`을 동시에 시작했습니다.
+새 작업은 소켓마다 하나씩, solver/BLAS는 작업당 1스레드이며 GPU는 사용하지 않습니다.
+원래 실행 명세·동결 worker·작업 순서·시간 제한은 변경하지 않았습니다.
+[병렬 실행기](trc_dual_supervisor.py)는 결과 폴더의 `control_two_workers/`에 따로 동결했고,
+전환 직전 상태는 `manifest.before_two_workers.json`에 있습니다. 별도 축소 실험
+`/mnt/hdd/hj_ws_results/trc_two_worker_handoff_smoke_20261202`의 10/10개와 종료 검산을 통과했습니다.
+현재 실행 상태는 다음 명령으로 확인합니다.
+
+```bash
+jq '{status, done:(.completed|length), total:.plan.jobs, workers:.effective_execution.workers, active_jobs, error}' \
+  /mnt/hdd/hj_ws_results/trc_factorial_development_20261202_r1/manifest.json
+```
+
+논문 시간·시간제한 품질 비교에서는 순차 257개, 전환 중 1개, 새 2-worker 조건을 구분합니다.
+최종 `execution_cohorts.csv`를 `job_id`로 조인해 같은 실행 조건끼리 비교하고,
+서로 다른 조건의 시간을 그대로 나눠 speedup이나 구축비 상각 효과로 해석하지 않습니다.
+여기서 두 작업은 서로 다른 실험 조건의 독립 계산이지 한 MILP를 2스레드로 푸는 것이 아닙니다.
+
+```bash
+# 파일 생성/solve 없는 계획 확인
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python trc_comparison.py \
+  --smoke --output /mnt/hdd/hj_ws_results/trc_factorial_smoke_NEW
+
+# 작은 기능 점검. 재실행에는 반드시 새 output 이름 사용
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python trc_comparison.py \
+  --smoke --output /mnt/hdd/hj_ws_results/trc_factorial_smoke_NEW --execute
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python \
+  -m unittest discover -s tests -p 'test_trc*.py' -v
+```
+
+이번 정식 실행은 `--validate-results`를 사용하므로 `manifest.json`과 `report.json`이 모두
+`complete`이고 **`validation.json`의 `status=passed`**여야 최종 완료입니다.
+`comparison.csv`, `quality_time.csv`, `time_to_quality.csv`, `amortization.json`을 저장합니다.
+기능 점검과 실도로 입력용 합성 단위 테스트는 방법 우위·실도로 적용성의 증거가 아닙니다.
+
+```bash
+tail -n 20 -f /mnt/hdd/hj_ws_results/trc_factorial_development_20261202_r1/launcher.log
+jq '{status, done:(.completed|length), total:.plan.jobs, current_job, error}' \
+  /mnt/hdd/hj_ws_results/trc_factorial_development_20261202_r1/manifest.json
+```
+
+**첫 정식 실행 전 추가 검증 기록:** 회귀 테스트 **66개** 통과. 별도
+`/mnt/hdd/hj_ws_results/trc_validation_smoke_20261202/`에서 40/40 작업과 종료 후 자동 검산을
+통과했습니다(10:13:09~10:17:05 KST). 후보 재생성, 직접 raycast, 별도 제약/coverage 산식,
+시간별 집계와 구축비 상각 산식을 확인합니다. MILP 중간 해의 pose는 저장되지 않아 중간 trace는
+수치·시간 일관성만 검사하며, 새로운 최적성 증명이나 실측 검증은 아닙니다.
+
+**기능 검증 완료:** `/mnt/hdd/hj_ws_results/trc_factorial_smoke_verified_20261202/`에서
+12월 2일 09:48:45~09:52:34 KST에 **40/40 jobs**를 완료했습니다. A/B 개발 지도 각 1개,
+K=2, Q=32, base/critical60, 반복 1회, online 8초 soft / reference solver 3초의 축소 실행입니다.
+39개 feasible 배치의 직접 raycast·제약 검산을 통과했고, B/critical60의 순수 GREEDY 1개는
+중요구역 미달(`no_feasible_found`)로 보존했습니다. 후보 pair 일치와 4개 조건의 domain hash,
+저장 density/CSV를 확인했습니다. online 2개가 soft cap을 초과했고 최대 9.109초였으며,
+8초 이후 성과는 8초 checkpoint에 포함하지 않았습니다. 관련 테스트 **57개**, 문법 검사,
+기존 MILP/GREEDY/MAPPO dry-run을 통과했습니다. 실도로 입력은 합성 fixture로만 검증했습니다.
+
+## 고정 설정의 미사용 geometry 평가 (2026-12-01 완료, 12-02 검수)
+
+[평가 명세](LIBRARY_RESERVED_PROTOCOL.md), [설정](configs/library_reserved_20261130.json),
+[runner](library_reserved_study.py), [완료 후 검산/집계](library_reserved_report.py)를 추가했습니다.
+개발 결과를 보고 선택한 **source 3개, profile/K별 저장 대안 최대 12개, 실제 Q=256**을 고정합니다.
+주 비교는 library-diverse vs geometry portfolio이며, prefix·무작위 source·geometry union·무작위 pose도
+같이 실행합니다. 미사용 결과를 본 뒤 방법을 고르거나 source 수를 다시 조정하는 실험이 아닙니다.
+
+- 이전 config에서 예약한 8개 geometry: A T/십자 140/200m, B 연결 도로 200/280/360/520m.
+- mixed/dense 가림, 기존 비용/중요 구간 제약 유지. **16 cases, 온라인 1,840행, 기준선 184개**.
+- source 24개를 추가 학습/재최적화하지 않습니다. 기존 core Python 50개와 source artifact 72개 hash를 고정합니다.
+- 기존 개발 runner의 reserved 실행 금지는 유지하고 별도 runner만 평가를 허용합니다.
+  smoke는 이전 개발 지도에서만 수행하며 미사용 지도에서는 사전 성능 실험을 하지 않습니다.
+- 실행 뒤 query mask·배치/제약·bound/gap·CSV를 자동 검산하고 지도별/방법별 표를 생성합니다.
+- 아래 완료 수치는 미사용 geometry 평가입니다. 학습, 실도로, 미사용 topology 검증을 추가한 것은 아닙니다.
+
+**2026-11-30 16:54:16 ~ 12-01 14:40:21 KST, 약 21시간 46분 05초에 완료.** HDD root는
+`/mnt/hdd/hj_ws_results/library_reserved_20261130/`입니다. `manifest`와 `finalization` 모두 complete,
+16/16 cases, 온라인 1,840행·기준선 184개가 저장됐습니다. 진행 중인 학습이 아니라 완료한 비학습 실험입니다.
+사전 검증: 회귀 49 tests, 문법 검사, 새/기존 dry-run, 개발 지도 smoke 2/2 cases·48행과
+최종 검산(배치 56개, query mask 768행)이 통과했습니다. smoke는 성능 비교 자료가 아닙니다.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python library_reserved_study.py \
+  --spec configs/library_reserved_20261130.json
+
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' \
+  .venv/bin/python -u library_reserved_study.py \
+  --spec configs/library_reserved_20261130.json \
+  --library results/library_rsu_stress_20261123 \
+  --development /mnt/hdd/hj_ws_results/library_mechanism_development_20261127 \
+  --output /mnt/hdd/hj_ws_results/library_reserved_20261130 --execute --detach
+
+tail -n 20 -f /mnt/hdd/hj_ws_results/library_reserved_20261130/launcher.log
+jq '{status, completed, total: (.jobs|length), error, finalization_error}' \
+  /mnt/hdd/hj_ws_results/library_reserved_20261130/manifest.json
+cat /mnt/hdd/hj_ws_results/library_reserved_20261130/finalization.json
+```
+
+최종 완료는 `manifest.json`과 `finalization.json`이 모두 `complete`일 때입니다.
+결과 확인 파일은 `EVALUATION_REPORT.md`, `method_summary.csv`, `map_summary.csv`,
+`ablation_summary.csv`, `validation_summary.json`입니다. 원자료는 ignored HDD 경로에 보존합니다.
+전 방법 공통 feasible 조건의 seed-first/지도 동일 가중치 평균과 pair별 비교의 분모는 구분합니다.
+시간은 모든 실행의 전체 K frontier 기준이며 offline 구축비나 통제된 반복 speedup이 아닙니다.
+
+### 실험 환경과 목적함수
+
+| 항목 | 이번 실행 |
+|---|---|
+| A 지도 | T/십자 140x140m, 200x200m; 폭 9/13m; 교차점 위치 변경 |
+| B 지도 | 길이 200/280/360/520m; 굽힘 22.5/37.5/67.5/82.5도; 3/4/5/7개 구간 |
+| 도로 표본 | A XY=0.5m, B station/lateral=1m; target Z=1/1.5/2m |
+| 설치 후보 | A 4m bin 대표 cell, B station 4m 간격; Z=3/5m, yaw 5개, pitch 2개 |
+| LiDAR | 거리 30m, 수평 360도, 수직 26.9도; 검출 모델 없음 |
+| K | A=2/3/4; B=3/4/6, 단 520m는 6/8 |
+| 하드 제약 | 금지 구간, 동일 XY pole당 1대, 센서 간 최소 4m; 선택 profile별 비용·중요 구간 coverage |
+| 비용/중요 구간 | base / 비용 상한 1.25K / 비용+중요 구간 60% / 비용+중요 구간 80% |
+| 중첩 | **이번 target에서는 최소 중첩률 0**. 결과 중첩률만 측정; source에는 중첩 제약 배치도 저장 |
+| MILP 시간 | 온라인 300초/K, 전체 후보 기준선 1,800초/K, optical portfolio 15초/K |
+| 실행 환경 | Xeon Gold 6128, worker 2개, solver 1 thread/24GB soft limit, GPU 사용 없음 |
+| 버전 | Python 3.12.3, NumPy 2.4.3, SciPy 1.17.1, Open3D 0.19.0, Gurobi 13.0.1 |
+
+지도는 알려진 형상 가족의 합성 지도입니다. B는 한 번 굽는 corridor를 구간으로 나눈 것이며
+임의 교차로 도로망의 자동 분해가 아닙니다. '전체 후보 기준선'은 이번에 선언한 이산 격자 전체이며,
+과거 0.5m/full-orientation full-grid 실험과 동일한 공간이 아닙니다.
+
+```text
+a_ij = pose i에서 target j의 거리/FOV/가림을 모두 통과하면 1
+d_j = sum_i a_ij*x_i
+maximize F(x) = sum_j 1[d_j >= 1],  sum_i x_i <= K
+coverage = 100*F/N
+overlap = 100*sum_j 1[d_j >= 2]/N
+cost_i = round(1 + 0.10*max(z_i-3, 0) + 0.008*nearest_hub_XY_distance_i, 6)
+sum_i cost_i*x_i <= 1.25*K              # 비용 profile만
+sum_{j in critical} 1[d_j >= 1] >= ceil(gamma*Ncritical)  # gamma=0, 0.6, 0.8
+```
+
+비용은 합성 단위의 상한이지 비용 최소화 목적이나 실제 케이블 견적이 아닙니다.
+동일 visibility 열은 critical 여부까지 같을 때만 가중 묶음으로 압축하여 목적값을 보존합니다.
+센서 설치 간격·pole 제약과 상세 MILP, 상대좌표 전이, 시간 계측 범위는 검수 보고서에 있습니다.
+
+### 완료 결과
+
+품질은 **모든 방법/seed 공통 feasible 177조건**, seed 평균 후 geometry 8개 동일 가중치입니다.
+시간은 실패도 포함한 전체 실행의 K frontier 비용이며 K행마다 중복 합산하지 않습니다.
+
+| 방법 | Coverage % | 중요 구간 % | 중첩 % | 기록된 평균 전체 K 시간 |
+|---|---:|---:|---:|---:|
+| Library nearest-3 / 12 diverse | 74.343 | 85.963 | 3.791 | 91.09초 |
+| Library nearest-3 / 12 prefix | 74.185 | 85.502 | 3.975 | 73.84초 |
+| Library random-3 / 12 diverse | 74.271 | 86.450 | 3.830 | 97.11초 |
+| Geometry portfolio | 69.954 | 82.179 | 3.585 | 98.38초 |
+| Geometry union | 67.633 | 81.023 | 2.810 | 53.75초 |
+| Random target poses | 72.519 | 84.516 | 3.850 | 108.83초 |
+
+- 사전 고정 주 비교는 library-diverse vs portfolio입니다. 두 방법만의 공통 feasible **181조건**에서
+  지도 동일 가중치 **+4.498%p**, 172승/6무/3패이며 8개 지도 평균 모두 양수입니다.
+  위 177조건 표와 분모가 다르므로 단순히 표의 두 평균을 빼서 이 값을 재현하지 않습니다.
+- nearest vs random-source는 +0.074%p, diverse vs prefix는 +0.167%p입니다.
+  재사용 후보의 이점은 있으나 현재 검색 규칙 자체의 추가 효과는 작습니다.
+- 온라인 1,812 feasible / 27 infeasible / 1 no-feasible-found. 기준선 182 feasible / 2 infeasible.
+  2개 기준선 infeasible은 B360/K3/critical80의 mixed/dense입니다. 실패를 0점 처리하지 않습니다.
+- 기준선 feasible 182개 중 120개 이산 최적, 이를 포함한 164개 gap<=1%. **최대 gap=151.757%**이며
+  18개는 1% 초과입니다. 전체가 근사최적이라고 인증된 결과가 아닙니다.
+- Library 평균 loss 구간은 **[0.360, 3.202]%p**입니다. 앞 숫자는 기준선 incumbent 대비 하한이므로
+  '최적해 대비 오차 0.36%'라고 쓰면 안 됩니다. `gap=(U-L)/L`과 coverage 차이 %p도 구분합니다.
+- A에는 Q=256 중 110~117개 geometry 보충 후보가 포함됩니다. B는 보충 0개입니다.
+  이 비교는 명시적 hybrid이며 순수 library만의 효과로 설명하지 않습니다.
+
+### 12월 2일 검수와 발견 사항
+
+[검수 코드](library_reserved_audit.py)는 새 output에만 기록하고 원자료를 덮어쓰지 않습니다.
+`/mnt/hdd/hj_ws_results/library_reserved_audit_20261202/validation_summary.json`: **passed**.
+
+- 최종 배치 1,994개, missing 30개, query mask 163,840행 및 source archive 24개를 검산했습니다.
+- 전이 80개·후보 선별 640개를 재현했습니다. source/development/reserved 분리와 결과 파일 hash도 확인했습니다.
+- **전체 target 후보 mask 46,400개를 새 direct raycast로 재계산하여 모두 일치**, ray 159,382,950개.
+  dense의 가림을 늘려 visibility가 증가한 지도는 0개입니다.
+- 독립 집계로 평균표 6행·paired 920행을 대조했고, 원자료 3,910개 파일은 검수 전후 동일했습니다.
+- 교차 실행 코드 고정 검사에서 좌표 helper 3개 누락을 발견해 현재 runner의 hash guard를 보강했습니다.
+  실제 개발/평가 snapshot 공통 Python 101개는 모두 같아 이번 수치에 영향은 확인되지 않았습니다.
+- 선택한 회귀 **119 tests 통과**, 추가 독립 전수조사 45개 소형 MILP 일치.
+  처음 1개는 `/tmp` 디스크 부족으로 실패했으며 HDD 임시 경로에서 통과했습니다.
+
+**정보 사용의 제한:** 모든 scene에서 모든 box footprint를 target/설치 영역에서 미리 제거합니다.
+mixed에서는 실제 비활성 box footprint의 target도 지도별 138~564개 제외됩니다.
+동일 support를 비교하기 위한 설계이며 전 방법에 공통이지만, '알 수 없는 가림 정보를 전혀 쓰지 않음'은
+아닙니다. target 정답 배치를 검색에 쓴 흔적은 없었으며, 이 정보 계약과 정답 누수는 구분해야 합니다.
+대형 문제 최적성의 독립 증명, 실물 LiDAR 정확도, 과거 모든 실험의 전수 재실행까지 검증한 것은 아닙니다.
+
+검수 재실행(학습/대규모 solver 없음, 새 output 필요):
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' \
+  .venv/bin/python -B library_reserved_audit.py \
+  --root /mnt/hdd/hj_ws_results/library_reserved_20261130 \
+  --output /mnt/hdd/hj_ws_results/library_reserved_audit_repeat --direct
+```
+
+## Library 이점 원인 분리: 고정 Q 실험 (2026-11-27~29 완료)
 
 [실험 명세](LIBRARY_MECHANISM_PROTOCOL.md), [고정 설정](configs/library_mechanism_20261127.json),
-[runner](library_mechanism_study.py)를 추가했습니다. **정식 성능 실험은 아직 실행하지 않았습니다.**
+[runner](library_mechanism_study.py)를 추가했습니다. **2026-11-27 18:04:50~11-29 08:07:19 KST에
+16/16 cases, 온라인 2,760행을 완료**했습니다. 전체 경과 시간은 38시간 2분 29초입니다.
 기존 source 24개와 개발 지도 8개, 저센서·비용·중요 구간 제약은 유지합니다.
 
 - source **1/3/6개**, profile/K별 **최고 배치만/최대 12개 대체 배치**를 분리 비교합니다.
@@ -53,6 +311,44 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python library_mechanism_stud
 **구현 검증 완료:** 회귀 135 tests, 문법 검사와 새/기존 dry-run 통과.
 `results/library_mechanism_smoke_20261127/`의 A/B 2 cases·88행에서 Q=32 고정, 제약 검사,
 저장 mask/직접 raycast 일치를 확인했습니다. 짧은 smoke이며 성능 우위·최적성의 근거는 아닙니다.
+
+**정식 실행 위치:** `/mnt/hdd/hj_ws_results/library_mechanism_development_20261127/`.
+로컬 `results/library_mechanism_development_20261127`은 이 HDD 폴더를 가리키는 ignored symlink입니다.
+SSD 여유 부족으로 저장 위치만 변경했습니다. preflight가 실제 output filesystem을 확인하도록
+수정했고 16GiB 시작/12GiB 실행 중 reserve, Q/제약/solver 예산은 유지했습니다.
+관련 56 tests와 기존 CLI dry-run 3개, HDD smoke 2 cases/88행 및 직접 검산을 통과했습니다.
+HDD smoke는 `/mnt/hdd/hj_ws_results/library_mechanism_smoke_hdd_20261127/`에 별도 보존합니다.
+HDD 저장 및 공유 서버 조건이므로 과거 SSD 실행과 통제된 속도 비교로 해석하지 않습니다.
+
+실제 실행 명령(기존 root 재사용 금지):
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' \
+  .venv/bin/python -u library_mechanism_study.py \
+  --spec configs/library_mechanism_20261127.json \
+  --library results/library_rsu_stress_20261123 \
+  --output /mnt/hdd/hj_ws_results/library_mechanism_development_20261127 --execute --detach
+
+tail -n 30 -f /mnt/hdd/hj_ws_results/library_mechanism_development_20261127/launcher.log
+jq '{status, completed, total: (.jobs | length), started_at, finished_at, error}' \
+  /mnt/hdd/hj_ws_results/library_mechanism_development_20261127/manifest.json
+```
+
+최종 완료는 `manifest.json`과 후처리 `report_status.json`이 모두 `status=complete`인지 확인합니다.
+두 파일 모두 완료를 확인했습니다. 예약한 미사용 지도는 이 개발 실행에 포함되지 않았습니다.
+
+완료 결과: seed 평균 후 geometry 8개 동일 가중치 coverage는 library nearest-3/12 diverse
+78.894%, prefix 78.743%, random-source 78.563%, geometry portfolio 75.635%, geometry union
+74.108%, random pose 76.868%입니다. anchor vs portfolio는 공통 feasible 182조건에서
+173승/4무/5패, 지도 동일 가중치 +3.259%p입니다. source 3→6개(대안 12개)의 차이는 -0.007%p,
+대안 1→12개(source 3개)는 +0.474%p로 무조건 source 확대의 근거는 아닙니다.
+
+평균 전체 K 시간은 anchor 155.01초, prefix 117.33초, portfolio 132.90초이며 모든 방법보다
+빠르다는 결과는 아닙니다. A는 256개 중 94~117개 geometry 보충, B는 보충 0개로 hybrid 범위를 유지합니다.
+feasible 기준선 182개 중 102개 이산 최적, 이를 포함한 139개가 gap≤1%이며 전체 근사최적 인증은 아닙니다.
+11월 30일 읽기 전용 검수에서 feasible 배치 2,912개(기준선 포함), missing 32개, query mask
+245,760행과 paired 차이를 확인했습니다. 새 solver/raycast 실행이 아니라 저장 배열 재계산입니다.
+원자료: HDD root의 `comparison.csv`, `paired_effects.csv`, `ablation_summary.csv`; Git에는 포함되지 않습니다.
 
 ## 저센서·설치비용·중요 구간 제약 실험 (2026-11-24)
 

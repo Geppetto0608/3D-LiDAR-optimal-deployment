@@ -5,6 +5,28 @@ novelty clearance, submission-ready manuscript or acceptance guarantee.
 No new training, optimization or experiment is launched by this document.
 Detection/tracking remain deferred. Historical experiments and defaults stay unchanged.
 
+## TR-C Implementation Update (2026-12-02)
+
+The user-authorized [comparison protocol](docs/research/TRC_COMPARISON_PROTOCOL.md)
+and English working draft now separate proposal effects from
+selector effects, add source-free full-domain greedy/exchange/MILP, and measure
+causal single-K quality-time with source-cost accounting. Functional smoke and
+unit validation are not confirmatory performance results. The full 7,360-job
+development campaign started on December 2 at 10:20:03 KST with frozen code,
+configuration and source inputs; formal results remain TBD. The
+[launch and validation record](docs/research/TRC_FORMAL_VALIDATION_20261202.md)
+documents sequential execution and mandatory post-completion audit. Preflight
+passed 66 regression tests and a separate 40-job end-to-end audit smoke.
+
+The user confirmed **Yeongjong Haneul City, Incheon**, not Songdo. The real-road
+entry point validates a supplied projected mesh/targets/mounts/cost package and
+runs source-free budget/critical-floor decision sweeps. The separate
+[public-map pilot](data/public/yeongjong_20261202/README.md) now matches synthetic
+source branches to mapped centrelines at four junctions. This uses public geometry,
+not verified mounting permissions, a field survey or arbitrary network composition.
+Existing Yeongjong scenario metadata must not be presented as that dataset.
+The working manuscript is not submission-ready.
+
 ## Current Evidence And TR-C Readiness (2026-11-27)
 
 The current consolidated reference is [RESEARCH_STATUS_20261127.md](RESEARCH_STATUS_20261127.md):
@@ -35,9 +57,28 @@ The subsequent [mechanism protocol](LIBRARY_MECHANISM_PROTOCOL.md) and
 on the existing development maps. Actual Q=256 is independent of library pool
 size; explicit geometry fill makes this a disclosed hybrid ablation. The frozen
 config also reserves eight additional geometry descriptors, but this runner
-cannot evaluate them. Formal performance results remain TBD; only functional
-verification is authorized/run in this implementation step. Historical statements
+cannot evaluate them. The development run completed 16/16 cases and 2,760 online
+rows on 2026-11-29 at 08:07:19 KST. At fixed Q, the nearest-3/12 diverse anchor
+improved map-balanced coverage by 3.259 pp over geometry portfolio, while 3-to-6
+source expansion gave -0.007 pp. Retrieval and diversity effects were smaller;
+library reuse was not uniformly faster. See the root README for exact scope,
+hybrid fill, feasibility and reference certificate limitations. Historical statements
 below about missing query-budget machinery describe their earlier dates.
+
+### Frozen Prospective Evaluation (2026-11-30)
+
+The [separate evaluation protocol](LIBRARY_RESERVED_PROTOCOL.md) fixes source
+count 3, stored alternatives 12 and Q=256 before evaluating the eight reserved
+geometries. Prefix and diverse selection plus all prior controls are retained;
+there is no parameter grid or new source solve. The same constraints/solver and
+physics are hash-locked to the development run. One launcher covers 16 cases,
+1,840 online rows, 184 reference rows and automatic final array/constraint/report
+checks. Functional smoke uses only old development maps. Both completion markers
+were confirmed on December 1. The primary paired result is +4.498 pp over geometry
+portfolio (181 common-feasible pairs). The December 2
+[audit](docs/research/RESERVED_AUDIT_20261202.md) replayed all 46,400 target masks,
+constraints and proposals, and records information/certificate/timing limitations.
+After inspection, these geometries must not be reused as untouched tests for tuning.
 
 ## Current Decision: Fixed Comparison First (2026-11-19)
 

@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "rows": 32,
+  "source_sha256": {
+    "source_k2.json": "7d9a24c843592ccedc72c2600056ad556748a284e0f50c7ee5ac397b52566a69",
+    "map.osm.gz": "a14ad5e4a74052fb4ca37d652c54c816ed3a89104d9a2b9cd75954a457471f34",
+    "four_sites_100m_poi.csv": "07f4656bbca6387c375e90272d65df657beba95067d9d39c383888df539dcaa6",
+    "four_sites_100m_counts.csv": "176acbced43a079c2d6525b8beadaa43920034ae15a081130c6b0b80a6a8daa9",
+    "trc_yeongjong_case.py": "fde0149a5fe9fe3e4b0aeeba97cb996de996a5eb3b0eca913a12d131207fd05f"
+  }
+}

@@ -352,8 +352,11 @@ def execute(spec, library, output, detach, *, plan_fn=None,
     if root.exists():
         raise FileExistsError('Use a new output root')
     source_spec, hashes = read_library(library)
+    storage = root.parent
+    while not storage.exists():
+        storage = storage.parent
     if (core.available_ram() < spec['execution']['min_free_ram_gib'] or
-            shutil.disk_usage(BASE).free / 2**30 < spec['execution']['min_free_disk_gib'] + 4.):
+            shutil.disk_usage(storage).free / 2**30 < spec['execution']['min_free_disk_gib'] + 4.):
         raise RuntimeError('RAM/disk preflight failed')
     root.mkdir(parents=True)
     for name in ('source', 'logs', 'job_status'):

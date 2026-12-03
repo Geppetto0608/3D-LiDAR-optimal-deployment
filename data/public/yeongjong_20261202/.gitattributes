@@ -1,0 +1,3 @@
+# Preserve snapshot digests, including the municipal CP949/CRLF source.
+*.csv -text whitespace=trailing-space,cr-at-eol
+incheon_smart_crosswalks_20260910.csv binary

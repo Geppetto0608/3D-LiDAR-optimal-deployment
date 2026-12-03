@@ -1,4 +1,4 @@
-# Research Snapshot: 2026-11-27
+# Research Snapshot: 2026-12-03
 
 This is the GitHub-readable index for the accumulated LiDAR placement research.
 The root [README](../../README.md) retains the detailed chronological record.
@@ -9,15 +9,40 @@ this snapshot does not grant an open-source license.
 
 | Material | Purpose |
 |---|---|
+| [Cost replay repair and restart](TRC_RESTART_20261202.md) | Scoped fix, 70 tests and audited 40-job smoke passed; fresh 7,360-job campaign launched at 12:01:20 KST |
+| [Formal development campaign](TRC_FORMAL_VALIDATION_20261202.md) | 7,360 jobs launched December 2; frozen configuration, automatic audit and completion criteria; results pending |
+| [New TR-C comparison protocol](TRC_COMPARISON_PROTOCOL.md) | Proposal-by-selector comparison, full-domain baselines, matched quality-time and Yeongjong data requirements; formal results pending |
+| [Yeongjong public-map case](../../data/public/yeongjong_20261202/README.md) | Four junctions, two sensors, 32 decisions; includes map sources, replay commands and a school approach figure |
+| [Latest reserved evaluation audit](RESERVED_AUDIT_20261202.md) | Completed held-out geometry results, environment, equations, leakage checks and limitations |
 | [Research status](../../RESEARCH_STATUS_20261127.md) | Environment, equations, A/B methods, results and TR-C evidence gaps |
 | [Low-K protocol](../../LIBRARY_LOWK_COST_PROTOCOL.md) | Completed fixed-library cost/critical-coverage experiment |
 | [Source/occlusion protocol](../../LIBRARY_RSU_STRESS_PROTOCOL.md) | 24-source library, static blockers, overlap constraints |
-| [New mechanism protocol](../../LIBRARY_MECHANISM_PROTOCOL.md) | Implemented fixed-Q source/layout ablation; formal execution pending |
+| [Mechanism protocol](../../LIBRARY_MECHANISM_PROTOCOL.md) | Completed fixed-Q source/layout development ablation |
+| [Reserved protocol](../../LIBRARY_RESERVED_PROTOCOL.md) | Frozen prospective geometry evaluation, completed December 1 |
 | [Research plan](../../TITS_RESEARCH_PLAN.md) | Historical T-ITS filename, current TR-C direction and unresolved work |
 | [Storage contract](../../LIBRARY_STORAGE_PROTOCOL.md) | K-dependent feasible layouts, bounds and alternatives; historical first contract |
 
 ## Current Status
 
+- **December 3, 11:25 KST:** the restarted factorial campaign had completed
+  **3,881 of 7,360 jobs (52.73%)**. Both workers were alive, with no error recorded.
+  The first 257 jobs ran sequentially, job 00257 spanned the handoff, and subsequent jobs
+  use two sockets with one solver thread per job. Keep these timing groups separate.
+  This timestamp is not a live dashboard; no interim outcomes are reported.
+
+- New factorial/timing code and a surveyed-road package validator/baseline sweep
+  are implemented. A separate public-map pilot adapted Track A to Yeongjong road
+  centrelines and lamp proxies. Surveyed mounting eligibility and field visibility are still pending.
+  The first 7,360-job comparison failed after 27 jobs on December 2. The cost-order
+  replay defect is repaired. A separate full restart began at 12:01:20 KST with
+  identical configuration and no result reuse. Results are pending; this is not
+  an untouched-test or field study.
+- Restart preflight passed 70 regression tests and a separate 40-job smoke with
+  automatic final audit. The original preflight had 66 tests. The full campaign requires both completion markers
+  and `validation.json` status `passed`; no intermediate performance analysis.
+- Updated-code smoke completed 40/40 jobs: 39 feasible deployments validated and
+  one plain-greedy critical-floor miss retained. Related regression tests: 57
+  passed. See the new protocol for exact reduced settings and reproduction.
 - A stores whole-topology layouts; B reuses corridor/component layouts. Both
   transfer candidates to a new geometry and perform joint constrained selection.
 - The 24-source occlusion study and 16-case low-K cost study completed. Source
@@ -28,13 +53,21 @@ this snapshot does not grant an open-source license.
 - Fresh target raycasting checked 40,840 masks; stored source archives and
   transfer/shortlist/constraint calculations were also checked. This validates
   consistency with the implemented model, not physical LiDAR detection accuracy.
-- The new fixed-Q hybrid ablation has code/config/tests and a completed 88-row
-  smoke. Its formal 2,760-row experiment has **not run**. Eight reserved map
-  descriptors are excluded from its development runner.
+- The 2,760-row fixed-Q development ablation completed November 29. A separate
+  frozen 1,840-row evaluation on eight reserved geometries completed December 1.
+  Its primary paired contrast is +4.498 pp over geometry portfolio (181 feasible
+  pairs), distinct from the all-method common-feasible 177-condition table.
+- December 2 audit: all 46,400 target candidate masks reraycast without mismatch;
+  640 shortlists replayed; source arrays, constraints, certificates and summaries
+  checked. One cross-run dependency-hash omission was fixed in the current guard;
+  all 101 common Python files in the actual frozen runs were already identical.
+  Known footprint-excluded support, weak reference bounds, hybrid fill and timing
+  limitations are detailed in the latest audit. This is not unseen-topology or
+  unknown-obstacle deployment. Raw artifacts remain on the ignored HDD path.
 - There is no claim of real-road generalization, continuous/global optimality,
   controlled speedup, certified minimum city-wide sensor count or RL necessity.
 
-## Versioned Results
+## Versioned Results (Earlier Low-K Study)
 
 The small CSVs below are byte-identical copies from the completed audit. Their
 hashes, row counts and source audit hash are in

@@ -6,7 +6,9 @@
 - Mode: implementation and functional verification, not a new performance claim.
 - Inputs: the completed 24-source `results/library_rsu_stress_20261123` library.
 - Code/config: `library_mechanism_study.py`, `configs/library_mechanism_20261127.json`.
-- Formal results: **TBD; not launched**. Existing experiments remain unchanged.
+- Formal development run: **complete**, 16/16 cases and 2,760 online rows,
+  finished 2026-11-29 08:07:19 KST. See the completion note below.
+- Reserved evaluation is a separate [frozen release](LIBRARY_RESERVED_PROTOCOL.md).
 - Scientific question: at a fixed target pose-query budget, which parts of a
   library-informed candidate proposal contribute useful placements?
 
@@ -226,8 +228,9 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
   --output results/library_mechanism_smoke_20261127 --execute
 ```
 
-The root now exists; use a new name for a repeat. Formal ablation and reserved-map
-performance remain **TBD**. Smoke uses Q=32, K=2/3, base/critical60 profiles,
+The root now exists; use a new name for a repeat. At this functional-verification
+stage, formal and reserved performance were TBD; the later completion is recorded
+below. Smoke uses Q=32, K=2/3, base/critical60 profiles,
 one random seed and deliberately short solve limits. These results establish
 workflow/constraint consistency, not library advantage or near-optimal quality.
 
@@ -237,3 +240,73 @@ This distinction does not permit overwriting or deleting previous results.
 An initial attempt stopped before output creation at the formal disk preflight;
 available disk was about 12 GB. Only the small smoke reserve was changed, and
 no existing result was removed. Formal execution must first meet its own guard.
+
+## Output Filesystem Preflight
+
+The low-K/mechanism launcher checks free space on the resolved output filesystem,
+using its nearest existing ancestor before creating a new root. It no longer
+checks the source-code filesystem when results are directed to another disk.
+The formal 16 GiB start threshold and 12 GiB runtime reserve are unchanged.
+Existing roots are still refused; no prior result is deleted or relocated.
+External-disk runs keep their frozen code, library copies, logs and manifests
+on that disk. Storage differences must be retained when interpreting timing.
+
+## Formal Launch Record
+
+The formal development run started on 2026-11-27 at 18:04:50 KST:
+`/mnt/hdd/hj_ws_results/library_mechanism_development_20261127/`.
+The local ignored `results/library_mechanism_development_20261127` symlink points
+there. Supervisor PID at launch was 3178886; two workers were confirmed alive.
+This is a launch record, not a completion or performance claim. All 16 cases,
+2,760 online rows and 184 references remain the planned scope. Reserved maps
+are not executed, and no source reoptimization or RL is added.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' \
+  .venv/bin/python -u library_mechanism_study.py \
+  --spec configs/library_mechanism_20261127.json \
+  --library results/library_rsu_stress_20261123 \
+  --output /mnt/hdd/hj_ws_results/library_mechanism_development_20261127 --execute --detach
+```
+
+The source/config copies were frozen at launch. This documentation's subsequent
+launch note does not modify that snapshot. Completion requires both the root
+`manifest.json` and postprocessing `report_status.json` to say `complete`.
+No automatic resume/retry was added. Intermediate performance logs are not
+analyzed; lifecycle/resource guards remain active.
+
+Before launch, 56 related regression tests (including three output-storage
+preflight tests), syntax checks, the formal dry-run and three legacy CLI
+dry-runs passed. The HDD functional run at
+`/mnt/hdd/hj_ws_results/library_mechanism_smoke_hdd_20261127/` completed 2/2 cases
+and 88 rows in 42.05 seconds with 44 fixed-Q=32 plans, direct-raycast validation,
+frozen-hash checks and completed aggregation. It is not performance evidence.
+No existing experiment data was removed. The formal start and runtime disk
+thresholds, solver budgets, candidate and constraint definitions are unchanged.
+
+## Development Completion and Next Release
+
+Both manifest and report status are complete. The run finished on 2026-11-29 at
+08:07:19 KST after 136,948.97 seconds. All 16 jobs returned zero; 2,760 online
+rows contain 2,730 feasible and 30 infeasible results. The latter are 15 arms
+on each of two conditions also infeasible in the full candidate reference.
+
+Equal-geometry, seed-first mean coverage: nearest-3/12 diverse 78.894%, prefix
+78.743%, random-source 78.563%, geometry portfolio 75.635%, geometry union
+74.108%, random poses 76.868%. Paired anchor/portfolio mean difference is
++3.259 pp over 182 common-feasible conditions (173 wins, four ties, five losses).
+At 12 alternatives, increasing sources from three to six gives -0.007 pp;
+increasing alternatives from one to 12 at three sources gives +0.474 pp.
+These are descriptive development findings, not a significance test.
+
+The 2026-11-30 read-only verification matched 2,912 feasible deployments,
+32 missing-solution records and 245,760 queried-mask rows, plus raw/paired CSV
+differences and frozen hashes. It did not rerun raycasting or optimization.
+Full-domain references have 102 exact and 139 gap<=1% certificates among 182
+feasible conditions. A uses 94..117 geometry-fill candidates out of 256; B uses
+none. No universal optimality, pure-library or uniform speedup claim is made.
+
+The new reserved runner freezes nearest-3/12, prefix and the controls while
+leaving this development runner unchanged. The original reserved split was
+not evaluated in this completed development run. See the separate release
+protocol for one-shot evaluation, automatic validation and remaining limits.

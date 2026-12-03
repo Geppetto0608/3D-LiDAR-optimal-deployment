@@ -1,5 +1,9 @@
 # A/B LiDAR 배치 Library 연구 통합 정리와 TR-C 준비도
 
+> 이 문서는 11월 27일 기준 이력을 보존합니다. 이후 개발 ablation 및 미사용 geometry 평가가
+> 완료됐습니다. 최신 환경·수식·결과와 누수/계산 검수는
+> [2026-12-02 검수 보고서](docs/research/RESERVED_AUDIT_20261202.md)와 README 상단을 확인하세요.
+
 ## Material Passport
 
 - 기준일: 2026-11-27, Asia/Seoul.
@@ -482,6 +486,8 @@ n_break_even >= T_library / (mean(T_full) - mean(T_online))   denominator > 0
 근접/무작위 source, prefix/diverse/geometry 비교를 **실제 Q=256 고정**으로 구성합니다.
 후보 부족분은 geometry union으로 보충하고 그 수를 공개하므로 순수 library가 아닌 hybrid입니다.
 기존 개발 지도만 사용하며, 별도로 예약한 geometry 8개는 이번 실행에서 차단합니다.
+2026-11-27 18:04:50 KST에 HDD의 `library_mechanism_development_20261127`에서 2 worker로
+정식 실행을 시작했습니다. 실제 경로와 명령은 README의 고정 Q 절에 기록합니다.
 정식 비교 결과와 최종 미사용 평가 결과는 아직 TBD입니다. 이 추가가 위 완료 실험의 수치를
 바꾸거나 source 수 증가의 효과를 이미 입증한 것은 아닙니다. 축소 검증 범위는 새 명세를 봅니다.
 
