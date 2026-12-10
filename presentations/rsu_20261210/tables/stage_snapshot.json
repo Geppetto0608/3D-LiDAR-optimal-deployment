@@ -1,0 +1,100 @@
+{
+  "as_of": "2026-12-10T16:20:06+09:00",
+  "shards": {
+    "train_a": {
+      "state": "collecting",
+      "junctions": [
+        664,
+        841
+      ],
+      "drives": 10,
+      "planned_drives": 28,
+      "frames": 800,
+      "planned_frames": 2240,
+      "manifest_sha256": "3c2e1ddd27c4b4c669fbc10d05e14491f30f9c94175e956020e7698635c7e853"
+    },
+    "train_b": {
+      "state": "collecting",
+      "junctions": [
+        532,
+        23
+      ],
+      "drives": 10,
+      "planned_drives": 28,
+      "frames": 800,
+      "planned_frames": 2240,
+      "manifest_sha256": "74bc93d49ab9e06d356eb4c3e02a30e5608c0b392959c4a760c214558a95dac0"
+    },
+    "train_c": {
+      "state": "collecting",
+      "junctions": [
+        134,
+        468
+      ],
+      "drives": 10,
+      "planned_drives": 28,
+      "frames": 800,
+      "planned_frames": 2240,
+      "manifest_sha256": "df2ef6abcbe9d4ed0e2dc00df27d0c6873752cdd6e5a21fcfe9f2d37bdc2d135"
+    },
+    "val": {
+      "state": "complete",
+      "junctions": [
+        719,
+        895
+      ],
+      "drives": 10,
+      "planned_drives": 10,
+      "frames": 800,
+      "planned_frames": 800,
+      "manifest_sha256": "c7030a360bca008d922e290aa44108eaca8148907c222c8004299911ef845a73"
+    }
+  },
+  "new_training_state": "no_training_manifest",
+  "chain_failed": false,
+  "chain_finished": false,
+  "previous_detector": {
+    "train_frames": 576,
+    "val_frames": 96,
+    "steps": 864,
+    "seed": 487,
+    "history": [
+      {
+        "epoch": 1,
+        "mean_train_loss": 2.5749753192067146
+      },
+      {
+        "epoch": 2,
+        "mean_train_loss": 1.9563102548321087
+      },
+      {
+        "epoch": 3,
+        "mean_train_loss": 1.7031950917508867
+      },
+      {
+        "epoch": 4,
+        "mean_train_loss": 1.550998034162654
+      },
+      {
+        "epoch": 5,
+        "mean_train_loss": 1.44761939595143
+      },
+      {
+        "epoch": 6,
+        "mean_train_loss": 1.3817064629660711
+      }
+    ],
+    "dev_vehicle_ap50_allpoints": 35.097475192079216,
+    "dev_gt": 1298,
+    "final_checkpoint_sha256": "6ea82cd6176cc8fa42f80379daa9e8c9de516cecd67b73f5745e3d8d12ab59bb",
+    "status": "complete"
+  },
+  "training_recipe": {
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 4,
+    "epochs": 6,
+    "augmentation": "quarter turns"
+  }
+}

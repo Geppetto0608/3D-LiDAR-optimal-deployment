@@ -1,6 +1,6 @@
 # 새 교차로에서 어디부터 평가할 것인가?
 
-**[발표 PPTX (18장, 한국어, 발표자 노트)](RSU_LiDAR.pptx)** · [열람용 PDF](RSU_LiDAR.pdf) · [실험 전체 이력](../../README.md) · [12월 6일 기준 논문 작업본](../../TR-C/revision_01/pdf/TRC_manuscript.pdf). 논문 작업본에는 12월 8~10일의 CARLA 결과가 들어 있지 않다.
+**[발표 PPTX (22장, 한국어, 발표자 노트)](RSU_LiDAR.pptx)** · [열람용 PDF](RSU_LiDAR.pdf) · [실험 전체 이력](../../README.md) · [12월 6일 기준 논문 작업본](../../TR-C/revision_01/pdf/TRC_manuscript.pdf). 논문 작업본에는 12월 8~10일의 CARLA 결과가 들어 있지 않다.
 
 ![동일 주행을 재생한 CARLA 교차로 상공 RGB 사진](scene/junction.png)
 
@@ -16,8 +16,8 @@
 | 8. 설치 밀도 | 중심선·평행 설치선을 늘리고 target과 선택기를 유지. Q=256/512 및 전체 후보에서 첫 목표 도달시각과 최종 반환을 분리 | [270개 평가 결과와 재현 명령](../../docs/research/TRC_SIDEWALK_WIDTH_LADDER_RESULTS_20261204.md) |
 | 9. 인천 도로와 설치 결정 | 공개지도·지주 자료로 영종/청라 및 추가 구역 평가. 도로 표본과 횡단보도 요구, 비용지수, 서비스 하한. 자세 예산과 조사 지주 예산을 구분 | [빈 캐시 전이](../../docs/research/TRC_COLD_TRANSFER_RESULTS.md), [터널·교량 제외 청라 재최적화](../../docs/research/TRC_CHEONGNA_REOPT_RESULTS.md), [4개 구역](../../docs/research/TRC_SPATIAL_TRANSFER_RESULTS.md), [조사 8곳 사례](../../docs/research/TRC_POLE_SURVEY_RESULTS.md) |
 | 10. 적응·학습 비교 | 설치선 폐쇄, 이중 관측각, 후보 순차 질의, source 쌍별 역할 및 학습 여부의 추가 효과를 독립 비교 | [조건 전이](../../TR-C/revision_01/CONDITION_TRANSFER_RESULTS.md), [적응 질의](../../TR-C/revision_01/ADAPTIVE_RESULTS.md), [쌍별 역할](../../TR-C/revision_01/PAIR_ROLE_RESULTS.md), [학습 규칙](../../TR-C/revision_01/TRUST_GATE_RESULTS.md) |
-| 11~13. CARLA 관측·비용 | 재생 차량 및 기준 LiDAR 일치 점검 → PointPillars 개발 학습 → 1,080자세 × 3주행 수집 → 전체 GREEDY 선택. 목표는 비용 측정, 전역 최적해 인증이 아님 | [재생·검출기 점검](../../TR-C/revision_01/CARLA_FOLLOWUP_QUEUE.md), [G1 명세·실행 명령](../../TR-C/revision_01/CARLA_G1_COST.md), [단계별 시간](tables/g1_time.csv), [GREEDY 2단계](tables/greedy.csv) |
-| 14~18. CARLA 배치와 연속성 | 기존 source에서 대수별 하나씩 제안. 주행 0·1에서 상한별 선택을 동결한 뒤 같은 교차로 주행 2로 확인. 별도 학습 선택기 실험은 K=2쌍 12개 | [K≤10 명세](../../TR-C/revision_01/CARLA_LIBRARY_K10.md), [대수별 성능·시간·실제 선택](tables/library_k.csv), [선택기 비교](tables/handoff.csv), [실제 배치 좌표](tables/junction_189_poses.csv) |
+| 11~16. CARLA 범위·학습·검출·비용 | 도로 평가 경계, 재생 점검, 지도학습한 PointPillars → 융합 점군과 실제 예측 상자 → 전체 GREEDY 비용 | [검출기 학습·분리](../../TR-C/revision_01/CARLA_DETECTOR_DEVELOPMENT.md), [점군·검출 그림](detection/pointpillars.png), [프레임 검산](detection/frame.json), [G1 명세·실행 명령](../../TR-C/revision_01/CARLA_G1_COST.md), [단계별 시간](tables/g1_time.csv), [GREEDY 2단계](tables/greedy.csv) |
+| 17~22. 배치·연속성·진행 현황 | 대수별 1개 제안. 주행 0·1로 상한별 선택 후 주행 2로 확인. K=2의 12쌍 선택기 실험 및 신규 K≤10 검출기 수집은 별도 | [K≤10 명세](../../TR-C/revision_01/CARLA_LIBRARY_K10.md), [대수별 성능·시간](tables/library_k.csv), [선택기 비교](tables/handoff.csv), [배치 좌표](tables/junction_189_poses.csv), [시각 고정 진행 현황](tables/stage_snapshot.json) |
 
 더 오래된 실험은 [실행 디렉터리 목록](../../TR-C/evidence/run_roots.csv), [집계 파일 목록](../../TR-C/evidence/aggregate_tables.csv), [12월 6일까지의 경량 집계 262개 ZIP](../../TR-C/evidence/aggregate_tables.zip)에 있다. 원래 파일명의 날짜와 실험 범위를 유지했다. 여러 판본을 한 모집단처럼 합산하지 않는다.
 
@@ -25,6 +25,18 @@
 
 [교차로 상공 PNG](scene/junction.png) · [지주 높이 PNG](scene/pole.png) · [카메라 좌표·프레임·녹화 SHA-256](scene/capture.json).
 CARLA 1.0에서 **Town10HD_Opt, 교차로 189의 G1 주행 2 녹화**를 별도 GPU 렌더링 서버로 재생했다. 프레임 52558에서 30 m 안 차량은 9대였다. 7대안 자세 665의 위치 부근에서 RGB 카메라를 수평에 더 가깝게 두었다. LiDAR 광선이나 검출 상자를 덧그리지 않았다. 사진은 성능 측정 후 별도 촬영한 시뮬레이션 장면이지 인천 현장 사진이 아니다. 시뮬레이터·지도 자산: CARLA 프로젝트.
+
+## 어느 범위에서 무엇을 검출했나?
+
+인천 연구는 여러 **구역**의 지주·도로·횡단보도를 사용한 정적 관측 분석이다. CARLA 배치 결과는 **Town10HD 교차로 189 한 곳**에서 나왔다. 중심 반경 55 m 이내의 지주를 후보로 삼고, 검출기는 중심 기준 X·Y ±48 m 점군을 읽는다. 평가는 교차로 경계 사각형과 **경계에서 바깥으로 약 40 m 뻗은 각 진입·진출 주행 차로**의 합집합 안에 중심이 있는 차량을 대상으로 했다. 따라서 도시 전체도, 중심 반경 40 m 원도 아니다.
+
+![확인 주행의 실제 융합 LiDAR 점군과 차량 예측·정답](detection/pointpillars.png)
+
+사전에 선택한 7대 배치, 확인 주행 2의 중간 tick 100(0부터 시작)을 지정해 기존 가중치로 재추론했다. **416,625점, 평가 대상 차량 23대 중 정검출 13·미검출 10·오검출 0**이었다. 주황 점선은 정답이 있지만 놓친 차량, 녹색 실선은 맞은 예측이다. 보라색 사각형은 검출기 입력 경계이며 미검출 10대 중 5대는 정답 중심이 이 경계 밖이다. 모든 미검출을 지주 배치나 가림 탓으로 돌릴 수 없다. 3D IoU ≥0.5, 검출 점수 ≥0.30으로 대응시킨 차량 슬롯 13개가 기존 프레임 기록과 일치했다. [예측 좌표·점수·GT와 체크포인트 hash](detection/frame.json). 사진과 동일 프레임이 아니며, 한 프레임의 검출 대수는 주행 전체 AP가 아니다.
+
+**어떤 학습인가?** 배치 규칙을 강화학습한 것이 아니라, CARLA 차량의 3D 정답 상자로 **OpenPCDet PointPillars 검출기**를 처음부터 지도학습했다. 1~3대 융합 XYZI → 기둥별 특징 → 평면 특징 지도 → 차량 존재 점수·3D 상자·방향을 출력한다. Town10HD 학습 교차로 3곳(12주행 576프레임), 검증 교차로 1곳(2주행 96프레임)을 분리했다. AdamW, 학습률 0.001, batch 4, 90° 단위 회전 증강, 6 epochs·864 updates. 개발 검증 AP@0.5는 35.10이다. 평가할 지주·자세를 고르는 라이브러리 전이 및 GREEDY와 역할이 다르다.
+
+**진행 스냅샷 (12월 10일 16:20 KST).** 기존 검출기와 교차로 189의 배치 평가는 완료됐다. 새 1~10대 검출기용 자료는 완료 주행 기준 훈련 **30/84주행(2,400/6,720프레임)**, 검증 **10/10주행(800/800프레임)**. 새 정식 학습 manifest는 아직 없었다. 이 수집을 새 모델 학습 완료나 미사용 Town 배치 검증으로 해석하지 않는다.
 
 ## 시간과 성능을 인용할 때
 
@@ -57,3 +69,12 @@ VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json DISPLAY=:1 \
 ```
 
 [입력 hash 목록](tables/source_sha256.json)은 표 재추출용이다. 원시 점군, 전체 visibility 캐시, 녹화 원본, 가중치, 라이선스 파일, 제3자 거리영상은 GitHub 배포 대상에서 제외했다. 이 자료만으로 원시 검출기 추론까지 독립 재실행할 수 있다는 뜻은 아니다.
+
+기존 G1 원본과 OpenPCDet 전용 GPU 환경이 있는 서버에서 프레임 그림만 재생성하는 명령(모델 학습이나 서버 기동 없음):
+
+```bash
+CUDA_VISIBLE_DEVICES=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  "$HOME/.local/share/trc-pcdet-20261207/venv/bin/python" -I -B \
+  presentations/rsu_20261210/render_detection.py "$ARCHIVE/trc_carla_g1_20261208_r1" \
+  "$ARCHIVE/trc_carla_library_k10_20261208_r1" /tmp/rsu-frame-repeat
+```
