@@ -1,21 +1,23 @@
-"""Rebuild the Korean PPTX using only the published CSVs and CARLA stills."""
+"""Build the short Korean talk with native tables, diagrams and an embedded MP4."""
+import argparse
 import csv
-import io
 import json
 from pathlib import Path
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon
 
 from pptx import Presentation
-from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.util import Inches, Pt
 
 HERE = Path(__file__).resolve().parent
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--poster-only",action="store_true",help="Use the MP4 poster and link instead of media for PDF conversion")
+parser.add_argument("--output",type=Path)
+args=parser.parse_args()
+if args.poster_only and (not args.output or args.output.resolve()==HERE/"RSU_LiDAR.pptx"):
+    parser.error("Use a separate --output for the PDF intermediate")
+poster_only=args.poster_only
+output=args.output or HERE/"RSU_LiDAR.pptx"
 P = Presentation()
 P.slide_width, P.slide_height = Inches(13.333), Inches(7.5)
 P.core_properties.title = "노변 LiDAR 배치: 기존 도로의 해를 새 교차로에 재사용할 수 있는가?"
@@ -56,13 +58,6 @@ def page(section,title,source,note):
     return s
 
 
-def lines(s,items,start=2.0,step=1.30):
-    for i,(label,msg) in enumerate(items):
-        y=start+i*step
-        text(s,.65,y,2.35,.75,label,19,teal,True)
-        text(s,3.0,y,9.58,step-.06,msg,18)
-
-
 def table(s,headers,rows,widths,y=1.95,height=3.8,sz=16):
     tb=s.shapes.add_table(len(rows)+1,len(headers), Inches(.64), Inches(y),
                           Inches(sum(widths)), Inches(height)).table
@@ -81,187 +76,114 @@ def takeaway(s,msg):
     text(s,.68,6.15,12.0,.70,msg,17,teal,True)
 
 
-def chart(s,labels,series,ymin,ymax):
-    d=CategoryChartData();d.categories=labels
-    for name,vals in series: d.add_series(name,vals)
-    ch=s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(.65), Inches(1.93),
-                          Inches(12.02), Inches(3.96), d).chart
-    ch.font.name=font;ch.font.size=Pt(13)
-    ch.value_axis.minimum_scale=ymin;ch.value_axis.maximum_scale=ymax
-    ch.has_legend=True;ch.legend.position=XL_LEGEND_POSITION.BOTTOM;ch.legend.include_in_layout=False
-    for ser,c in zip(ch.series,["7EA9AC","007672"]):
-        ser.format.fill.solid();ser.format.fill.fore_color.rgb=color(c)
-
-
 def rows(name):
     with (HERE/"tables"/name).open() as f: return list(csv.DictReader(f))
 
 
+def flow(s, stages, y=2.38):
+    # Editable native PowerPoint shapes, with a dedicated connector between steps.
+    for i,(label,title,detail) in enumerate(stages):
+        x=.65+3.12*i
+        box(s,x,y,2.73,.075,teal if i<3 else "BD653A")
+        text(s,x,y+.17,2.76,.42,label,13,grey,True)
+        text(s,x,y+.74,2.75,.68,title,22,ink,True)
+        text(s,x,y+1.43,2.75,.9,detail,16,grey)
+        if i<3:
+            a=s.shapes.add_shape(MSO_SHAPE.CHEVRON,Inches(x+2.78),Inches(y+.88), Inches(.25), Inches(.34))
+            a.fill.solid();a.fill.fore_color.rgb=color("93ABA6");a.line.fill.background()
+
+
 k=rows("library_k.csv")
+status=json.loads((HERE/"tables/stage_snapshot.json").read_text())
+media=HERE/"video"
+movie_url="https://github.com/Geppetto0608/3D-LiDAR-optimal-deployment/raw/refs/heads/main/presentations/rsu_20261210/video/drive2_k7.mp4"
+
 s=P.slides.add_slide(P.slide_layouts[6])
 s.shapes.add_picture(str(HERE/"scene/junction.png"),0,0,width=P.slide_width,height=P.slide_height)
-box(s,0,4.25,13.333,3.25,dark)
-text(s,.65,4.49,12,.44,"연구 진행 보고   /   2026.12.10",15,"A5D5CF",True)
-text(s,.64,5.02,12.15,1.52,"노변 LiDAR 배치\n새 교차로에서 어디부터 평가할 것인가?",32,"FFFFFF",True)
-text(s,.67,6.83,11.8,.37,"합성 도로 → 인천 공개지도 → CARLA 차량 검출   |   사진: Town10HD_Opt, 교차로 189",13,"C4DBD7")
-s.notes_slide.notes_text_frame.text="발표용 CARLA RGB 재생 촬영이다. 현장 사진이나 성능 평가의 단일 증거가 아니다."
+box(s,0,4.65,13.333,2.85,dark)
+text(s,.7,4.88,12,.48,"RSU 배치 연구   /   2026.12.10",17,"A5D5CF",True)
+text(s,.68,5.56,12,1.1,"새 교차로에서 어디부터 평가할 것인가?",35,"FFFFFF",True)
+text(s,.7,6.74,12,.45,"도로 배치 라이브러리   →   설치 후보   →   차량 검출",18,"D6E6E3")
+s.notes_slide.notes_text_frame.text="합성·인천은 정적 기하 관측, CARLA는 실제 차량 검출이다. 동일 성능 지표로 합산하지 않는다. 사진은 Town10HD 교차로 189 주행 2의 별도 기록 재생이다."
 
-s=page("01   연구 질문","제한된 평가 기회를 어느 지주와 자세에 쓸 것인가?","연구 개요: 저장소 README · LIBRARY_STORAGE_PROTOCOL.md","P는 설치 배치, D는 물리적으로 가능한 모든 자세, Q는 센서 수가 아니라 새 지도에서 성능을 직접 평가할 자세 수다.")
-lines(s,[("입력","새 도로의 형상·설치 가능 지주와 센서 예산 K. 한 자세는 (x, y, z, yaw, pitch)."),
-         ("비교 질문","동일한 수 Q의 자세를 평가한다면 과거 배치에서 전이한 후보가 무작위·도로 기하 후보보다 좋은가?"),
-         ("평가 단위","합성 지도는 정적 coverage, 공개지도는 서비스·비용 제약, CARLA는 차량 검출 AP와 차량별 공백을 본다.")])
-takeaway(s,"자세 평가 한도 Q, 설치 대수 K, 조사할 지주 수는 서로 다른 예산이다.")
+s=page("01   배치 파이프라인","과거 도로의 해에서 새 설치 후보를 만든다","LIBRARY_STORAGE_PROTOCOL.md · prototype_segments.py · CARLA_LIBRARY_K10.md","A는 같은 유형의 교차로 간 전이, B는 연결 구간의 부분 후보 조합이다. 가지·측면·상대 자세를 보존하고 허용 지주로 투영한다. 일부 정적 시험만 기하 후보로 보충한다. CARLA에서는 대수별로 하나의 라이브러리 배치를 직접 제안했다.")
+flow(s,[("01  오프라인","배치 저장","도로 형상 · K별 배치"),("02  대응","도로 매칭","가지 · 설치 측면"),("03  전이","자세 투영","상대 위치 · 높이 · 방향"),("04  새 지도","선택·검산","제약 충족 · 관측 평가")])
+takeaway(s,"K = 설치할 센서 수     /     Q = 직접 평가할 자세 수")
 
-s=page("02   배치 방법","기존 해를 절대좌표가 아닌 도로 기준으로 저장한다","구현: prototype_segments.py · LIBRARY_STORAGE_PROTOCOL.md · RESEARCH_STATUS_20261127.md","오프라인 해는 해당 공간의 feasible 해다. bound/gap을 함께 보존하며 전역 최적이라 부르지 않는다.")
-lines(s,[("① 저장","지도 유형·폭·가지, K별 복수 feasible 배치, 자세별 관측 mask와 목적값·bound·gap을 기록한다."),
-         ("② 전이·조합","A: 같은 유형 교차로의 가지·측면·상대 위치·자세를 투영한다. B: 연결 도로의 구성 구간 후보를 조합한다."),
-         ("③ 선택·검산","설치 가능한 후보만 남기고 필요한 경우 기하 후보로 보충한다. 새 지도에서 직접 평가한 후 같은 선택기로 조합한다.")])
-takeaway(s,"u = (s − s_min)/(s_max − s_min)   →   s′ = s′_min + u(s′_max − s′_min)")
+s=page("02   실험 설계","세 실험은 서로 다른 질문에 답한다","RESEARCH_STATUS_20261127.md · TRC_FACTORIAL_FINAL_ANALYSIS · TRC_SPATIAL_TRANSFER_RESULTS · CARLA_G1_COST","합성 개발 지도 8개, 보류 지도 8개는 서로 다른 실험이다. 인천은 여러 구역의 정적 서비스 결정이며 시 전체를 센서로 계측한 것이 아니다. CARLA의 배치·연속성 평가는 Town10HD 한 교차로에서 이루어졌다.")
+table(s,["실험","공간","고정 조건","평가 지표"],[
+    ["합성 도로","유형 A / 연결형 B","Q=256 · 같은 선택기","도로 coverage"],
+    ["인천 공개지도","지구·연결 교차로","조사 지주 또는 자세 예산","횡단보도 · 접근로"],
+    ["CARLA","교차로 189 + 접근로","같은 주행 · 고정 검출기","3D AP · 검출 공백"]],[2.15,3.0,4.22,2.65],height=3.37,sz=18)
+takeaway(s,"정적 coverage와 차량 검출 AP는 다른 지표다.")
 
-s=page("03   목적과 제약","같은 물리·제약에서 후보 생성과 최종 선택을 분리한다","목적함수·프로필: 저장소 README · docs/research/TRC_COMPARISON_PROTOCOL.md","실험별로 활성화한 제약만 비교한다. Q는 후보 예산, 비용은 단가를 가정한 지수이며 실제 설치 견적이 아니다.")
-lines(s,[("관측률","표적 j의 관측 횟수 dⱼ = Σᵢ vᵢⱼ. 한 번 이상 관측한 표적의 비율이 coverage, 두 번 이상은 중복 관측이다."),
-         ("설치 조건","대수 ≤ K, 지주당 1대, 최소 간격, 설치비 상한. 일부 실험은 중요구역 하한·중복 요구·정적 가림을 추가했다."),
-         ("선택기","GREEDY는 남은 표적을 가장 많이 추가하는 후보부터 고른다. 보정·교환 또는 MILP를 적용해도 후보군 비교 때는 선택기를 맞춘다.")])
-takeaway(s,"‘시간 안에 feasible 해 미발견’과 ‘해가 없음을 solver가 인증’한 경우는 분리한다.")
+s=page("03   정적 관측 결과","같은 256자세에서 무작위보다 좋은 후보를 얻었다","TRC_FACTORIAL_FINAL_ANALYSIS_20261204.md · RESERVED_AUDIT_20261202.md · TRC_POLE_SURVEY_RESULTS.md","개발 지도는 60초 내 공동 feasible 쌍의 지도 균등 평균. 보류 지도는 공동 충족 177조건. 영종은 47곳에서 방법별 8개 지주 조사, 최대 2대 설치. 양쪽 다 횡단보도 5/7을 관측했다. 비율 차이와 표본 수를 혼용하지 않는다.")
+table(s,["대상","비교","라이브러리 결과"],[
+    ["합성 개발 8개","무작위 256 대비","+1.74%p"],
+    ["합성 보류 8개","무작위 256 대비","+1.82%p"],
+    ["합성 개발 8개","전체 후보 + 같은 선택기 대비","+0.02%p"],
+    ["영종 지주 조사","접근로 관측 / 140점","88점  vs  단순 규칙 95점"]],[3.3,4.35,4.37],height=3.7,sz=18)
+takeaway(s,"후보 품질 이득은 관측됐다. 전수 계산보다 빠르거나 설치비가 줄었다는 뜻은 아니다.")
 
-s=page("연구 출발점   /   9월","전이 실험 전에는 지도마다 처음부터 배치했다","자료: README ‘기존 전체 도로용 MAPPO v3 결과’ · 9월 v2 세미나와 구분","100 m × 100 m, 0.5 m 격자에서 mesh LOS와 FOV를 함께 평가한다. 이 실험의 MAPPO는 후속 국소 보정 정책과 다르다.")
-lines(s,[("공통 환경","직선·T자·십자, 도로 셀별 1·1.5·2 m 표적. 기본 R30 모델은 거리 30 m, 수평 360°, 수직 26.9°."),
-         ("3가지 방법","GREEDY: 추가 표적 최대. MILP: 후보를 조합해 at-most-K 최적화. MAPPO: 위치·높이·yaw·pitch를 포함한 11개 이산 행동."),
-         ("v3 결과","6개 시나리오 × K=1~6 × 5 trials = 180회. 36조건 대표 배치 평균 86.836%, 최선 결정적 정책 평가 평균 83.109%.")])
-takeaway(s,"대표 배치에는 학습 중 최선안과 yaw 보정이 포함된다. 이 수치를 10월 전이 성능과 직접 비교하지 않는다.")
+s=page("04   CARLA 실험 조건","교차로 내부와 각 진입·진출로 약 40 m를 평가한다","G1 spec.json · roi.json · tables/junction_189_poses.csv · scene/capture.json","도로 ROI는 교차로 경계 사각형과 각 차로의 40m 띠 합집합이다. 단순 반경 40 m 원이 아니다. 검출기 입력 경계 밖이라도 도로 ROI 안에 중심이 있는 GT는 분모에 남긴다.")
+s.shapes.add_picture(str(HERE/"scene/junction.png"), Inches(.64), Inches(2.01),width=Inches(5.93),height=Inches(3.34))
+for i,(a,b) in enumerate([("지도","Town10HD · 교차로 189"),("후보","반경 55 m · 지주 54곳 · 1,080자세"),("입력","교차로 중심 X·Y 각각 ±48 m"),("주행","40 / 50 / 60대 · 각 20초 · 10 Hz")]):
+    y=2.02+i*.85
+    text(s,6.88,y,1.05,.55,a,17,teal,True)
+    text(s,7.98,y,4.66,.72,b,17)
+takeaway(s,"설치 가능한 범위, 점군 입력 범위, 차량을 채점하는 도로 영역은 서로 다르다.")
 
-s=page("04   합성 도로 / 10월","전이한 배치는 개선됐다. MAPPO의 추가 이점은 없었다.","자료: tables/prototype_full_grid_comparison.csv · tables/prototype_full_grid_summary.csv","T자·십자 4개 target, K=3,4. 동일 초기값 18개에서 LS 18회, fresh MAPPO 54회. 초기값마다 MAPPO 세 seed를 평균한 뒤 동일 가중.")
-table(s,["동일 초기값 18개","평균 coverage","기록된 평균 온라인 시간"],
-      [["전이·보간 초기 배치","95.661%","별도 집계"],["국소 탐색(LS)","97.642%","3.91초"],["국소 MAPPO (3 seed)","97.087%","61.18초"]],[4.4,3.0,4.5],height=3.1)
-text(s,.7,5.26,11.9,.65,"0.5 m 전체 후보 격자에서 72개 배치 모두 포함·관측 밀도 일치. 기준선 8개는 모두 시간 제한 해.",17)
-takeaway(s,"독립 source 간 보간은 24건 중 2건만 가능했다. 가지·측면 배분이 다르면 좌표 평균을 강제하지 않았다.")
+s=page("05   검출 파이프라인","LiDAR 점군을 차량의 3D 상자로 바꾼다","CARLA_DETECTOR_DEVELOPMENT.md · model_config.json · tables/stage_snapshot.json","OpenPCDet PointPillars: 센서별 XYZI를 공통 좌표에 융합한다. 0.375 m 기둥별 특징을 BEV 격자에 놓고 2D backbone과 anchor head를 사용한다. CARLA 생성 차량의 3D 정답 상자로 분류·위치·방향을 지도학습한다. 위치를 고르는 MAPPO가 아니다.")
+flow(s,[("01  입력","점군 융합","동기화된 XYZI"),("02  표현","기둥 특징","0.375 m 격자"),("03  검출","PointPillars","상자 · 점수 · 방향"),("04  평가","차량 ID 대조","3D IoU ≥ 0.50")],y=1.82)
+table(s,["학습 / 검증","입력 센서","최적화","개발 검증 AP"],[["576 / 96프레임","1~3대 융합","AdamW · 6 epochs","35.10"]],[3.1,2.5,3.45,2.97],y=4.66,height=1.12,sz=16)
+takeaway(s,"학습한 것은 검출기다. 배치 점수 계산 시 가중치는 고정한다.")
 
-s=page("05   동결 비교 / 11~12월","같은 256자세라면 라이브러리가 무작위보다 나았다","자료: TRC_FACTORIAL_FINAL_ANALYSIS_20261204.md · RESERVED_AUDIT_20261202.md · fill_evidence/summary.json","개발 지도 8개, A/B·mixed/dense·비용/중요구역·K를 교차. 7,360개 완료 작업은 독립 지도 7,360개가 아니다. 60초 내 두 방법 모두 feasible인 대응쌍을 지도 균등 집계.")
-table(s,["시험","대조군","라이브러리 − 대조군"],[
-    ["개발 지도 8개 / 같은 선택기","무작위 256자세","+1.739%p"],
-    ["개발 지도 8개 / 같은 선택기","전체 후보 GREEDY+보정·교환","+0.024%p"],
-    ["보류 지도 8개 / 공동 충족 177조건","무작위 256자세","+1.82%p"],
-    ["개발 A / 기하 보충 후보 고정","전이 슬롯만 무작위 교체","+2.28%p"]],[4.6,4.4,3.0],height=3.38)
-takeaway(s,"전체 후보에 대해 우월하거나 동일 품질에 더 빨리 도달한다는 증거는 없었다.")
+s=page("06   검출 영상","같은 시각의 도로 영상과 LiDAR 검출","video/drive2_k7.mp4 · 20초 / 200프레임 / 주행 2 / 사전 선택한 7대","왼쪽은 같은 recorder 파일을 별도 서버에서 재생한 지주 부근 카메라, 오른쪽은 저장된 7대의 점군과 고정 검출기의 실제 예측이다. 차량 종류·위치·자세 해시와 검출된 GT 차량 슬롯이 매 tick 검증됐다. 초록은 정검출, 주황은 미검출, 분홍은 오검출. score ≥0.30, 3D IoU ≥0.50. ID는 GT 슬롯이며 추적기가 추정한 ID가 아니다.")
+# Use a large, uncropped picture on PDF; pptx embeds the same MP4 bytes in the package.
+x,y,w,h=.70,1.50,9.60,5.40
+if not poster_only:
+    s.shapes.add_movie(str(media/"drive2_k7.mp4"), Inches(x), Inches(y), Inches(w), Inches(h),
+                       poster_frame_image=str(media/"poster.jpg"),mime_type="video/mp4")
+else:
+    poster=s.shapes.add_picture(str(media/"poster.jpg"),Inches(x), Inches(y), Inches(w), Inches(h))
+    poster.click_action.hyperlink.address=movie_url
+text(s,10.68,2.52,2.03,.54,"확인 주행 2",20,ink,True)
+text(s,10.68,3.13,2.03,.52,"7대 융합 · 20초",15,grey)
+link=text(s,10.68,4.34,2.1,.62,"MP4 열기",20,teal,True)
+for para in link.text_frame.paragraphs:
+    for run in para.runs: run.hyperlink.address=movie_url
 
-s=page("06   밀도 민감도","설치 영역을 넓히면 어떤 후보를 놓치는가?","자료: docs/research/TRC_SIDEWALK_WIDTH_LADDER_RESULTS_20261204.md","주 조건 4개 셀, 두 번 순차 계측. 270/270 검산. 표는 가장 높은 밀도에서 주 지도·장면 균등 평균이다.")
-table(s,["최고 밀도 / 같은 선택기","300초 coverage","최종 반환 시간"],[
-    ["전체 후보","91.192%","39.61초"],["라이브러리 256","89.898%","18.40초"],
-    ["무작위 256 / 512","86.459% / 89.360%","3.91초 / 5.19초"],["기하 256","76.052%","20.74초"]],[5.0,3.4,3.6],height=3.4)
-takeaway(s,"목표 70%에 먼저 도달했는지는 별개다. 고밀도 주 조건에서 library의 중앙 시간 이점은 −1.283초였다.")
+s=page("07   CARLA 결과","사전에 고른 7대와 확인 후 가장 좋았던 9대","tables/library_k.csv · 동일 확인 주행 2 · 방문 27건 / 유효 경계 통과 12건","선택 주행 0·1에서 최고 AP의 1점 이내 후보 중 연속성 위험 최소를 정했다. 확인 주행 2를 보고 9대를 고른 것은 아니다. 9·10대는 K=8의 중첩 확장이고 K≤8은 서로 다른 source 해다. 4대 이상은 기존 검출기의 학습 범위 밖이다.")
+table(s,["설치","확인 AP ↑","경계 무중단 ↑","0.3초 이상 공백 ↓"],[
+    [r["k"]+("대 · 사전 선택" if r["k"]=="7" else "대 · 사후 최고" if r["k"]=="9" else "대"),
+     f'{float(r["check_ap50"]):.2f}',r["unbroken"]+" / 12",r["long_gap"]+" / 27"]
+    for r in k if r["k"] in ("3","7","9","10")],[3.3,2.38,2.85,3.49],height=3.75,sz=19)
+takeaway(s,"9대는 12번 중 9번 경계에서 끊기지 않았지만, 27회 방문 중 20회에는 공백이 있었다.")
 
-s=page("07   인천 공개지도","조사 목록은 바뀌었지만 설치 서비스가 개선되지는 않았다","자료: TRC_POLE_SURVEY_RESULTS.md · TRC_SPATIAL_TRANSFER_RESULTS.md · TRC_CHEONGNA_REOPT_RESULTS.md","영종 두 연결 교차로. 가로등 좌표와 공개지도 기반 정적 모델이다. 실제 승인·실측 설계 높이의 검출 성능은 없다.")
-table(s,["영종 / 후보 47곳 → 조사 8곳 → 설치 ≤2대","라이브러리","횡단보도·접근로 우선"],[
-    ["관측 횡단보도 대표점","5/7","5/7"],["접근로별 60% 충족","4/7","4/7"],
-    ["관측한 접근로 표본","88/140","95/140"],["최장 연속 사각","32 m","28 m"]],[6.1,2.65,3.25],height=3.27)
-text(s,.69,5.38,12,.7,"별도 인천 4개 구역, Q=256: 라이브러리가 무작위 대비 +2.70%p, 전체 후보 대비 −0.87%p.",17)
-takeaway(s,"두 조사 목록은 2곳만 겹쳤다. 이 이산 도메인의 47곳 전체로도 2대로는 모든 서비스 하한을 못 맞췄다.")
+s=page("08   계산 비용","전체 후보에서 LiDAR 2대를 고르는 데 14시간 29분","tables/g1_time.csv · tables/greedy.csv · tables/library_k.csv","합계는 주행 녹화, 준비, 점군 수집, 후보별 추론·선택을 포함한다. G1은 모든 후보 1,080개를 수집한 뒤 GREEDY로 첫 자세 1,080개, 둘째 1,060개를 평가했다. 라이브러리 개발 점검은 이미 저장된 점군을 재사용했다. 그 7분 23초와 G1을 나누어 speedup을 제시하지 않는다.")
+table(s,["단계","작업량","시간"],[["준비·녹화","3개 주행","1분 37초"],["점군 수집","1,080자세 × 3주행","7시간 45분"],["GREEDY 선택","1,080개 + 1,060개 평가","6시간 43분"]],[3.52,4.64,3.86],height=3.30,sz=19)
+takeaway(s,"라이브러리 K=1~10은 저장 점군 평가 약 7분 23초. 같은 출발점의 시간 비교는 아니다.")
 
-s=page("08   조건 변화와 학습","어떤 조건에서 과거 지식이 도움이 되지 않았나?","자료: revision_01/{ADAPTIVE,CONDITION_TRANSFER,PAIR_ROLE,TRUST_GATE}_RESULTS.md","조건 변화, 쌍 역할, 학습 게이트는 별도 시험이다. 같은 지도를 중복 독립 표본으로 간주하지 않는다.")
-lines(s,[("적응 질의","인천 3개 구역 모두 첫 제약 충족에 32질의씩 절약. 더 엄격한 주 목표는 연수만 양쪽 달성, 기하 128회·라이브러리 160회."),
-         ("센서 쌍","source의 512쌍에 접근로별 관측 역할을 저장. 별도 8개 교차로에서 Q=32 후보·서비스 결과는 기존 조건맞춤형과 같았다."),
-         ("학습 선택","새 교차로 8곳 중 가능한 5곳에서는 공통 탐색 8자세만으로 전수 최소 비용지수에 도달. 학습 규칙의 추가 이득 없음.")])
-takeaway(s,"질의 절약, 계산시간 단축, 실제 설치비 절감은 따로 검증해야 한다.")
+s=page("09   진행 현황","배치 실험은 완료, 새 검출기용 자료는 수집 중",
+       status["as_of"][:16].replace("T"," ")+" KST · tables/stage_snapshot.json","신규 학습 컬렉션은 Town10HD 6개 훈련 교차로와 2개 검증 교차로로 나뉜다. 진행 중인 주행은 합산하지 않는다. 모델 성능 및 다른 Town의 방법 우위는 미확정이다.")
+tr=sum(status["shards"][n]["drives"] for n in ("train_a","train_b","train_c"))
+val=status["shards"]["val"]["drives"]
+table(s,["단계","대상","상태"],[["배치·연속성","교차로 189 / K≤10","완료"],
+    ["신규 검출기 자료","1~10대 융합 / 훈련 6곳 / 검증 2곳",f"훈련 {tr}/84 · 검증 {val}/10 주행"],
+    ["다음 정식 비교","미사용 교차로 · 같은 평가 예산","라이브러리 vs 기하 vs 무작위"]],[3.13,4.90,3.99],height=3.25,sz=17)
+takeaway(s,"다음 질문: 같은 수의 첫 설치안을 검사하면, 과거 도로 경험이 검출 공백을 줄이는가?")
 
-s=page("CARLA   /   평가 범위","보는 곳은 교차로와 접근로다. 도시 전체가 아니다.","G1 spec.geometry · scripts/carla_g1_capture.py · scripts/carla_g1_select.py · docs/research/TRC_SPATIAL_TRANSFER_RESULTS.md","평가용 도로 다각형은 교차로 경계 사각형과 각 주행 차로를 경계 밖으로 약 40 m 연장한 띠의 합집합이다. 교차로 중심 반경 40 m 원이 아니다. GT나 예측 상자의 중심이 영역 안인지 판정한다.")
-table(s,["무엇의 경계인가?","이번 실험에서의 의미"],[
-    ["배치 후보","Town10HD 교차로 189의 중심 반경 55 m에서 지주 54곳, 총 1,080자세"],
-    ["검출기 입력","교차로 중심 기준 X·Y 각각 ±48 m, Z는 −4~8 m. 전 지도 점군이 아니다."],
-    ["차량 검출 평가","교차로 내부 + 각 진입·진출 주행차로 약 40 m. 도로 밖은 제외하되 도로 안의 미검출 차량은 유지."],
-    ["인천 공개지도와의 차이","앞선 인천 연구는 여러 구역의 정적 도로·횡단보도 관측률. 인천 전체 차량의 검출 성능이 아니다."]],
-      [3.14,8.88],height=3.76,sz=16)
-takeaway(s,"설치 지주 반경, 검출기가 읽는 정사각형, 점수를 매기는 도로 영역은 서로 다르다.")
+s=page("부록 A   /   연구 이력","전이·보정·고밀도 실험의 대표 결과","prototype_full_grid_comparison.csv · TRC_SIDEWALK_WIDTH_LADDER_RESULTS · PAIR_ROLE_RESULTS · TRUST_GATE_RESULTS","10월 초기값 18개·국소 MAPPO 54회: 18개 조건에서 모두 LS가 MAPPO 평균보다 높았다. 12월 사다리 시험은 270개 작업, 최고 밀도 4개 주 조건 집계다. 0.5 m 전체 격자 따로 계산한 제한시간 MILP 8개는 최적성 미인증이다.")
+table(s,["비교","조건","결과"],[["전이 초기 / LS / MAPPO","동일 초기 배치 18개","95.66 / 97.64 / 97.09%"],
+    ["전체 / library / random","고밀도 · Q=256 (full 제외)","91.19 / 89.90 / 86.46%"],
+    ["지주 조사 8곳","영종 · 최대 2대","횡단보도 양쪽 5/7"],
+    ["학습 규칙 추가","신규 인천 교차로 8곳","Q=32에서 비용 개선 없음"]],[3.85,3.79,4.38],height=3.8,sz=16)
+takeaway(s,"대수 K, 자세 조회 Q, 조사할 지주 수를 같은 예산처럼 비교하지 않는다.")
 
-s=page("09   CARLA / 촬영","차량이 있는 같은 교차로를 두 시점에서 본다","CARLA 1.0 · Town10HD_Opt / 189 · record2 재생 · scene/capture.json","왼쪽은 상공, 오른쪽은 7대 제안 중 pose 665 지주 부근 발표용 RGB 카메라다. 같은 시뮬레이터 프레임이며 LiDAR 영상이나 검출 정답 오버레이가 아니다.")
-for i,(im,caption) in enumerate([("junction","상공에서 본 교차로와 진입로"),("pole","7대안의 자세 665: 지주 부근에서 본 시야")]):
-    s.shapes.add_picture(str(HERE/"scene"/(im+".png")), Inches(.62+i*6.15), Inches(2.12),width=Inches(6.03),height=Inches(3.392))
-    text(s,.63+i*6.15,5.59,6,.5,caption,17,ink,True)
-takeaway(s,"두 사진은 성능표를 만든 뒤 동일 주행 기록으로 별도 촬영한 실제 시뮬레이터 RGB 프레임이다.")
-
-s=page("10   CARLA / 검출 실험","같은 차량을 다시 달리게 하고 자세별 점군을 비교한다","실행 명세: CARLA_G0_RESULTS.md · CARLA_FOLLOWUP_QUEUE.md · CARLA_G1_COST.md · CARLA_LIBRARY_K10.md","별도 서버 첫 재생 비교: 200프레임 기준 센서 5cm 복셀 일치, XYZI 바이트 39/200. 새 Town 일반화나 원시점군 비트 결정성 보장이 아니다.")
-lines(s,[("입력","Town10HD 교차로 189, 지주 54곳 × 20자세. 차량 40·50·60대의 서로 다른 주행을 각 20초, 10 Hz로 기록했다."),
-         ("검출","선택한 K개 점군을 융합해 고정 PointPillars로 재검출한다. 기준 검출기는 K=1~3 입력으로 학습하여 4~10대는 학습 범위 밖이다."),
-         ("차량 ID","녹화 식별자+차량 슬롯으로 동일 GT 차량의 방문을 연결한다. 0.3초 이상 공백과 경계 ±5프레임 연속 검출을 분리한다.")])
-takeaway(s,"차량별 검출 연속성이지 실제 추적기의 ID 유지율이나 충돌 위험 예측이 아니다.")
-
-status=json.loads((HERE/"tables/stage_snapshot.json").read_text())
-old=status["previous_detector"]
-s=page("CARLA   /   학습 방법","학습한 것은 배치 정책이 아니라 차량 검출기다","CARLA_DETECTOR_DEVELOPMENT.md · scripts/carla_pointpillars_train.py · tables/stage_snapshot.json","OpenPCDet PointPillars를 처음부터 지도학습했다. 전이·GREEDY가 지주/자세를 고르고, 고정된 검출기가 배치를 채점한다. 학습 loss는 epoch 평균 2.575에서 1.382까지 감소했지만 이 사실만으로 배치 일반화를 주장하지 않는다.")
-table(s,["단계","방법과 실제 사용한 자료"],[
-    ["① 데이터·정답","1~3대의 동기화된 XYZI 점군을 융합. CARLA 차량의 중심·크기·방향으로 3D 정답 상자를 구성."],
-    ["② 지도학습","기둥(0.375 m)별 특징 → 위에서 본 2D 특징 지도 → 차량 상자·점수·방향 예측. 분류·위치·방향 오차로 학습."],
-    ["③ 분리와 설정","학습: 교차로 23·468·719, 12주행 576프레임. 검증: 895, 2주행 96프레임. AdamW, 학습률 0.001, batch 4, 90° 단위 회전 증강."],
-    ["④ 고정 후 평가",f'6 epochs / {old["steps"]} updates. 개발 검증 AP@0.5 = {old["dev_vehicle_ap50_allpoints"]:.2f}. 이후 다른 교차로 189 배치를 같은 가중치로 평가.']],
-      [2.62,9.4],height=3.8,sz=16)
-takeaway(s,"검증 AP 35.10은 검출기 학습 검증값이다. 배치 실험의 AP와 평가 도로·교통·영역이 다르다.")
-
-frame=json.loads((HERE/"detection/frame.json").read_text())
-s=page("CARLA   /   실제 검출","7대가 본 점군과 PointPillars의 차량 검출","detection/frame.json · 확인 주행 2 / tick 100 · 점수 ≥0.30, 3D IoU ≥0.50","좌측은 지면 기준 높이로 명암을 준 융합 점군, 우측은 같은 점군 위의 예측·GT 상자다. 3D에서 판정하고 평면에 투영했다. 점선 사각형은 검출기 입력 범위다. 녹색은 맞힌 예측, 하늘색은 대응 GT, 주황색은 미검출 GT, 분홍색은 오검출이다. RGB 재생 사진과 동일 프레임이라고 가정하지 않는다.")
-s.shapes.add_picture(str(HERE/"detection/pointpillars.png"), Inches(1.25), Inches(1.52),width=Inches(10.82),height=Inches(4.33))
-takeaway(s,f'{frame["points"]:,}점 · 차량 {frame["gt"]}대 중 {frame["tp"]}대 검출 · 오검출 {frame["fp"]} · 미검출 {frame["fn"]}대 중 {frame["missed_gt_outside_input_xy"]}대는 중심이 입력 범위 밖. 단일 예시이지 평균 AP가 아니다.')
-
-s=page("11   CARLA / 비용","전체 후보로 LiDAR 2대를 고르는 데 14시간 29분","자료: tables/g1_time.csv · tables/greedy.csv · CARLA_G1_COST.md","1,080개 단독 평가, 첫 센서 고정 후 호환되는 1,060쌍 평가. 비용이 비싼 평가 환경이 존재한다는 결과이지, 라이브러리의 동일품질 가속 배율이 아니다.")
-table(s,["단계","평가 범위","실측 시간"],[
-    ["주행 녹화 및 도메인 준비","3개 주행","1분 37초"],
-    ["점군 수집","1,080자세 × 3주행","7시간 44분 58초"],
-    ["GREEDY 선택","단독 1,080개 + 추가 1,060개","6시간 42분 56초"],
-    ["전체","선택 주행 합산 AP@0.5 = 66.24","14시간 29분 32초"]],[3.95,4.7,3.35],height=3.4)
-takeaway(s,"기존 점군을 재사용한 라이브러리 1~10대 평가 구간은 약 7분 23초. 두 시간의 비율은 속도 향상이 아니다.")
-
-s=page("12   CARLA / 배치 전이","최대 10대를 허용했을 때 사전 규칙은 7대를 골랐다","자료: tables/library_k.csv · CARLA_LIBRARY_K10.md · AP@0.5 (점)", "K별로 1개 배치를 검출 점수를 보지 않고 고정. 주행 0·1 AP 최고에서 1점 이내인 안 중 위험 최소, 동률이면 작은 K. 주행 2는 선택 후에만 읽었다.")
-chart(s,[str(x["k"])+"대" for x in k],[(label,[float(x[field]) for x in k]) for label,field in
-      [("선택 주행 0·1","selection_ap50"),("확인 주행 2","check_ap50")]],0,80)
-takeaway(s,"확인 AP: 사전 선택 7대 62.75, 사후 최고 9대 64.67, 10대 61.76. 9대가 필요·최적이라는 뜻은 아니다.")
-
-s=page("CARLA   /   실제 배치도","사전 선택한 7대안과 확인 주행에서 가장 좋았던 9대안","자료: tables/junction_189_poses.csv · tables/junction_polygons.json · CARLA_LIBRARY_K10.md","하나의 점은 지주, 화살표는 선택된 pose의 yaw다. 색을 칠한 지역은 후보 도메인의 교차로 polygon이며 LiDAR coverage가 아니다. 지도 상하는 CARLA의 Y축으로, 지리적 북쪽이라는 뜻이 아니다.")
-poses=rows("junction_189_poses.csv")
-sites={p["site"]:p for p in poses}
-import math
-fig,axes=plt.subplots(1,2,figsize=(9,3.3),layout="constrained",sharex=True,sharey=True)
-for ax,flag in zip(axes,["k7","k9"]):
-    for poly in json.loads((HERE/"tables/junction_polygons.json").read_text()):
-        ax.add_patch(Polygon(poly,facecolor="#E5EEEE",edgecolor="#A4BABA",lw=.6))
-    ax.scatter([float(p["dx"]) for p in sites.values()],[float(p["dy"]) for p in sites.values()],s=9,c="#91A4A2")
-    for p in poses:
-        if p[flag]=="1":
-            x,y=float(p["dx"]),float(p["dy"]); a=math.radians(float(p["yaw"]))
-            ax.scatter(x,y,s=34,color="#007672")
-            ax.arrow(x,y,7*math.cos(a),7*math.sin(a),width=.48,head_width=2.5,color="#007672")
-    ax.set(xlim=(-57,57),ylim=(-57,57),aspect="equal",title=flag.upper(),xlabel="CARLA X (m)")
-axes[0].set_ylabel("CARLA Y (m)")
-buf=io.BytesIO(); fig.savefig(buf,format="png",dpi=190);plt.close(fig);buf.seek(0)
-s.shapes.add_picture(buf, Inches(1.03), Inches(1.79),width=Inches(11.27),height=Inches(4.13))
-takeaway(s,"회색 점: 후보 지주 54곳   /   녹색: 선택 위치·yaw   /   9대안은 7대안에 두 대를 더한 배치가 아니다.")
-
-s=page("13   CARLA / 차량 ID","경계 통과가 이어져도 도로 전체의 사각은 남는다","자료: tables/library_k.csv · tables/handoff.csv  |  동일 확인 주행, 방문 27건·유효 경계 12건","위험지수는 0.3초 이상 미검출 방문 비율과 경계에서 한 프레임 이상 끊긴 비율의 평균이다. 적은 사건 수의 개발 결과다.")
-table(s,["라이브러리","AP@0.5","공백 방문 ↓","경계 무중단 ↑","내내 미검출 ↓"],
-      [[r["k"]+"대",f'{float(r["check_ap50"]):.2f}',r["long_gap"]+"/27",r["unbroken"]+"/12",r["never_seen"]+"/27"] for r in k if int(r["k"]) in (2,6,7,9,10)],
-      [2.4,2.0,2.55,2.63,2.42],height=3.40)
-takeaway(s,"별도 2대 실험: 학습 선택기의 위험 0.963, 도로 범위·경계 중첩 규칙은 둘 다 0.903 (낮을수록 좋음).")
-
-s=page("14   결론","입증한 것은 제한된 질의에서의 후보 품질이다","종합: 합성 고정 Q · 인천 공개지도 · CARLA 개발 교차로 1곳 / 2026-12-10 기준","현재 CARLA geometry와 random은 목록만 고정. 재학습용 K≤10 데이터 수집은 별도이며 아직 이 발표의 검출 결과가 아니다.")
-lines(s,[("확인","합성·공개지도에서는 같은 Q의 무작위보다 좋은 후보를 얻었다. CARLA에서는 타깃 검출 없이 실제 배치를 제안했다."),
-         ("미확인","실제 설치비 절감, 모든 가림에서의 안정성, 새 도시의 무중단 검출, 동일 품질의 시간 우위는 아직 보이지 않았다."),
-         ("다음 비교","미사용 교차로·주행에서 같은 K·같은 배치 제안 횟수의 library / geometry / random을 평가한다. AP와 방문 전체 미검출을 함께 보고한다.")])
-takeaway(s,"12월 10일 별도 진행: K≤10 융합 입력용 데이터 수집. 기존 1~3대 학습 검출기의 결과와 섞지 않는다.")
-
-shards=status["shards"]
-stamp=status["as_of"][:16].replace("T"," ")+" KST"
-s=page("진행 현황   /   시각 고정","지금은 1~10대 입력으로 새 검출기를 준비하는 단계다",
-       stamp+" · tables/stage_snapshot.json · 완료 주행 manifest 기준",
-       "이 표는 시각을 고정한 스냅샷이다. 각 주행당 10개 대수 × 2개 배치 × 4개 tick = 80 융합 프레임. 진행 중인 주행은 세지 않는다. 서로 다른 녹화가 80배 생긴 것이 아니다.")
-table(s,["구분","대상과 상태","완료 / 계획"],
-      [["완료: 기존 개발 검증","G1 전체 후보, 2대 연속성 비교, K≤10 라이브러리 배치","모두 완료"],
-       ["신규: 훈련 자료","Town10HD 6개 교차로 / 3개 수집 작업",
-        f'{sum(shards[n]["drives"] for n in ("train_a","train_b","train_c"))}/84 주행 · {sum(shards[n]["frames"] for n in ("train_a","train_b","train_c")):,}/6,720 프레임'],
-       ["신규: 검증 자료","별도 2개 교차로 (719, 895)",f'{shards["val"]["drives"]}/10 주행 · {shards["val"]["frames"]}/800 프레임'],
-       ["대기: 새 모델 평가","자료 검수 → 새 검출기 학습 → 같은 검증셋에서 기존 모델과 비교","신규 성능 미확정"]],[3.1,5.16,3.76],height=3.60,sz=16)
-takeaway(s,"Town10HD 내 데이터 확장이다. 미사용 Town에서 같은 예산의 배치 방법을 비교하는 정식 실험은 별도다.")
-
-s=page("부록   /   CARLA 전체표","확인 주행의 대수별 결과와 평가시간","자료: tables/library_k.csv  |  시간은 순차 저장 간격 근사. 수집·제안 제외, 단독 추론 캐시 재사용.","K≤8은 서로 다른 source 해라서 반드시 포함 관계가 아니다. 9·10대는 K=8 배치에 다른 source 자세를 추가했고, 새 K=9·10 최적해를 푼 것이 아니다.")
+s=page("부록 B   /   전체표","설치 대수별 검출 성능과 평가시간","tables/library_k.csv · 차량 방문 27건 / 경계 12건","시간은 완료된 원 실행의 파일 저장 간격으로 복원한 근사치다. 점군 수집과 후보 제안은 제외한다. 단독 센서 검출을 캐시하므로 K가 큰 행이 항상 오래 걸리지는 않는다.")
 table(s,["K","선택 AP","확인 AP","공백/방문","무중단/경계","선택 평가(초)","확인 평가(초)"],
       [[r["k"],f'{float(r["selection_ap50"]):.2f}',f'{float(r["check_ap50"]):.2f}',r["long_gap"]+"/27",r["unbroken"]+"/12",
         f'{float(r["selection_artifact_interval_s"]):.1f}',f'{float(r["check_artifact_interval_s"]):.1f}'] for r in k],
-      [1,1.55,1.55,1.9,1.9,2.05,2.05],y=1.73,height=4.90,sz=14)
+      [1,1.55,1.55,1.9,1.9,2.05,2.05],y=1.72,height=4.93,sz=14)
 
-P.save(HERE/"RSU_LiDAR.pptx")
+P.save(output)

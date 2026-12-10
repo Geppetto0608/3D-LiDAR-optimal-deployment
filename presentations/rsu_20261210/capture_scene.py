@@ -7,6 +7,7 @@ from pathlib import Path
 import queue
 import socket
 import subprocess
+import sys
 import os
 import time
 
@@ -82,6 +83,7 @@ if __name__ == "__main__":
     p.add_argument("--loopback-shim", type=Path, required=True)
     p.add_argument("--port", type=int, default=29630)
     p.add_argument("--gpu", type=int, default=2)
+    p.add_argument("--drive-video", action="store_true", help="Save 200 traffic-verified RGB frames instead of stills")
     a = p.parse_args()
     if a.out.exists() or not a.loopback_shim.is_file():
         p.error("Use a fresh output and an installed loopback-only shim")
@@ -108,7 +110,12 @@ if __name__ == "__main__":
             raise TimeoutError("CARLA did not become ready")
         client = carla.Client("127.0.0.1", a.port, 2)
         client.set_timeout(60.)
-        capture(client, a.g1, a.out)
+        if a.drive_video:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from capture_video import capture_drive
+            capture_drive(client, a.g1, a.out)
+        else:
+            capture(client, a.g1, a.out)
     finally:
         proc.terminate()
         try:

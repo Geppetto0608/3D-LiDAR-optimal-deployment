@@ -1,6 +1,6 @@
 # 3D LiDAR Optimal Deployment
 
-**연구 발표 자료 (2026-12-10):** [한국어 발표 PPTX](presentations/rsu_20261210/RSU_LiDAR.pptx) · [PDF](presentations/rsu_20261210/RSU_LiDAR.pdf) · [실험별 방법·결과·원자료 안내](presentations/rsu_20261210/README.md).
+**연구 발표 자료 (2026-12-10):** [20초 CARLA 주행·차량 검출 영상](presentations/rsu_20261210/video/drive2_k7.mp4) · [한국어 PPTX: 본편 10장 + 부록 2장](presentations/rsu_20261210/RSU_LiDAR.pptx) · [PDF](presentations/rsu_20261210/RSU_LiDAR.pdf) · [실험별 방법·결과·원자료 안내](presentations/rsu_20261210/README.md).
 합성 도로의 A/B 라이브러리, 인천 공개지도, CARLA 검출·연속성 개발 실험까지 포함합니다. Town10HD 실제 실행 사진과 대수별 배치·수치는 발표 폴더에 있습니다. 아래의 날짜별 계획·진행률은 당시 기록입니다.
 최신 발표에는 [교차로와 접근로에서의 실제 7대 융합 점군·차량 검출](presentations/rsu_20261210/detection/pointpillars.png), [PointPillars 학습 조건과 신규 수집 진행 기록](presentations/rsu_20261210/tables/stage_snapshot.json)도 포함합니다. 도시 전체의 검출 결과가 아닙니다.
 

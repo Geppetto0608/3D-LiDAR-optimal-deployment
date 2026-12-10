@@ -1,14 +1,25 @@
 # 새 교차로에서 어디부터 평가할 것인가?
 
-**[발표 PPTX (22장, 한국어, 발표자 노트)](RSU_LiDAR.pptx)** · [열람용 PDF](RSU_LiDAR.pdf) · [실험 전체 이력](../../README.md) · [12월 6일 기준 논문 작업본](../../TR-C/revision_01/pdf/TRC_manuscript.pdf). 논문 작업본에는 12월 8~10일의 CARLA 결과가 들어 있지 않다.
+**[20초 검출 영상 (MP4)](video/drive2_k7.mp4)** · [발표 PPTX: 본편 10장 + 부록 2장](RSU_LiDAR.pptx) · [열람용 PDF](RSU_LiDAR.pdf) · [이전 상세판 22장](https://github.com/Geppetto0608/3D-LiDAR-optimal-deployment/blob/a77f218/presentations/rsu_20261210/RSU_LiDAR.pdf) · [실험 전체 이력](../../README.md).
 
-![동일 주행을 재생한 CARLA 교차로 상공 RGB 사진](scene/junction.png)
+[![같은 시점의 CARLA 주행과 7대 융합 점군·차량 검출: 영상을 보려면 클릭](video/poster.jpg)](video/drive2_k7.mp4)
+
+PowerPoint는 슬라이드 쇼 **7장**에서 영상을 클릭하면 오프라인으로 재생된다. PDF는 같은 장의 링크로 MP4를 연다. 왼쪽은 CARLA 교차로 189에서 재생한 주행 장면, 오른쪽은 같은 차량 배치를 본 7대 LiDAR의 실제 점군과 PointPillars 예측이다. 확인 주행 2 전체 200프레임(10 Hz)을 사용했다. 녹색은 정검출, 주황은 미검출, 분홍은 오검출이다. ID는 시뮬레이터 정답 차량을 대조하는 용도이며 추적기 출력이 아니다. [프레임별 정답·정검출·미검출·오검출 수와 검산 정보](video/video.json).
+
+| 본편 | 내용 |
+|---|---|
+| 2~4장 | 배치 전이 흐름도, 실험 조건표, 정적 지도 결과 |
+| 5~7장 | CARLA 평가 범위, 검출기 학습 흐름과 조건표, 실제 영상 |
+| 8~10장 | 대수별 성능, 계산시간, 완료한 일과 다음 비교 |
+| 부록 11~12장 | 선행 실험과 1~10대 전체 결과 |
 
 **질문.** 이미 계산한 도로 배치를 재사용하면, 처음 보는 도로에서 제한된 자세 평가 기회로 좋은 설치안을 먼저 제안할 수 있는가? 합성 지도에서는 같은 256자세의 무작위 후보보다 유리했다. 실제 도로 형상에서 비용·서비스 우위는 일관되지 않았다. CARLA에서 전체 검출 평가는 비쌌고 라이브러리 배치는 실제로 차량을 검출했지만, 같은 예산의 비라이브러리 대비 검출 우위는 아직 시험하지 않았다.
 
 ## 실험 순서와 근거
 
-| 발표 | 어떻게 했나 / 무엇을 비교했나 | 읽을 자료 |
+아래 번호는 [이전 상세판](https://github.com/Geppetto0608/3D-LiDAR-optimal-deployment/blob/a77f218/presentations/rsu_20261210/RSU_LiDAR.pdf)의 장 번호다. [12월 6일 논문 작업본](../../TR-C/revision_01/pdf/TRC_manuscript.pdf)에는 CARLA 결과가 들어 있지 않다.
+
+| 상세판 장 번호 | 어떻게 했나 / 무엇을 비교했나 | 읽을 자료 |
 |---|---|---|
 | 1~5. 연구 개요·기본 모형 | 지주 위치·높이·방향을 결합한 후보에서 최대 K개 선택. 정적 LOS·FOV와 조건별 비용·중복·중요구역 하한. A는 교차로 유형별 전이, B는 구간 조합. 초기 GREEDY/MILP와 전체도로 MAPPO v2/v3는 후속 국소 MAPPO와 다름 | [물리·학습·과거 세미나 명세](../../README.md), [A/B 저장·인증 규칙](../../LIBRARY_STORAGE_PROTOCOL.md), [11월까지의 수식과 통합 현황](../../RESEARCH_STATUS_20261127.md) |
 | 6. 10월 전이와 보정 | 같은 초기값에 LS / fresh MAPPO. 4개 개발 도로에서 K=3,4 전체 격자 기준선과 같은 target density로 대조 | [초기값별 18행](tables/prototype_full_grid_comparison.csv), [전체 격자 기준선 8행](tables/prototype_full_grid_summary.csv) |
@@ -36,7 +47,7 @@ CARLA 1.0에서 **Town10HD_Opt, 교차로 189의 G1 주행 2 녹화**를 별도 
 
 **어떤 학습인가?** 배치 규칙을 강화학습한 것이 아니라, CARLA 차량의 3D 정답 상자로 **OpenPCDet PointPillars 검출기**를 처음부터 지도학습했다. 1~3대 융합 XYZI → 기둥별 특징 → 평면 특징 지도 → 차량 존재 점수·3D 상자·방향을 출력한다. Town10HD 학습 교차로 3곳(12주행 576프레임), 검증 교차로 1곳(2주행 96프레임)을 분리했다. AdamW, 학습률 0.001, batch 4, 90° 단위 회전 증강, 6 epochs·864 updates. 개발 검증 AP@0.5는 35.10이다. 평가할 지주·자세를 고르는 라이브러리 전이 및 GREEDY와 역할이 다르다.
 
-**진행 스냅샷 (12월 10일 16:20 KST).** 기존 검출기와 교차로 189의 배치 평가는 완료됐다. 새 1~10대 검출기용 자료는 완료 주행 기준 훈련 **30/84주행(2,400/6,720프레임)**, 검증 **10/10주행(800/800프레임)**. 새 정식 학습 manifest는 아직 없었다. 이 수집을 새 모델 학습 완료나 미사용 Town 배치 검증으로 해석하지 않는다.
+**진행 스냅샷 (12월 10일 16:32 KST).** 기존 검출기와 교차로 189의 배치 평가는 완료됐다. 새 1~10대 검출기용 자료는 완료 주행 기준 훈련 **41/84주행(3,280/6,720프레임)**, 검증 **10/10주행(800/800프레임)**. 이 시각 새 정식 학습 manifest는 아직 없었다. 이 수집을 새 모델 학습 완료나 미사용 Town 배치 검증으로 해석하지 않는다.
 
 ## 시간과 성능을 인용할 때
 
@@ -52,7 +63,9 @@ CARLA 1.0에서 **Town10HD_Opt, 교차로 189의 G1 주행 2 녹화**를 별도 
 
 ```bash
 python presentations/rsu_20261210/build_slides.py
-libreoffice --headless --convert-to pdf --outdir presentations/rsu_20261210 presentations/rsu_20261210/RSU_LiDAR.pptx
+PDF_TMP=$(mktemp -d)
+python presentations/rsu_20261210/build_slides.py --poster-only --output "$PDF_TMP/RSU_LiDAR.pptx"
+libreoffice --headless --convert-to pdf --outdir presentations/rsu_20261210 "$PDF_TMP/RSU_LiDAR.pptx"
 ```
 
 대형 원본을 보유한 서버에서만 아래 두 작업을 실행할 수 있다. 표 추출은 원본을 읽고, 촬영은 별도 루프백 포트로 자체 서버만 시작·종료한다. 모두 새 출력 위치를 사용한다.
@@ -77,4 +90,19 @@ CUDA_VISIBLE_DEVICES=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   "$HOME/.local/share/trc-pcdet-20261207/venv/bin/python" -I -B \
   presentations/rsu_20261210/render_detection.py "$ARCHIVE/trc_carla_g1_20261208_r1" \
   "$ARCHIVE/trc_carla_library_k10_20261208_r1" /tmp/rsu-frame-repeat
+```
+
+전체 확인 주행 영상의 재현 명령이다. 위와 같은 CARLA/검출기 환경, H.264 인코딩이 가능한 FFmpeg가 필요하다. 별도 카메라 재생의 200프레임마다 원 주행 차량 위치가 일치해야 하며, 저장된 정답·검출 슬롯과 재추론 결과가 맞아야 영상을 저장한다.
+
+```bash
+VK_DRIVER_FILES=/usr/share/vulkan/icd.d/nvidia_icd.json DISPLAY=:1 \
+"$C/venv/bin/python3" -I -B presentations/rsu_20261210/capture_scene.py \
+  "$ARCHIVE/trc_carla_g1_20261208_r1" /tmp/rsu-rgb-repeat --drive-video \
+  --server "$C/package/Carla-1.0-Linux-Shipping/CarlaUnreal/Binaries/Linux/CarlaUnreal-Linux-Shipping" \
+  --loopback-shim "$HOME/.local/share/trc-pcdet-20261207/loopback.so" --gpu 2
+CUDA_VISIBLE_DEVICES=3 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  "$HOME/.local/share/trc-pcdet-20261207/venv/bin/python" -I -B \
+  presentations/rsu_20261210/render_video.py "$ARCHIVE/trc_carla_g1_20261208_r1" \
+  "$ARCHIVE/trc_carla_library_k10_20261208_r1" /tmp/rsu-rgb-repeat /tmp/rsu-video-repeat \
+  --ffmpeg ffmpeg
 ```
