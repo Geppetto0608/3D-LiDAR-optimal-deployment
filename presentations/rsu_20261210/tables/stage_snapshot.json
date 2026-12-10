@@ -1,41 +1,41 @@
 {
-  "as_of": "2026-12-10T16:32:48+09:00",
+  "as_of": "2026-12-10T18:08:25+09:00",
   "shards": {
     "train_a": {
-      "state": "collecting",
+      "state": "complete",
       "junctions": [
         664,
         841
       ],
-      "drives": 14,
+      "drives": 28,
       "planned_drives": 28,
-      "frames": 1120,
+      "frames": 2240,
       "planned_frames": 2240,
-      "manifest_sha256": "76b73b11964d410175e071653854d4dd29e1cece035892fb949839a5e19d9257"
+      "manifest_sha256": "b9a58aac4f7f810b0ac863212b18c576c7d26ab235d3fbd6e425758d8c74988e"
     },
     "train_b": {
-      "state": "collecting",
+      "state": "complete",
       "junctions": [
         532,
         23
       ],
-      "drives": 14,
+      "drives": 28,
       "planned_drives": 28,
-      "frames": 1120,
+      "frames": 2240,
       "planned_frames": 2240,
-      "manifest_sha256": "5750d7151a271ab924dfbe9d8b6f4fcb8581daa7c49e944ea9c9da4668ad1d33"
+      "manifest_sha256": "60c48d1028e063ebc1d5d7b1409961e3ef6ce1a64977012d7527e0caaf5679b1"
     },
     "train_c": {
-      "state": "collecting",
+      "state": "complete",
       "junctions": [
         134,
         468
       ],
-      "drives": 13,
+      "drives": 28,
       "planned_drives": 28,
-      "frames": 1040,
+      "frames": 2240,
       "planned_frames": 2240,
-      "manifest_sha256": "41bc93a4e7d83cb41ca0d228985b843c1153898d41316824a35b603b992eecb3"
+      "manifest_sha256": "dfab5fa59f1f70d22c64889c17aee26e97a537c4268fca06de319a3c661d4175"
     },
     "val": {
       "state": "complete",
@@ -50,7 +50,7 @@
       "manifest_sha256": "c7030a360bca008d922e290aa44108eaca8148907c222c8004299911ef845a73"
     }
   },
-  "new_training_state": "no_training_manifest",
+  "new_training_state": "training",
   "chain_failed": false,
   "chain_finished": false,
   "previous_detector": {
