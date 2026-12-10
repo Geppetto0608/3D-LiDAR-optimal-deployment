@@ -1,0 +1,18 @@
+{
+  "post_hoc": true,
+  "domain_sites": 47,
+  "verified_pose_masks": 940,
+  "plans_by_count": [
+    1,
+    940,
+    428800
+  ],
+  "all_floors_met_by_count": [
+    0,
+    0,
+    0
+  ],
+  "first_witness": null,
+  "lock_sha256": "34f10a71c7a521d0259cf8ec91ac13ab5b4e55635e5ea964f67f87ba21c524be",
+  "script_sha256": "4496613ee69af529b40e651ec9b484a2ca7bb0ad7455c0ac69890c27ed51c299"
+}

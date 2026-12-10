@@ -1,0 +1,257 @@
+[
+  {
+    "window": "dongchun",
+    "node": "3825090933",
+    "probe_plan": {
+      "ids": [
+        1764,
+        1923
+      ],
+      "cost": 2.1375681366808355,
+      "road_seen": 67,
+      "priority_seen": 7
+    },
+    "comparisons": [
+      {
+        "bin": 0,
+        "prediction": 0.25665790278948675,
+        "denominator": 2,
+        "source_hits": 1,
+        "local_hits": 2
+      },
+      {
+        "bin": 1,
+        "prediction": 0.2518914785088186,
+        "denominator": 3,
+        "source_hits": 3,
+        "local_hits": 3
+      },
+      {
+        "bin": 2,
+        "prediction": 0.17714470911609306,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      },
+      {
+        "bin": 3,
+        "prediction": 0.060051709426262506,
+        "denominator": 3,
+        "source_hits": 2,
+        "local_hits": 0
+      }
+    ]
+  },
+  {
+    "window": "dongchun",
+    "node": "436866184",
+    "probe_plan": {
+      "ids": [
+        2334,
+        2384
+      ],
+      "cost": 2.28059683874112,
+      "road_seen": 50,
+      "priority_seen": 7
+    },
+    "comparisons": [
+      {
+        "bin": 0,
+        "prediction": 0.24185716891704523,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      },
+      {
+        "bin": 1,
+        "prediction": 0.26252997208391626,
+        "denominator": 3,
+        "source_hits": 3,
+        "local_hits": 0
+      },
+      {
+        "bin": 2,
+        "prediction": 0.2620026601470453,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      },
+      {
+        "bin": 3,
+        "prediction": 0.2410034935133867,
+        "denominator": 3,
+        "source_hits": 3,
+        "local_hits": 3
+      },
+      {
+        "bin": 4,
+        "prediction": 0.20241610267206284,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      }
+    ]
+  },
+  {
+    "window": "ganseok",
+    "node": "436805107",
+    "probe_plan": null,
+    "comparisons": []
+  },
+  {
+    "window": "ganseok",
+    "node": "436837910",
+    "probe_plan": null,
+    "comparisons": []
+  },
+  {
+    "window": "samsan",
+    "node": "436858817",
+    "probe_plan": {
+      "ids": [
+        3885,
+        3904
+      ],
+      "cost": 2.478448943037254,
+      "road_seen": 56,
+      "priority_seen": 13
+    },
+    "comparisons": [
+      {
+        "bin": 0,
+        "prediction": 0.11603327480280753,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      },
+      {
+        "bin": 1,
+        "prediction": 0.12728950425456773,
+        "denominator": 3,
+        "source_hits": 3,
+        "local_hits": 3
+      },
+      {
+        "bin": 2,
+        "prediction": 0.05460327759169008,
+        "denominator": 3,
+        "source_hits": 1,
+        "local_hits": 3
+      }
+    ]
+  },
+  {
+    "window": "samsan",
+    "node": "436805155",
+    "probe_plan": {
+      "ids": [
+        3405,
+        7724
+      ],
+      "cost": 2.52535163134858,
+      "road_seen": 67,
+      "priority_seen": 8
+    },
+    "comparisons": [
+      {
+        "bin": 0,
+        "prediction": 0.26470973817881926,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      },
+      {
+        "bin": 1,
+        "prediction": 0.2619939828540675,
+        "denominator": 3,
+        "source_hits": 3,
+        "local_hits": 3
+      },
+      {
+        "bin": 2,
+        "prediction": 0.26470973817881926,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      },
+      {
+        "bin": 3,
+        "prediction": 0.2519366682760128,
+        "denominator": 3,
+        "source_hits": 3,
+        "local_hits": 3
+      },
+      {
+        "bin": 4,
+        "prediction": 0.20716824661783095,
+        "denominator": 3,
+        "source_hits": 2,
+        "local_hits": 2
+      }
+    ]
+  },
+  {
+    "window": "simgok",
+    "node": "436919162",
+    "probe_plan": null,
+    "comparisons": [
+      {
+        "bin": 0,
+        "prediction": 0.2488236746462401,
+        "denominator": 2,
+        "source_hits": 0,
+        "local_hits": 0
+      }
+    ]
+  },
+  {
+    "window": "simgok",
+    "node": "618565831",
+    "probe_plan": {
+      "ids": [
+        9485,
+        9675
+      ],
+      "cost": 2.3641876053616273,
+      "road_seen": 69,
+      "priority_seen": 11
+    },
+    "comparisons": [
+      {
+        "bin": 0,
+        "prediction": 0.2632938243799275,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      },
+      {
+        "bin": 1,
+        "prediction": 0.2599721192091919,
+        "denominator": 3,
+        "source_hits": 3,
+        "local_hits": 3
+      },
+      {
+        "bin": 2,
+        "prediction": 0.2626878745339436,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 0
+      },
+      {
+        "bin": 3,
+        "prediction": 0.2451215316316755,
+        "denominator": 3,
+        "source_hits": 3,
+        "local_hits": 3
+      },
+      {
+        "bin": 4,
+        "prediction": 0.24783728695642723,
+        "denominator": 2,
+        "source_hits": 2,
+        "local_hits": 2
+      }
+    ]
+  }
+]

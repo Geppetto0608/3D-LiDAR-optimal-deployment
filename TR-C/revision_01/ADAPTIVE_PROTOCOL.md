@@ -1,0 +1,22 @@
+# Frozen comparison: how many pose evaluations buy a usable deployment?
+
+2026-12-06. Written after prior Incheon results, before inspecting outcomes in the three windows below. Not a retrospective preregistration. Unit: one geographic window, not a pose, checkpoint or timing repeat. No detection, CARLA, learning, or change to the frozen layouts.
+
+| Role | Window | Fixed WGS84 bounds: west, south, east, north |
+|---|---|---|
+| Development smoke only | Songdo | existing trc_spatial_20261205 snapshot |
+| New evaluation | Guwol | 126.6970,37.4440,126.7115,37.4566 |
+| New evaluation | Yeonsu | 126.6720,37.4090,126.6865,37.4216 |
+| New evaluation | Wanjeong | 126.6655,37.5850,126.6800,37.5976 |
+
+Use the original at-grade OSM/municipal inventory pipeline and frozen 12-source Track A union library. Check new boundaries against earlier spatial, Cheongna and Yeongjong study windows. No replacement or tuning after observing results: report unsupported maps and acquisition failures explicitly. Source models are synthetic. All target windows share one city's inventory/optical assumptions. Hash the raw inputs, source layout pins, protocol and code before scoring.
+
+**Decision:** district-scale K<=32, cost<=43.2 (relative units), one pose per pole, spacing>=4 m; crossed-point floor 30% (primary) or 60% (secondary, separate cold run). Objective/threshold uses unweighted at-grade road sample coverage, not whole-area coverage. Primary road threshold 20%, secondary 15%, 25%; these are planning scenarios not regulatory thresholds. Reuse the previous district K and cost, not K=3 from synthetic intersections.
+
+**Two arms, no unqueried visibility.** Library begins with the unique prefix of transferred poses, supplementing to 64 from the control order if needed. Control starts from the pole nearest the pole centroid, then chooses the pole farthest from its nearest selected pole, with deterministic ID ties; cycle through a fixed ordering of relative poses. These first 64 are fixed before any queries in both arms. From 64 onward BOTH use the same 32-pose batches: rank poles by counts of as-yet-uncovered nearby road/crossing samples within a 30 m planar radius of the pole (geometry only). Normalize counts by each target group's size; include the crossing component only if its floor is unmet. Divide by relative installation cost and one plus times queried at that pole; at most one pose per pole per ranking pass, prefer unused poses in a common fixed orientation order. Only already queried masks of the returned plan determine which targets are uncovered. No per-candidate target LOS/FOV or retrospective full-mask ranking. All intermediate selection uses the unchanged greedy+exchange and never discards a better previously found plan.
+
+**Endpoints:** one query = the true mask of one distinct target-map pose. Report at Q=32,64,128,256,512. Observe deployment after *every 32 queries* including during initialization; first hit is the first **returned** feasible plan with road coverage >= threshold, not the exact earliest possible pose or the mathematical minimum. No hit by 512 is right-censored, not proven impossible. Report first feasible without a road threshold, all win/tie/loss/censoring cells (one arm only, neither), and road quality only with explicit feasibility denominators. No complete-case speedup across censored runs. A dose-response figure should display feasibility alongside coverage. Descriptive use only: three new windows, no nationwide extrapolation.
+
+**Timing/validation:** two fresh sequential single-thread worker processes per window/profile/arm, balanced arm order (reverse in repeat 2); separate map preparation, proposal, true visibility, selection, online cumulative seconds, fresh XYZ and LOS segments. No cross-arm visibility cache. Source pack is offline; reading/transfer is online. Do not treat a saved query as a saved second, or repeats as more maps. Archive every query ID and incumbent. Recompute each returned plan independently with the existing Open3D evaluator outside online time. Verify equal non-timing outcomes across repeats, prefixes and stage accounting. Summarize development separately, never as an extra test window.
+
+**Decision rule:** report geographic heterogeneity rather than tune. On the primary endpoint, indicate which arm reaches 20% first in query batches under the 30% floor; both censored is inconclusive. Look for a reproducible head start and whether it persists at 512. Descriptive direction only, no universal superiority, no deployment or survey-cost inference.

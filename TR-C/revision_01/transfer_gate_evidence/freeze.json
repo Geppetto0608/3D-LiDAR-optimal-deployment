@@ -1,0 +1,125 @@
+{
+  "started": "2026-12-07T07:51:56.507537+00:00",
+  "code": {
+    "trc_transfer_gate.py": "8dae809813f0aff169b4e43264ef6ff91fa5c8d6b5b8ecd02b4b9e43b568cf50",
+    "src/methods/transfer_gate.py": "7d5b7b17fab8a51501ae4a026994ab7d398e1c56b3ed8ad1796aca78a3e220cd",
+    "trc_pair_roles.py": "34bb0a0899f8adee432697a6c11b4ba2da6641db0b2fa29f526df4995e8fdacb",
+    "trc_condition_transfer.py": "e37af0aaa84bd0d6a811d4403b89164a5c549db57c923b1c528ee5f817795058",
+    "src/methods/condition_siting.py": "44ef6f0750ebc10705da26b17161f2abce2552afcd5aaecb71d8405d5d1878c3",
+    "trc_adaptive_query.py": "f0a4632b8e4bfe9ed00311fa281ceb12e238376bb6df124bfcb3651dfce6db54",
+    "scripts/acquire_gate_windows.py": "2e4beedf4cc51cec7f9ea16b453c3bd74f4fd213f2a68a829789b2ae7402105d",
+    "src/methods/adaptive_pose_query.py": "b3bf47be2eb6ab27c03e0c2dcc0fd672a4f4f9b240c703c056b20cfa6d8d31f2",
+    "TR-C/revision_01/TRUST_GATE_PROTOCOL.md": "eaab8e14ad83e210586c62fd77d4aff3a8f6ea4b05ef539dcfbf617aaaf2f208",
+    "trc_spatial_transfer.py": "269156e289c9cdc19ca8a810a9b740a3cc797c2b768bdea1c211c615146b59ca",
+    "trc_cold_transfer.py": "2bfcd825d0d5e5f96c315fc3f10c3ba72564752ff7a1dd2e102a5704bd3cbb60",
+    "trc_yeongjong_network.py": "1854369a7ad097d58235e7894ff28c879144f9dc5491aa18eec4a633e1133e07",
+    "trc_yeongjong_case.py": "fde0149a5fe9fe3e4b0aeeba97cb996de996a5eb3b0eca913a12d131207fd05f",
+    "trc_district_study.py": "3d0b51f2715a8fec4b1deeb3413bfa2d8c97cdc981cd566d4281edf6dbc5714e",
+    "trc_cheongna_reopt.py": "a810e8240be13b00f64c9d976e4f7eac23e7e00490a17123aa7809aae2626170",
+    "src/core/visibility.py": "959df50b7a3620fe3badcf12c6e1c80ff92a0349be73d56754a9be2340477e7a",
+    "src/environment.py": "9b85869524b8672cce02c8369dccb637b5d8a58bd10c43ac4f62fa6efb9aac37",
+    "scripts/acquire_spatial_windows.py": "3d8f25d3599202212a3f5206908a11d3ae71ba7847482bdd76da0f8632afb4b3",
+    "docs/research/TRC_SPATIAL_TRANSFER_PROTOCOL.md": "c31f9a80b0bf593e50821a7c86200f3ffc8bbf433bf685d1f110bed8a0af4707"
+  },
+  "status": "frozen_before_nonprobe_test_queries",
+  "test_counts": {
+    "dongchun": 2,
+    "ganseok": 2,
+    "samsan": 2,
+    "simgok": 2
+  },
+  "shortlist_pins": {
+    "dongchun-3825090933-0.json": "25b5942e52b51d8dfcf2bd39ea4756261051febc7e02dca49670ac9c5bd2504c",
+    "dongchun-3825090933-1.json": "c4356fee65d0b69a233b1fe5cbb5ec2a7060118c3bb3b6731c4de0c90eddb4e7",
+    "dongchun-436866184-0.json": "f1f26c9dc9a7c27959b26a9255e7e923ec3df2deb4a77c91a4196d5a249c556d",
+    "dongchun-436866184-1.json": "f246ecd6039dbd0cec7fde9f0ecbcd2ce1a814f26ea2673981a6d75d45e0fcd7",
+    "ganseok-436805107-0.json": "869340de865f341f615b66977e31de7fb48f5691909ef47c451a5025fc7e8db7",
+    "ganseok-436805107-1.json": "2837da9fdb982ebdf23238af023bda673653bc092ff4466f60b3bd1051fb9201",
+    "ganseok-436837910-0.json": "086651a97f95e0b6b558009b209c2b4936c566a6fd888a0c2b4cf62cc6025d45",
+    "ganseok-436837910-1.json": "1956e300cc83fd857a3bb9e6ac13d29e7cf4a0f595cedd1a28474b9b22154536",
+    "samsan-436858817-0.json": "5e031e2e878f6c1be65b920d1dfa7dba7ddfc5615f1090e5bc32839f57ced7fd",
+    "samsan-436858817-1.json": "552a71278bd0acd17d6ab06db35ab14942337ae9a29ab5fc6a9b35607ee98232",
+    "samsan-436805155-0.json": "b82eb3c139147543d6591cc461f923323f97af41bc78188c0cf95ef6f12c7bca",
+    "samsan-436805155-1.json": "c2450b52a764c0014cf786ef8a36ccdacfd659e4bf197cad99dc28e679631702",
+    "simgok-436919162-0.json": "303ac13e847a4427e5075cb44382e0fac29718b577a9ff2ffb2185b0d98a0a7c",
+    "simgok-436919162-1.json": "1d63188e2fb60f04e4c4ef15693c6b4d8189a35fa11d07a7e02a0eaba893e117",
+    "simgok-618565831-0.json": "e2b9018a93e322eba88c0c2495386dbce053679b7f88ae94a9a13ac4e6672d02",
+    "simgok-618565831-1.json": "fbb256291c5deae7133f0a63a17f1506b3e123ce4aa6664c44a7b2369abcb131"
+  },
+  "layout_pins": {
+    "library/a_cross_l100_w12/layouts.json": "e1af984df076886d96963e97eaf97440c62fecf90ba77265b82adea6be7e8217",
+    "library/a_cross_l100_w16/layouts.json": "5a90bc1ebff552591b23a2520109454074bce8063628e544be2db9d7c194ddb5",
+    "library/a_cross_l100_w8/layouts.json": "23803f8d8f58861cf99282339217d05b12ea2052c58739a25f61ee36447eae97",
+    "library/a_cross_l160_w12/layouts.json": "3461479ead86f79b364c046a5ed9622192a29d7e970d79dea27851f08d3ba585",
+    "library/a_cross_l160_w16/layouts.json": "8932a3c56632dfbc8ac3b466fdf7b8ca2a4888c670b2e8aae7714ffc1cb4c283",
+    "library/a_cross_l160_w8/layouts.json": "3cfec0ab15ad4598b5754429acebc182e850ab651ce5fffba44d0b6138cc22d9",
+    "library/a_t_junction_l100_w12/layouts.json": "7f28f6b7160ec70d432ada46b551cbd3fb25d531a1b0a5be10bcd51295724b51",
+    "library/a_t_junction_l100_w16/layouts.json": "f031e5d3d27228dcf5bc861d3c5e1201b5e7a7d6eb8de9363ab1f11b66aa8594",
+    "library/a_t_junction_l100_w8/layouts.json": "ca70dafcf933706e0d85b727d5d85f859ada49069c6e2fa70dcc8b10bc08e447",
+    "library/a_t_junction_l160_w12/layouts.json": "af6c73bcd0274114d479d2415488a32a716b4d2a583f1fae9dde69c1405316ba",
+    "library/a_t_junction_l160_w16/layouts.json": "997baa1bb7cb385dfde6f7e6abb3b1d09a104f9792beb9a11c2780b285033fd3",
+    "library/a_t_junction_l160_w8/layouts.json": "c8ac8d3985c42b0332ccd44b93312cfb16b0aebd4afab5d9daaa18ebbddc2995"
+  },
+  "book_hash": "b3b6ba497583747a17e6574710676131b969dfb67d9752348a55e6e07b665e1a",
+  "training_inputs": {
+    "guwol": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6970,37.4440,126.7115,37.4566",
+      "bbox": "126.6970,37.4440,126.7115,37.4566",
+      "sha256": "713cb9c9f7c0dc61a088c1e6719cf16e211b963f2843778380ec4b48053dc7d0"
+    },
+    "yeonsu": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6720,37.4090,126.6865,37.4216",
+      "bbox": "126.6720,37.4090,126.6865,37.4216",
+      "sha256": "4594cbe0620908f33b8bfc374a7f614731f40e90844147eb5f84abcfbacdb5a1"
+    },
+    "wanjeong": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6655,37.5850,126.6800,37.5976",
+      "bbox": "126.6655,37.5850,126.6800,37.5976",
+      "sha256": "fbfb1dd3f6ecb5c4446f1f6f1dbd0bdabce9b5411b6ed0cd28c065550c03c81d"
+    },
+    "nonhyeon": {
+      "bbox": "126.7190,37.3920,126.7335,37.4046",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7190,37.3920,126.7335,37.4046",
+      "sha256": "f2c1c777eab436e282887856c25b54a7e66bfe61bf4823ead39a3ba2301d2a19"
+    },
+    "gajeong": {
+      "bbox": "126.6670,37.5115,126.6815,37.5241",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6670,37.5115,126.6815,37.5241",
+      "sha256": "91769fc96767f7bce85c8aa7529e187ecfeefd7da70a1902fdc7f92f6ec19ada"
+    },
+    "unseo": {
+      "bbox": "126.4830,37.4870,126.4975,37.4996",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.4830,37.4870,126.4975,37.4996",
+      "sha256": "c631a6f3e3ef8f8b182edecde4308fcbeb1424d97fcdbcbb89c6edd01c7b7d39"
+    },
+    "mansu": {
+      "bbox": "126.7315,37.4470,126.7460,37.4596",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7315,37.4470,126.7460,37.4596",
+      "sha256": "c7ad458467a5b1c9a3020026d50ff6d25a75aaf56db90bdcdbd0532e20af0ae9"
+    }
+  },
+  "model_hash": "d4cf9b7ef4ed967432bfde84f24986fa23eabf1389b952fcee136fed3818b5c9",
+  "training_hash": "02267a37e5979c6646bfb76f396a3140cd1b26c8d4e6ecf64fcae9573a928b2e",
+  "test_inputs": {
+    "dongchun": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6610,37.3970,126.6700,37.4070",
+      "bbox": "126.6610,37.3970,126.6700,37.4070",
+      "sha256": "247fff46d6424f6903fef715e227bff7c288a4cfa7038cd5eb9899408b4df6b8"
+    },
+    "simgok": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6680,37.5415,126.6825,37.5541",
+      "bbox": "126.6680,37.5415,126.6825,37.5541",
+      "sha256": "84459cda5749494b8a0a1376c4f2714d086728286b3764abd65777704de60354"
+    },
+    "ganseok": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6930,37.4660,126.7075,37.4786",
+      "bbox": "126.6930,37.4660,126.7075,37.4786",
+      "sha256": "76d4322898dc373bdf32ebf9c789a6008ff809a100e535dd6b74bc42af7c8a0f"
+    },
+    "samsan": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7350,37.4990,126.7495,37.5116",
+      "bbox": "126.7350,37.4990,126.7495,37.5116",
+      "sha256": "c22e37f6652f5fb031406b30a2eb7c59ef9a148ecf3ad2e5e66a81f06c7595c6"
+    }
+  }
+}

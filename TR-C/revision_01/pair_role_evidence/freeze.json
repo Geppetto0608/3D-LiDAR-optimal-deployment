@@ -1,0 +1,310 @@
+{
+  "started": "2026-12-07T04:48:08.394126+00:00",
+  "status": "frozen_before_target_visibility",
+  "code": {
+    "TR-C/revision_01/PAIR_ROLE_PROTOCOL.md": "cae99e091fc619483e225909a19274b4d8705d40c7470dae9f6f90b4d41405fd",
+    "TR-C/revision_01/adaptive_evidence/provenance.json": "cee269c5624ba6c67f4a575ec1ee4be7fbd41a24101e3741a533971b30438294",
+    "TR-C/revision_01/condition_evidence/manifest.json": "7ece0f345ac1fcf7f379c416093537ee62f97208dca9c9d1cd7f1a68c3027f30",
+    "docs/research/TRC_SPATIAL_TRANSFER_PROTOCOL.md": "c31f9a80b0bf593e50821a7c86200f3ffc8bbf433bf685d1f110bed8a0af4707",
+    "scripts/acquire_pair_windows.py": "2fe178bfdbdee6706c08f6f4f8f4d31e2b424a29b652627423b18ebd0b580ace",
+    "scripts/acquire_spatial_windows.py": "3d8f25d3599202212a3f5206908a11d3ae71ba7847482bdd76da0f8632afb4b3",
+    "src/core/visibility.py": "959df50b7a3620fe3badcf12c6e1c80ff92a0349be73d56754a9be2340477e7a",
+    "src/environment.py": "9b85869524b8672cce02c8369dccb637b5d8a58bd10c43ac4f62fa6efb9aac37",
+    "src/methods/adaptive_pose_query.py": "b3bf47be2eb6ab27c03e0c2dcc0fd672a4f4f9b240c703c056b20cfa6d8d31f2",
+    "src/methods/condition_siting.py": "44ef6f0750ebc10705da26b17161f2abce2552afcd5aaecb71d8405d5d1878c3",
+    "src/methods/pair_roles.py": "f76d393bbcea6fd34b7a7aeb0141a2377b9c34df361e5282b005cc8cf72a03af",
+    "trc_adaptive_query.py": "f0a4632b8e4bfe9ed00311fa281ceb12e238376bb6df124bfcb3651dfce6db54",
+    "trc_cheongna_reopt.py": "a810e8240be13b00f64c9d976e4f7eac23e7e00490a17123aa7809aae2626170",
+    "trc_cold_transfer.py": "2bfcd825d0d5e5f96c315fc3f10c3ba72564752ff7a1dd2e102a5704bd3cbb60",
+    "trc_condition_transfer.py": "e37af0aaa84bd0d6a811d4403b89164a5c549db57c923b1c528ee5f817795058",
+    "trc_district_study.py": "3d0b51f2715a8fec4b1deeb3413bfa2d8c97cdc981cd566d4281edf6dbc5714e",
+    "trc_pair_roles.py": "34bb0a0899f8adee432697a6c11b4ba2da6641db0b2fa29f526df4995e8fdacb",
+    "trc_spatial_transfer.py": "269156e289c9cdc19ca8a810a9b740a3cc797c2b768bdea1c211c615146b59ca",
+    "trc_yeongjong_case.py": "fde0149a5fe9fe3e4b0aeeba97cb996de996a5eb3b0eca913a12d131207fd05f",
+    "trc_yeongjong_network.py": "1854369a7ad097d58235e7894ff28c879144f9dc5491aa18eec4a633e1133e07"
+  },
+  "windows": {
+    "nonhyeon": {
+      "eligible": 2,
+      "planned": 2
+    },
+    "gajeong": {
+      "eligible": 2,
+      "planned": 2
+    },
+    "unseo": {
+      "eligible": 2,
+      "planned": 2
+    },
+    "mansu": {
+      "eligible": 2,
+      "planned": 2
+    }
+  },
+  "cases": {
+    "nonhyeon_4634168945": {
+      "topology": "T_JUNCTION",
+      "sites": 15,
+      "road": 84,
+      "priority": 12,
+      "blocked": [
+        "east",
+        "left"
+      ],
+      "facilities": [
+        "F00413248",
+        "F00413251",
+        "F00413252",
+        "F00413253",
+        "F00414719",
+        "F00414720",
+        "F00414721",
+        "F01234217",
+        "F01234218",
+        "F01234219",
+        "F01234220",
+        "F01234221",
+        "F01234222",
+        "F01234224",
+        "F01234225"
+      ]
+    },
+    "nonhyeon_3948864820": {
+      "topology": "T_JUNCTION",
+      "sites": 13,
+      "road": 84,
+      "priority": 12,
+      "blocked": [
+        "west",
+        "right"
+      ],
+      "facilities": [
+        "F00413246",
+        "F00413247",
+        "F00414717",
+        "F00414718",
+        "F00414784",
+        "F01234201",
+        "F01234202",
+        "F01234203",
+        "F01234204",
+        "F01234205",
+        "F01234206",
+        "F01234207",
+        "F01234212"
+      ]
+    },
+    "gajeong_436810017": {
+      "topology": "CROSS",
+      "sites": 13,
+      "road": 112,
+      "priority": 12,
+      "blocked": [
+        "south",
+        "left"
+      ],
+      "facilities": [
+        "F0048256",
+        "F0048257",
+        "F0048258",
+        "F0048259",
+        "F01221515",
+        "F01221516",
+        "F01221517",
+        "F01221518",
+        "F01221573",
+        "F01221574",
+        "F01221575",
+        "F01221576",
+        "F01221577"
+      ]
+    },
+    "gajeong_8118534532": {
+      "topology": "T_JUNCTION",
+      "sites": 12,
+      "road": 84,
+      "priority": 12,
+      "blocked": [
+        "west",
+        "left"
+      ],
+      "facilities": [
+        "F0048248",
+        "F0048249",
+        "F0048250",
+        "F0048251",
+        "F01221550",
+        "F01221551",
+        "F01221552",
+        "F01221553",
+        "F01221554",
+        "F01221555",
+        "F01221556",
+        "F01221557"
+      ]
+    },
+    "unseo_12836781067": {
+      "topology": "CROSS",
+      "sites": 13,
+      "road": 209,
+      "priority": 13,
+      "blocked": [
+        "south",
+        "right"
+      ],
+      "facilities": [
+        "F00412171",
+        "F0043301",
+        "F0043302",
+        "F0043303",
+        "F0043310",
+        "F01230574",
+        "F01230575",
+        "F01230576",
+        "F01230577",
+        "F01230578",
+        "F01230579",
+        "F01231179",
+        "F01231180"
+      ]
+    },
+    "unseo_12836780941": {
+      "topology": "CROSS",
+      "sites": 14,
+      "road": 224,
+      "priority": 12,
+      "blocked": [
+        "north",
+        "right"
+      ],
+      "facilities": [
+        "F00412843",
+        "F0043263",
+        "F0043306",
+        "F0043307",
+        "F01230564",
+        "F01230565",
+        "F01230566",
+        "F01230567",
+        "F01230568",
+        "F01230683",
+        "F01230684",
+        "F01230685",
+        "F01230686",
+        "F01230687"
+      ]
+    },
+    "mansu_436676220": {
+      "topology": "CROSS",
+      "sites": 17,
+      "road": 149,
+      "priority": 13,
+      "blocked": [
+        "south",
+        "right"
+      ],
+      "facilities": [
+        "F0047659",
+        "F0047660",
+        "F0047661",
+        "F0047662",
+        "F0047668",
+        "F0047669",
+        "F0047670",
+        "F0047671",
+        "F0047672",
+        "F01249495",
+        "F01249496",
+        "F01249497",
+        "F01249498",
+        "F01249499",
+        "F01249500",
+        "F01249501",
+        "F01249994"
+      ]
+    },
+    "mansu_2349517916": {
+      "topology": "T_JUNCTION",
+      "sites": 14,
+      "road": 84,
+      "priority": 13,
+      "blocked": [
+        "east",
+        "right"
+      ],
+      "facilities": [
+        "F00413696",
+        "F00413697",
+        "F0047649",
+        "F0047650",
+        "F01249476",
+        "F01249478",
+        "F01249479",
+        "F01249480",
+        "F01249481",
+        "F01249482",
+        "F01249483",
+        "F01249484",
+        "F01249976",
+        "F01249977"
+      ]
+    }
+  },
+  "proposals": {
+    "nonhyeon_4634168945-0.json": "82d69cc8fad61eb783c6145e4ad7242db25f98aab932fd426c33ad01980324ef",
+    "nonhyeon_4634168945-1.json": "8541b2012827bee3684be957f8582fd8d650b516b87363899ef537597d7b736d",
+    "nonhyeon_3948864820-0.json": "b628270e9a31671ad28d454ea759cb99109df00aed03ee0b97acab750528bbec",
+    "nonhyeon_3948864820-1.json": "cae7698e6d0ffef2dd94fba87eb76179b56674e1dae3994bf021cadafa51e9e2",
+    "gajeong_436810017-0.json": "29273576d35684f96aa6f3545fcf0f9353a2fce582e40082c2e096a9cdc0b3e7",
+    "gajeong_436810017-1.json": "607b412448cb11c5f7323be9bc11a3ad363a40e90e787efae58ecd1d3632e860",
+    "gajeong_8118534532-0.json": "9a046532e907ddb3e8e3c4a3199978f68562c30b71bfb5a141c605154df52914",
+    "gajeong_8118534532-1.json": "2954a1c69c1f459dac3c43b93f32928022e7175e4ea8e0b787252153ad6155c4",
+    "unseo_12836781067-0.json": "5c53d972e0261bc77d77a03842f8002700307c8f6fa4b52d63eaf3be13052469",
+    "unseo_12836781067-1.json": "a3cc7289f35d55e403186710e365368569b3f165ba9a25bf4e1264ce0ceb24a4",
+    "unseo_12836780941-0.json": "8e8140f0ce066301108324fc067ec617b7080cb426246545e5bb18495b8632a9",
+    "unseo_12836780941-1.json": "3eae528a6a4254f2a93907170514e29beedb44a5e51ee0bf94c04128f04aff55",
+    "mansu_436676220-0.json": "5f1ed9cb4a276f936fc4d7ec5a8712d670631f856cfaebe4ac475ce4493e7bed",
+    "mansu_436676220-1.json": "e2b500e5094dd2eebcc7c5116f907a28494d1a16cc421a7affcf2a7b2b555bbf",
+    "mansu_2349517916-0.json": "62924b10afae0da5569ff5cc07a26148a5da45e7e7fbc952143dc604e5f5f1f5",
+    "mansu_2349517916-1.json": "b942ec640eb1071c0e67060f80aab2b16239ab71fd9cd934e5d702abd106831a"
+  },
+  "layout_hashes": {
+    "library/a_cross_l100_w12/layouts.json": "e1af984df076886d96963e97eaf97440c62fecf90ba77265b82adea6be7e8217",
+    "library/a_cross_l100_w16/layouts.json": "5a90bc1ebff552591b23a2520109454074bce8063628e544be2db9d7c194ddb5",
+    "library/a_cross_l100_w8/layouts.json": "23803f8d8f58861cf99282339217d05b12ea2052c58739a25f61ee36447eae97",
+    "library/a_cross_l160_w12/layouts.json": "3461479ead86f79b364c046a5ed9622192a29d7e970d79dea27851f08d3ba585",
+    "library/a_cross_l160_w16/layouts.json": "8932a3c56632dfbc8ac3b466fdf7b8ca2a4888c670b2e8aae7714ffc1cb4c283",
+    "library/a_cross_l160_w8/layouts.json": "3cfec0ab15ad4598b5754429acebc182e850ab651ce5fffba44d0b6138cc22d9",
+    "library/a_t_junction_l100_w12/layouts.json": "7f28f6b7160ec70d432ada46b551cbd3fb25d531a1b0a5be10bcd51295724b51",
+    "library/a_t_junction_l100_w16/layouts.json": "f031e5d3d27228dcf5bc861d3c5e1201b5e7a7d6eb8de9363ab1f11b66aa8594",
+    "library/a_t_junction_l100_w8/layouts.json": "ca70dafcf933706e0d85b727d5d85f859ada49069c6e2fa70dcc8b10bc08e447",
+    "library/a_t_junction_l160_w12/layouts.json": "af6c73bcd0274114d479d2415488a32a716b4d2a583f1fae9dde69c1405316ba",
+    "library/a_t_junction_l160_w16/layouts.json": "997baa1bb7cb385dfde6f7e6abb3b1d09a104f9792beb9a11c2780b285033fd3",
+    "library/a_t_junction_l160_w8/layouts.json": "c8ac8d3985c42b0332ccd44b93312cfb16b0aebd4afab5d9daaa18ebbddc2995"
+  },
+  "pair_book_hash": "b3b6ba497583747a17e6574710676131b969dfb67d9752348a55e6e07b665e1a",
+  "unique_source_pairs": 512,
+  "source_layouts": 110,
+  "inputs": {
+    "nonhyeon": {
+      "bbox": "126.7190,37.3920,126.7335,37.4046",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7190,37.3920,126.7335,37.4046",
+      "sha256": "f2c1c777eab436e282887856c25b54a7e66bfe61bf4823ead39a3ba2301d2a19"
+    },
+    "gajeong": {
+      "bbox": "126.6670,37.5115,126.6815,37.5241",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6670,37.5115,126.6815,37.5241",
+      "sha256": "91769fc96767f7bce85c8aa7529e187ecfeefd7da70a1902fdc7f92f6ec19ada"
+    },
+    "unseo": {
+      "bbox": "126.4830,37.4870,126.4975,37.4996",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.4830,37.4870,126.4975,37.4996",
+      "sha256": "c631a6f3e3ef8f8b182edecde4308fcbeb1424d97fcdbcbb89c6edd01c7b7d39"
+    },
+    "mansu": {
+      "bbox": "126.7315,37.4470,126.7460,37.4596",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7315,37.4470,126.7460,37.4596",
+      "sha256": "c7ad458467a5b1c9a3020026d50ff6d25a75aaf56db90bdcdbd0532e20af0ae9"
+    }
+  }
+}

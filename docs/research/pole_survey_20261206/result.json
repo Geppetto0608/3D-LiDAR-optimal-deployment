@@ -1,0 +1,285 @@
+{
+  "status": "complete",
+  "lock_sha256": "34f10a71c7a521d0259cf8ec91ac13ab5b4e55635e5ea964f67f87ba21c524be",
+  "intake_sha256": "1551ee638e853db1307245f87594f671d06e37f9d30bc2c15d4cdd5e20c4db92",
+  "prior_image_file_sha256": "721fb235a278a5f65456f363f717e5afdd2b2f8f2cc06d85be44c6f04bc831a2",
+  "surveyed_in_person": 0,
+  "unique_union": 14,
+  "overlap": 2,
+  "survey_slots_per_arm": 8,
+  "n_targets": 147,
+  "union_pose_masks_verified": 280,
+  "work": {
+    "xyz": 28,
+    "segments_checked": 1190,
+    "blocked_segments": 0
+  },
+  "modeled": {
+    "library": {
+      "pose_ids": [
+        2765,
+        3001
+      ],
+      "facility_ids": [
+        "F0045436",
+        "F0045448"
+      ],
+      "plans_checked": 11361,
+      "crosswalk_groups_met": 1,
+      "approaches_met": 4,
+      "crossings_seen": 5,
+      "approach_samples_seen": 88,
+      "max_blind_m": 32.0,
+      "cost": 42.41455622892426,
+      "sensors": 2,
+      "hubs": 2,
+      "shared_works_m": 38.674168760265836,
+      "connection_m": 127.35696764488398,
+      "max_hub_load": 1,
+      "feasible": false,
+      "service": [
+        {
+          "group": [
+            "4391189231",
+            "arm",
+            0
+          ],
+          "required": 12,
+          "seen": 4,
+          "n": 20,
+          "blind_m": 32.0
+        },
+        {
+          "group": [
+            "4391189231",
+            "arm",
+            1
+          ],
+          "required": 12,
+          "seen": 15,
+          "n": 20,
+          "blind_m": 10.0
+        },
+        {
+          "group": [
+            "4391189231",
+            "arm",
+            2
+          ],
+          "required": 12,
+          "seen": 6,
+          "n": 20,
+          "blind_m": 28.0
+        },
+        {
+          "group": [
+            "4391189231",
+            "arm",
+            3
+          ],
+          "required": 12,
+          "seen": 20,
+          "n": 20,
+          "blind_m": 0.0
+        },
+        {
+          "group": [
+            "4391189231",
+            "crosswalk",
+            0
+          ],
+          "required": 3,
+          "seen": 2,
+          "n": 4,
+          "blind_m": null
+        },
+        {
+          "group": [
+            "4650337783",
+            "arm",
+            0
+          ],
+          "required": 12,
+          "seen": 20,
+          "n": 20,
+          "blind_m": 0.0
+        },
+        {
+          "group": [
+            "4650337783",
+            "arm",
+            1
+          ],
+          "required": 12,
+          "seen": 7,
+          "n": 20,
+          "blind_m": 26.0
+        },
+        {
+          "group": [
+            "4650337783",
+            "arm",
+            2
+          ],
+          "required": 12,
+          "seen": 16,
+          "n": 20,
+          "blind_m": 8.0
+        },
+        {
+          "group": [
+            "4650337783",
+            "crosswalk",
+            0
+          ],
+          "required": 2,
+          "seen": 3,
+          "n": 3,
+          "blind_m": null
+        }
+      ]
+    },
+    "service_priority": {
+      "pose_ids": [
+        2765,
+        10401
+      ],
+      "facility_ids": [
+        "F0045436",
+        "F01238568"
+      ],
+      "plans_checked": 11361,
+      "crosswalk_groups_met": 1,
+      "approaches_met": 4,
+      "crossings_seen": 5,
+      "approach_samples_seen": 95,
+      "max_blind_m": 28.0,
+      "cost": 41.56098452785211,
+      "sensors": 2,
+      "hubs": 2,
+      "shared_works_m": 49.585954407365435,
+      "connection_m": 130.11945435577834,
+      "max_hub_load": 1,
+      "feasible": false,
+      "service": [
+        {
+          "group": [
+            "4391189231",
+            "arm",
+            0
+          ],
+          "required": 12,
+          "seen": 6,
+          "n": 20,
+          "blind_m": 28.0
+        },
+        {
+          "group": [
+            "4391189231",
+            "arm",
+            1
+          ],
+          "required": 12,
+          "seen": 6,
+          "n": 20,
+          "blind_m": 28.0
+        },
+        {
+          "group": [
+            "4391189231",
+            "arm",
+            2
+          ],
+          "required": 12,
+          "seen": 20,
+          "n": 20,
+          "blind_m": 0.0
+        },
+        {
+          "group": [
+            "4391189231",
+            "arm",
+            3
+          ],
+          "required": 12,
+          "seen": 20,
+          "n": 20,
+          "blind_m": 0.0
+        },
+        {
+          "group": [
+            "4391189231",
+            "crosswalk",
+            0
+          ],
+          "required": 3,
+          "seen": 2,
+          "n": 4,
+          "blind_m": null
+        },
+        {
+          "group": [
+            "4650337783",
+            "arm",
+            0
+          ],
+          "required": 12,
+          "seen": 20,
+          "n": 20,
+          "blind_m": 0.0
+        },
+        {
+          "group": [
+            "4650337783",
+            "arm",
+            1
+          ],
+          "required": 12,
+          "seen": 7,
+          "n": 20,
+          "blind_m": 26.0
+        },
+        {
+          "group": [
+            "4650337783",
+            "arm",
+            2
+          ],
+          "required": 12,
+          "seen": 16,
+          "n": 20,
+          "blind_m": 8.0
+        },
+        {
+          "group": [
+            "4650337783",
+            "crosswalk",
+            0
+          ],
+          "required": 2,
+          "seen": 3,
+          "n": 3,
+          "blind_m": null
+        }
+      ]
+    }
+  },
+  "field_status": "not_assessable",
+  "unknown_facilities": [
+    "F00412822",
+    "F0045428",
+    "F0045430",
+    "F0045431",
+    "F0045433",
+    "F0045436",
+    "F0045438",
+    "F0045441",
+    "F0045442",
+    "F0045448",
+    "F0045450",
+    "F01238327",
+    "F01238568",
+    "F01262699"
+  ],
+  "field": null
+}

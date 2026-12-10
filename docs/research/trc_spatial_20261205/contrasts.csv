@@ -1,0 +1,9 @@
+stage,control,n_maps,joint_maps,positive,negative,tied,mean_library_minus_control_pp
+cold,geometry,4,4,4,0,0,2.7902264648114063
+cold,random,4,4,4,0,0,2.699302306567566
+cold,same_pole,4,4,4,0,0,1.3300296743844173
+cold,full_batch,4,4,0,4,0,-0.8702581705357719
+warm,geometry,4,1,1,0,0,1.1305241521068856
+warm,random,4,1,1,0,0,3.5919210465916933
+warm,same_pole,4,1,1,0,0,1.3350164486267282
+warm,full_batch,4,3,0,3,0,-1.110036930301377

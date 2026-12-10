@@ -1,0 +1,385 @@
+road,scene,profile,k,arm,fill,coverage_pct,selected,status,termination
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,2,transfer,94,73.89357492450276,"[381, 1405]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,3,transfer,94,95.3087576798917,"[267, 561, 1365]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,4,transfer,94,99.28668124544413,"[147, 561, 1305, 1405]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,2,replace_0,94,69.09819847964178,"[640, 1409]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,3,replace_0,94,92.75747162345101,"[347, 1005, 1409]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,4,replace_0,94,99.09923982088931,"[185, 1005, 1301, 1446]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,2,replace_1,94,69.1919191919192,"[643, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,3,replace_1,94,89.69592835572217,"[523, 743, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,4,replace_1,94,98.63584296573987,"[236, 523, 769, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,2,replace_2,94,69.34291367281058,"[701, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,3,replace_2,94,93.50203061543267,"[261, 1005, 1366]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,base,4,replace_2,94,99.07320628970113,"[183, 1005, 1261, 1406]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,2,transfer,94,73.89357492450276,"[381, 1405]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,3,transfer,94,95.3087576798917,"[267, 561, 1365]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,4,transfer,94,99.28668124544413,"[147, 561, 1305, 1405]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,2,replace_0,94,69.09819847964178,"[640, 1409]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,3,replace_0,94,89.99271061126731,"[347, 582, 1409]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,4,replace_0,94,99.09923982088931,"[185, 1005, 1301, 1446]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,2,replace_1,94,69.1919191919192,"[643, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,3,replace_1,94,89.22211808809747,"[405, 523, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,4,replace_1,94,98.63063625950224,"[222, 523, 743, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,2,replace_2,94,69.34291367281058,"[701, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,3,replace_2,94,92.98135999166927,"[261, 1005, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost,4,replace_2,94,98.96386545871081,"[183, 1005, 1282, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,2,transfer,94,73.89357492450276,"[381, 1405]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,3,transfer,94,95.3087576798917,"[267, 561, 1365]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,4,transfer,94,99.28668124544413,"[147, 561, 1305, 1405]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,2,replace_0,94,69.09819847964178,"[640, 1409]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,3,replace_0,94,89.99271061126731,"[347, 582, 1409]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,4,replace_0,94,99.09923982088931,"[185, 1005, 1301, 1446]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,2,replace_1,94,69.1919191919192,"[643, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,3,replace_1,94,89.22211808809747,"[405, 523, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,4,replace_1,94,98.63063625950224,"[222, 523, 743, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,2,replace_2,94,69.34291367281058,"[701, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,3,replace_2,94,92.98135999166927,"[261, 1005, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical60,4,replace_2,94,98.96386545871081,"[183, 1005, 1282, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,2,transfer,94,73.89357492450276,"[381, 1405]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,3,transfer,94,95.3087576798917,"[267, 561, 1365]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,4,transfer,94,99.28668124544413,"[147, 561, 1305, 1405]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,2,replace_0,94,69.09819847964178,"[640, 1409]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,3,replace_0,94,89.99271061126731,"[347, 582, 1409]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,4,replace_0,94,99.09923982088931,"[185, 1005, 1301, 1446]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,2,replace_1,94,69.1919191919192,"[643, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,3,replace_1,94,89.22211808809747,"[405, 523, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,4,replace_1,94,98.63063625950224,"[222, 523, 743, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,2,replace_2,94,69.34291367281058,"[701, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,3,replace_2,94,92.98135999166927,"[261, 1005, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_mixed,cost_critical80,4,replace_2,94,98.96386545871081,"[183, 1005, 1282, 1483]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,2,transfer,94,70.31656773924816,"[381, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,3,transfer,94,89.53452046235552,"[343, 1005, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,4,transfer,94,97.55805477454962,"[22, 343, 1005, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,2,replace_0,94,67.27064459023222,"[1005, 1184]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,3,replace_0,94,88.84202853275018,"[385, 1005, 1463]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,4,replace_0,94,96.83432260751849,"[22, 385, 1005, 1463]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,2,replace_1,94,67.19775070290534,"[801, 1005]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,3,replace_1,94,88.2640841403728,"[362, 549, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,4,replace_1,94,95.99083619702176,"[45, 362, 549, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,2,replace_2,94,69.09819847964178,"[725, 1443]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,3,replace_2,94,88.93054253878996,"[403, 1005, 1443]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,base,4,replace_2,94,96.61564094553785,"[45, 403, 1005, 1443]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,2,transfer,94,70.31656773924816,"[381, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,3,transfer,94,89.20649796938457,"[383, 561, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,4,transfer,94,97.55805477454962,"[22, 343, 1005, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,2,replace_0,94,66.92179527231073,"[1083, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,3,replace_0,94,88.84202853275018,"[385, 1005, 1463]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,4,replace_0,94,96.83432260751849,"[22, 385, 1005, 1463]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,2,replace_1,94,66.46360512339893,"[1065, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,3,replace_1,94,88.2640841403728,"[362, 549, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,4,replace_1,94,95.99083619702176,"[45, 362, 549, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,2,replace_2,94,69.09819847964178,"[725, 1443]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,3,replace_2,94,88.64938040195773,"[403, 1005, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost,4,replace_2,94,96.61564094553785,"[45, 407, 1005, 1443]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,2,transfer,94,70.31656773924816,"[381, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,3,transfer,94,89.20649796938457,"[383, 561, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,4,transfer,94,97.55805477454962,"[22, 343, 1005, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,2,replace_0,94,66.92179527231073,"[1083, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,3,replace_0,94,88.84202853275018,"[385, 1005, 1463]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,4,replace_0,94,96.83432260751849,"[22, 385, 1005, 1463]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,2,replace_1,94,66.46360512339893,"[1065, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,3,replace_1,94,88.2640841403728,"[362, 549, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,4,replace_1,94,95.99083619702176,"[45, 362, 549, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,2,replace_2,94,69.09819847964178,"[725, 1443]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,3,replace_2,94,88.64938040195773,"[403, 1005, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical60,4,replace_2,94,96.61564094553785,"[45, 407, 1005, 1443]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,2,transfer,94,70.31656773924816,"[381, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,3,transfer,94,89.20649796938457,"[383, 561, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,4,transfer,94,97.55805477454962,"[22, 343, 1005, 1425]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,2,replace_0,94,66.1512027491409,"[1105, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,3,replace_0,94,88.84202853275018,"[385, 1005, 1463]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,4,replace_0,94,96.83432260751849,"[22, 385, 1005, 1463]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,2,replace_1,94,65.33374986983235,"[805, 1367]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,3,replace_1,94,88.2640841403728,"[362, 549, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,4,replace_1,94,95.99083619702176,"[45, 362, 549, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,2,replace_2,94,69.09819847964178,"[725, 1443]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,3,replace_2,94,88.64938040195773,"[403, 1005, 1421]",feasible,search_finished
+target_a_t_junction_l120,target_a_t_junction_l120_dense,cost_critical80,4,replace_2,94,96.61564094553785,"[45, 407, 1005, 1443]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,2,transfer,117,56.21563836285889,"[267, 1709]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,3,transfer,117,76.93188759926696,"[267, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,4,transfer,117,93.23712074933822,"[267, 881, 1445, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,2,replace_0,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,3,replace_0,117,72.44196701282834,"[267, 1683, 2025]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,4,replace_0,117,89.27662390551822,"[267, 803, 1100, 1965]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,2,replace_1,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,3,replace_1,117,72.2154347383425,"[267, 1065, 1323]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,4,replace_1,117,91.19833027896559,"[267, 807, 1085, 1967]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,2,replace_2,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,3,replace_2,117,72.5666870291183,"[267, 1683, 2047]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,base,4,replace_2,117,89.9205864386072,"[267, 807, 1509, 1923]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,2,transfer,117,56.21563836285889,"[267, 1709]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,3,transfer,117,76.93188759926696,"[267, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,4,transfer,117,87.47454693545103,"[267, 1467, 1709, 2045]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,2,replace_0,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,3,replace_0,117,72.44196701282834,"[267, 1683, 2025]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,4,replace_0,117,83.2747912848707,"[267, 807, 1683, 2025]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,2,replace_1,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,3,replace_1,117,71.94817756057829,"[267, 1683, 2101]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,4,replace_1,117,84.83506414172267,"[267, 807, 1601, 1967]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,2,replace_2,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,3,replace_2,117,72.5666870291183,"[267, 1683, 2047]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost,4,replace_2,117,87.12838525758501,"[267, 1327, 1509, 2047]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,2,transfer,117,56.21563836285889,"[267, 1709]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,3,transfer,117,76.93188759926696,"[267, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,4,transfer,117,87.47454693545103,"[267, 1467, 1709, 2045]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,2,replace_0,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,3,replace_0,117,72.44196701282834,"[267, 1683, 2025]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,4,replace_0,117,83.2747912848707,"[267, 807, 1683, 2025]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,2,replace_1,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,3,replace_1,117,71.94817756057829,"[267, 1683, 2101]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,4,replace_1,117,84.83506414172267,"[267, 807, 1601, 1967]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,2,replace_2,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,3,replace_2,117,72.5666870291183,"[267, 1683, 2047]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical60,4,replace_2,117,87.12838525758501,"[267, 1327, 1509, 2047]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,2,transfer,117,56.21563836285889,"[267, 1709]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,3,transfer,117,76.93188759926696,"[267, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,4,transfer,117,87.47454693545103,"[267, 1467, 1709, 2045]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,2,replace_0,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,3,replace_0,117,72.44196701282834,"[267, 1683, 2025]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,4,replace_0,117,83.2747912848707,"[267, 807, 1683, 2025]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,2,replace_1,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,3,replace_1,117,71.94817756057829,"[267, 1683, 2101]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,4,replace_1,117,84.83506414172267,"[267, 807, 1601, 1967]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,2,replace_2,117,55.45713703929953,"[267, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,3,replace_2,117,72.5666870291183,"[267, 1683, 2047]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_mixed,cost_critical80,4,replace_2,117,87.12838525758501,"[267, 1327, 1509, 2047]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,2,transfer,117,55.1313378130727,"[881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,3,transfer,117,75.05345143555284,"[283, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,4,transfer,117,91.42740785990634,"[283, 843, 1041, 1945]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,2,replace_0,117,51.9726125025453,"[321, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,3,replace_0,117,67.63133781307269,"[321, 1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,4,replace_0,117,84.81470169008348,"[321, 903, 1485, 1992]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,2,replace_1,117,53.72378334351456,"[249, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,3,replace_1,117,70.63734473630625,"[249, 1683, 2063]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,4,replace_1,117,88.79301567908776,"[249, 1267, 1507, 2034]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,2,replace_2,117,51.987884341274686,"[329, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,3,replace_2,117,68.48147016900835,"[329, 1683, 2029]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,base,4,replace_2,117,86.07462838525758,"[329, 903, 1040, 1985]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,2,transfer,117,50.25962125839951,"[1683, 2045]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,3,transfer,117,75.05345143555284,"[283, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,4,transfer,117,79.08776216656486,"[165, 464, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,2,replace_0,117,49.167684789248625,"[1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,3,replace_0,117,67.63133781307269,"[321, 1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,4,replace_0,117,78.63215231113826,"[169, 725, 1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,2,replace_1,117,50.31052738749745,"[384, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,3,replace_1,117,70.63734473630625,"[249, 1683, 2063]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,4,replace_1,117,78.80777845652617,"[167, 541, 1683, 2063]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,2,replace_2,117,51.901343921808184,"[429, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,3,replace_2,117,68.48147016900835,"[329, 1683, 2029]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost,4,replace_2,117,78.6957849725107,"[127, 543, 1683, 2029]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,2,transfer,117,50.25962125839951,"[1683, 2045]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,3,transfer,117,75.05345143555284,"[283, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,4,transfer,117,79.08776216656486,"[165, 464, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,2,replace_0,117,49.167684789248625,"[1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,3,replace_0,117,67.63133781307269,"[321, 1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,4,replace_0,117,78.63215231113826,"[169, 725, 1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,2,replace_1,117,50.31052738749745,"[384, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,3,replace_1,117,70.63734473630625,"[249, 1683, 2063]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,4,replace_1,117,78.80777845652617,"[167, 541, 1683, 2063]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,2,replace_2,117,51.901343921808184,"[429, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,3,replace_2,117,68.48147016900835,"[329, 1683, 2029]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical60,4,replace_2,117,78.6957849725107,"[127, 543, 1683, 2029]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,2,transfer,117,50.25962125839951,"[1683, 2045]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,3,transfer,117,75.05345143555284,"[283, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,4,transfer,117,79.08776216656486,"[165, 464, 881, 2005]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,2,replace_0,117,49.167684789248625,"[1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,3,replace_0,117,67.63133781307269,"[321, 1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,4,replace_0,117,78.63215231113826,"[169, 725, 1683, 2044]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,2,replace_1,117,50.31052738749745,"[384, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,3,replace_1,117,70.63734473630625,"[249, 1683, 2063]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,4,replace_1,117,78.80777845652617,"[167, 541, 1683, 2063]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,2,replace_2,117,51.901343921808184,"[429, 1683]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,3,replace_2,117,68.48147016900835,"[329, 1683, 2029]",feasible,search_finished
+target_a_t_junction_l180,target_a_t_junction_l180_dense,cost_critical80,4,replace_2,117,78.6957849725107,"[127, 543, 1683, 2029]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,2,transfer,105,66.87727825030376,"[521, 981]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,3,transfer,105,85.61360874848117,"[205, 981, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,4,transfer,105,95.72296476306197,"[245, 709, 961, 1903]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,2,replace_0,105,64.35398946942082,"[981, 1429]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,3,replace_0,105,82.05751316322397,"[201, 981, 1429]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,4,replace_0,105,94.19198055893074,"[201, 720, 940, 1963]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,2,replace_1,105,64.38234102875658,"[763, 981]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,3,replace_1,105,81.32847306601863,"[242, 981, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,4,replace_1,105,93.84771162413932,"[242, 720, 1603, 1927]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,2,replace_2,105,61.069258809234505,"[269, 1783]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,3,replace_2,105,76.42365330093155,"[269, 1629, 1863]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,base,4,replace_2,105,92.06156338598623,"[269, 940, 1385, 2007]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,2,transfer,105,64.40259214256784,"[205, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,3,transfer,105,85.45565006075334,"[205, 1625, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,4,transfer,105,95.10328068043742,"[205, 961, 1403, 1964]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,2,replace_0,105,61.82260024301337,"[201, 1429]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,3,replace_0,105,81.19481571486432,"[201, 1429, 1621]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,4,replace_0,105,93.52369380315918,"[201, 1405, 1621, 1963]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,2,replace_1,105,60.11745646010531,"[242, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,3,replace_1,105,79.81368975293641,"[242, 1603, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,4,replace_1,105,93.84771162413932,"[242, 720, 1603, 1927]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,2,replace_2,105,61.069258809234505,"[269, 1783]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,3,replace_2,105,75.98217901984609,"[269, 968, 1783]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost,4,replace_2,105,92.06156338598623,"[269, 940, 1385, 2007]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,2,transfer,105,64.40259214256784,"[205, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,3,transfer,105,85.45565006075334,"[205, 1625, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,4,transfer,105,95.10328068043742,"[205, 961, 1403, 1964]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,2,replace_0,105,61.82260024301337,"[201, 1429]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,3,replace_0,105,81.19481571486432,"[201, 1429, 1621]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,4,replace_0,105,93.52369380315918,"[201, 1405, 1621, 1963]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,2,replace_1,105,60.11745646010531,"[242, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,3,replace_1,105,79.81368975293641,"[242, 1603, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,4,replace_1,105,93.84771162413932,"[242, 720, 1603, 1927]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,2,replace_2,105,61.069258809234505,"[269, 1783]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,3,replace_2,105,75.98217901984609,"[269, 968, 1783]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical60,4,replace_2,105,92.06156338598623,"[269, 940, 1385, 2007]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,2,transfer,105,64.40259214256784,"[205, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,3,transfer,105,85.45565006075334,"[205, 1625, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,4,transfer,105,95.10328068043742,"[205, 961, 1403, 1964]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,2,replace_0,105,61.82260024301337,"[201, 1429]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,3,replace_0,105,81.19481571486432,"[201, 1429, 1621]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,4,replace_0,105,93.52369380315918,"[201, 1405, 1621, 1963]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,2,replace_1,105,60.11745646010531,"[242, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,3,replace_1,105,79.81368975293641,"[242, 1603, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,4,replace_1,105,93.84771162413932,"[242, 720, 1603, 1927]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,2,replace_2,105,61.069258809234505,"[269, 1783]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,3,replace_2,105,75.98217901984609,"[269, 968, 1783]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_mixed,cost_critical80,4,replace_2,105,92.06156338598623,"[269, 940, 1385, 2007]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,2,transfer,105,66.82057513163224,"[521, 981]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,3,transfer,105,85.60550830295666,"[205, 981, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,4,transfer,105,95.273390036452,"[245, 709, 940, 1883]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,2,replace_0,105,65.26933981368975,"[981, 1181]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,3,replace_0,105,81.09761036857027,"[267, 981, 1181]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,4,replace_0,105,92.636695018226,"[267, 723, 940, 1965]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,2,replace_1,105,62.68124746861077,"[981, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,3,replace_1,105,82.08586472255973,"[166, 981, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,4,replace_1,105,92.88780882948562,"[287, 720, 967, 2005]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,2,replace_2,105,64.55245038477116,"[981, 1103]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,3,replace_2,105,77.97083839611179,"[294, 981, 1103]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,base,4,replace_2,105,91.58768732280275,"[294, 720, 940, 2005]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,2,transfer,105,64.37829080599433,"[205, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,3,transfer,105,85.43944916970433,"[205, 1625, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,4,transfer,105,94.759011745646,"[205, 961, 1403, 1924]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,2,replace_0,105,60.35236938031592,"[267, 1181]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,3,replace_0,105,79.30741190765492,"[189, 981, 1181]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,4,replace_0,105,91.08950992304577,"[267, 940, 1386, 1965]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,2,replace_1,105,60.85864722559741,"[166, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,3,replace_1,105,81.22316727420008,"[166, 1641, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,4,replace_1,105,92.01701093560146,"[166, 967, 1404, 2005]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,2,replace_2,105,56.38720129607128,"[86, 1103]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,3,replace_2,105,75.04252733900364,"[309, 981, 1825]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost,4,replace_2,105,90.68853786958283,"[309, 720, 1603, 2005]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,2,transfer,105,64.37829080599433,"[205, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,3,transfer,105,85.43944916970433,"[205, 1625, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,4,transfer,105,94.759011745646,"[205, 961, 1403, 1924]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,2,replace_0,105,60.35236938031592,"[267, 1181]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,3,replace_0,105,79.30741190765492,"[189, 981, 1181]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,4,replace_0,105,91.08950992304577,"[267, 940, 1386, 1965]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,2,replace_1,105,60.85864722559741,"[166, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,3,replace_1,105,81.22316727420008,"[166, 1641, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,4,replace_1,105,92.01701093560146,"[166, 967, 1404, 2005]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,2,replace_2,105,56.38720129607128,"[86, 1103]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,3,replace_2,105,75.04252733900364,"[309, 981, 1825]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical60,4,replace_2,105,90.68853786958283,"[309, 720, 1603, 2005]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,2,transfer,105,64.37829080599433,"[205, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,3,transfer,105,85.43944916970433,"[205, 1625, 1769]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,4,transfer,105,94.759011745646,"[205, 961, 1403, 1924]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,2,replace_0,105,60.35236938031592,"[267, 1181]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,3,replace_0,105,79.30741190765492,"[189, 981, 1181]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,4,replace_0,105,91.08950992304577,"[267, 940, 1386, 1965]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,2,replace_1,105,60.85864722559741,"[166, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,3,replace_1,105,81.22316727420008,"[166, 1641, 1765]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,4,replace_1,105,92.01701093560146,"[166, 967, 1404, 2005]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,2,replace_2,105,56.38720129607128,"[86, 1103]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,3,replace_2,105,75.04252733900364,"[309, 981, 1825]",feasible,search_finished
+target_a_cross_l120,target_a_cross_l120_dense,cost_critical80,4,replace_2,105,90.68853786958283,"[309, 720, 1603, 2005]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,2,transfer,113,44.50886020564428,"[801, 1445]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,3,transfer,113,60.73798585284037,"[801, 1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,4,transfer,113,76.08838328593306,"[245, 821, 2329, 2845]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,2,replace_0,113,44.279151170422224,"[1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,3,replace_0,113,60.2876832203019,"[785, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,4,replace_0,113,75.55786479982498,"[785, 1301, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,2,replace_1,113,44.279151170422224,"[1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,3,replace_1,113,59.91759644133304,"[1445, 1694, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,4,replace_1,113,75.18777802085611,"[1301, 1445, 1694, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,2,replace_2,113,44.279151170422224,"[1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,3,replace_2,113,59.57667906366222,"[780, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,base,4,replace_2,113,74.8468606431853,"[780, 1301, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,2,transfer,113,44.32290527236928,"[1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,3,transfer,113,44.50886020564428,"[801, 1445]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,4,transfer,113,71.73120396703858,"[205, 801, 1445, 2805]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,2,replace_0,113,43.54080070006563,"[1445, 2764]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,3,replace_0,113,53.956100051046455,"[246, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,4,replace_0,113,60.2876832203019,"[785, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,2,replace_1,113,43.92729526726464,"[1445, 2785]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,3,replace_1,113,55.25231532122803,"[203, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,4,replace_1,113,59.91759644133304,"[1445, 1694, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,2,replace_2,113,44.27003573251659,"[1445, 2763]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,3,replace_2,113,55.25231532122803,"[203, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost,4,replace_2,113,66.25829504849413,"[203, 900, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,2,transfer,113,44.32290527236928,"[1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,3,transfer,113,44.50886020564428,"[801, 1445]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,4,transfer,113,71.73120396703858,"[205, 801, 1445, 2805]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,2,replace_0,113,43.54080070006563,"[1445, 2764]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,3,replace_0,113,53.956100051046455,"[246, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,4,replace_0,113,60.2876832203019,"[785, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,2,replace_1,113,43.92729526726464,"[1445, 2785]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,3,replace_1,113,55.25231532122803,"[203, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,4,replace_1,113,59.91759644133304,"[1445, 1694, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,2,replace_2,113,44.27003573251659,"[1445, 2763]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,3,replace_2,113,55.25231532122803,"[203, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical60,4,replace_2,113,66.25829504849413,"[203, 900, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,2,transfer,113,44.32290527236928,"[1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,3,transfer,113,44.50886020564428,"[801, 1445]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,4,transfer,113,71.73120396703858,"[205, 801, 1445, 2805]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,2,replace_0,113,43.54080070006563,"[1445, 2764]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,3,replace_0,113,53.956100051046455,"[246, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,4,replace_0,113,60.2876832203019,"[785, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,2,replace_1,113,43.92729526726464,"[1445, 2785]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,3,replace_1,113,55.90498067527164,"[203, 2345, 2823]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,4,replace_1,113,66.5299350980821,"[203, 920, 1105, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,2,replace_2,113,44.27003573251659,"[1445, 2763]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,3,replace_2,113,55.25231532122803,"[203, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_mixed,cost_critical80,4,replace_2,113,59.57667906366222,"[780, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,2,transfer,113,44.443229052723694,"[801, 1445]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,3,transfer,113,60.67235469991979,"[801, 1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,4,transfer,113,75.94253627944286,"[801, 1301, 1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,2,replace_0,113,44.213520017501644,"[1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,3,replace_0,113,59.51104791074163,"[780, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,4,replace_0,113,74.7812294902647,"[780, 1301, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,2,replace_1,113,44.213520017501644,"[1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,3,replace_1,113,59.51104791074163,"[780, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,4,replace_1,113,74.7812294902647,"[780, 1301, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,2,replace_2,113,44.213520017501644,"[1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,3,replace_2,113,59.51104791074163,"[780, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,base,4,replace_2,113,74.7812294902647,"[780, 1301, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,2,transfer,113,44.257274119448695,"[1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,3,transfer,113,44.443229052723694,"[801, 1445]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,4,transfer,113,71.665572814118,"[205, 801, 1445, 2805]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,2,replace_0,113,43.88536425289871,"[1445, 2721]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,3,replace_0,113,54.51578793845256,"[124, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,4,replace_0,113,59.51104791074163,"[780, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,2,replace_1,113,44.204404579596,"[1445, 2763]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,3,replace_1,113,54.56683439072413,"[204, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,4,replace_1,113,68.56450083862029,"[204, 941, 1469, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,2,replace_2,113,43.90724130387224,"[1445, 2801]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,3,replace_2,113,53.89046889812587,"[246, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost,4,replace_2,113,66.36038795303726,"[361, 909, 2407, 2882]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,2,transfer,113,44.257274119448695,"[1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,3,transfer,113,44.443229052723694,"[801, 1445]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,4,transfer,113,71.665572814118,"[205, 801, 1445, 2805]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,2,replace_0,113,43.88536425289871,"[1445, 2721]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,3,replace_0,113,54.51578793845256,"[124, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,4,replace_0,113,59.51104791074163,"[780, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,2,replace_1,113,44.204404579596,"[1445, 2763]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,3,replace_1,113,54.56683439072413,"[204, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,4,replace_1,113,68.56450083862029,"[204, 941, 1469, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,2,replace_2,113,43.90724130387224,"[1445, 2801]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,3,replace_2,113,53.89046889812587,"[246, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical60,4,replace_2,113,66.36038795303726,"[361, 909, 2407, 2882]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,2,transfer,113,44.257274119448695,"[1445, 2765]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,3,transfer,113,44.443229052723694,"[801, 1445]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,4,transfer,113,71.665572814118,"[205, 801, 1445, 2805]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,2,replace_0,113,43.88536425289871,"[1445, 2721]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,3,replace_0,113,54.51578793845256,"[124, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,4,replace_0,113,63.35593961933931,"[325, 980, 1465, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,2,replace_1,113,44.204404579596,"[1445, 2763]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,3,replace_1,113,54.56683439072413,"[204, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,4,replace_1,113,68.56450083862029,"[204, 941, 1469, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,2,replace_2,113,43.90724130387224,"[1445, 2801]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,3,replace_2,113,53.89046889812587,"[246, 1445, 2645]",feasible,search_finished
+target_a_cross_l180,target_a_cross_l180_dense,cost_critical80,4,replace_2,113,65.86086195580836,"[246, 909, 1445, 2645]",feasible,search_finished

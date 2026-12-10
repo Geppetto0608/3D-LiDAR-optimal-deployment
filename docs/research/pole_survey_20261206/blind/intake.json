@@ -1,0 +1,315 @@
+{
+  "packet_sites_sha256": "b10f19154ee961291b12844ec48bff067c833f258072fb1ff5ce5d26ee956e10",
+  "packet_poses_sha256": "ae24948e747644c45ec3fc2c1361717d86343dc45d1a3c1d9338d35304d94f50",
+  "packet_targets_sha256": "24471c9c26fa3a4c9bd2f3050c9f7d80ca0d9b9ae06f91e782ac7357c776abb9",
+  "sites": {
+    "F00412822": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045428": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045430": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045431": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045433": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045436": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045438": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045441": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045442": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045448": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F0045450": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F01238327": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F01238568": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    },
+    "F01262699": {
+      "checks": {
+        "presence": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "mount_and_permission": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        },
+        "power_and_backhaul": {
+          "status": "unknown",
+          "date": "",
+          "ref": ""
+        }
+      },
+      "allowed_poses": null,
+      "mask_evidence": null,
+      "observed": null
+    }
+  }
+}

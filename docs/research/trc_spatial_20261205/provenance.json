@@ -1,0 +1,9 @@
+{
+  "run_manifest_sha256": "00fd57730ec4a529989cec62c756f5e11cfa9fef214d4d5078f168adf8df1e1f",
+  "script_sha256": "67fbd23bd5e1c176fce3a559c55fec2286cb5683c8fa29e026967b1e3542fd08",
+  "tables": {
+    "arms.csv": "d4c0beeeda3f51f898df50ce2abb0c4128e107d212f49e4c34c2b8beda7d9176",
+    "contrasts.csv": "10c29a2ba66873ddf57c921d31b4ac90f1b602f10bb2e75457449496e47c86cf",
+    "pairs.csv": "ba8d50f0667b7e3ee994ae3574440869a21d64eefd8545b610e08ae87ba4da26"
+  }
+}

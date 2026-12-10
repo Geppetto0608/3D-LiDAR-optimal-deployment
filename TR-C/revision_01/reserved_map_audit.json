@@ -1,0 +1,92 @@
+{
+  "trial_status": {
+    "feasible": 1812,
+    "infeasible": 27,
+    "no_feasible_found": 1
+  },
+  "common_conditions": 177,
+  "primary": {
+    "pairs": 181,
+    "maps": 8,
+    "mean_pp": 4.49800890847238,
+    "wins": 172,
+    "ties": 6,
+    "losses": 3
+  },
+  "certified_pool_pairs": {
+    "pairs": 179,
+    "maps": 8,
+    "mean_pp": 4.531708859963107,
+    "wins": 170,
+    "ties": 6,
+    "losses": 3
+  },
+  "maps": {
+    "reserved_a_t_junction_l140": {
+      "pairs": 24,
+      "mean": 5.939620664852863,
+      "low": 1.097663945961159,
+      "high": 10.803077211745943
+    },
+    "reserved_a_t_junction_l200": {
+      "pairs": 24,
+      "mean": 3.447593413552884,
+      "low": 1.1610724086974926,
+      "high": 5.559953557103654
+    },
+    "reserved_a_cross_l140": {
+      "pairs": 24,
+      "mean": 4.342512780327625,
+      "low": -0.13806485316615635,
+      "high": 8.642113511698199
+    },
+    "reserved_a_cross_l200": {
+      "pairs": 24,
+      "mean": 2.298075688367911,
+      "low": 0.0,
+      "high": 4.2026672536826055
+    },
+    "reserved_b_l200": {
+      "pairs": 24,
+      "mean": 6.8636295293940774,
+      "low": 0.8344609833107768,
+      "high": 13.39648173207037
+    },
+    "reserved_b_l280": {
+      "pairs": 24,
+      "mean": 4.0105920314253645,
+      "low": 0.33670033670033916,
+      "high": 9.227693602693606
+    },
+    "reserved_b_l360": {
+      "pairs": 21,
+      "mean": 5.179678709090474,
+      "low": -0.02513826043237799,
+      "high": 13.876319758672707
+    },
+    "reserved_b_l520": {
+      "pairs": 16,
+      "mean": 3.902368450767842,
+      "low": 0.056458897922311735,
+      "high": 9.67705510388437
+    }
+  },
+  "leave_one_geometry_out_pp": [
+    4.160063105483566,
+    4.812285082773019
+  ],
+  "corridor_example": {
+    "anchor_pct": 60.55806938159879,
+    "critical_pct": 85.04761904761905,
+    "cost": 4.994853,
+    "cap": 5.0,
+    "portfolio": "infeasible",
+    "exact_full_pct": 60.80945198592257
+  },
+  "descriptive_bootstrap_pp": [
+    3.5804157867861015,
+    5.458640133097122
+  ],
+  "seed": 20261206,
+  "draws": 20000
+}

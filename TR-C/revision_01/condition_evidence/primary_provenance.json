@@ -1,0 +1,3818 @@
+[
+  {
+    "case": "guwol_14061129032",
+    "selected": 1,
+    "pose": 9701,
+    "source_pose": 681,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.48084386149996367,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1564,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 4,
+    "mean_station_error": 0.21272581673036087,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10064
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 10064,
+    "source_pose": 1564,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.01500318004629575,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1564,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 4,
+    "mean_station_error": 0.21272581673036087,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10064
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2661,
+    "source_pose": 1087,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.2363177345759764,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1564,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 4,
+    "mean_station_error": 0.21272581673036087,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10064
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 5264,
+    "source_pose": 2584,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.11873849079920762,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1564,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 4,
+    "mean_station_error": 0.21272581673036087,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10064
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 9704,
+    "source_pose": 184,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.038977860292201516,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      728,
+      1141,
+      1563
+    ],
+    "source_critical_double_pct": 81.99767711962834,
+    "retained_sites": 4,
+    "mean_station_error": 0.22542457462558646,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9704,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 1,
+    "pose": 10061,
+    "source_pose": 1141,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.7168563351014212,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      728,
+      1141,
+      1563
+    ],
+    "source_critical_double_pct": 81.99767711962834,
+    "retained_sites": 4,
+    "mean_station_error": 0.22542457462558646,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9704,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2642,
+    "source_pose": 728,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.09852236871440506,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      728,
+      1141,
+      1563
+    ],
+    "source_critical_double_pct": 81.99767711962834,
+    "retained_sites": 4,
+    "mean_station_error": 0.22542457462558646,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9704,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 5263,
+    "source_pose": 1563,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.0473417343943181,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      728,
+      1141,
+      1563
+    ],
+    "source_critical_double_pct": 81.99767711962834,
+    "retained_sites": 4,
+    "mean_station_error": 0.22542457462558646,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9704,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 10078,
+    "source_pose": 1498,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.20268389478363624,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1498,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 4,
+    "mean_station_error": 0.25964599541469596,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10078
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 5265,
+    "source_pose": 1645,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.1365663115826934,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      381,
+      728,
+      1141,
+      1645
+    ],
+    "source_critical_double_pct": 93.16409490625519,
+    "retained_sites": 4,
+    "mean_station_error": 0.34318431751221173,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2644,
+    "source_pose": 720,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.09852236871440506,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      720,
+      1024,
+      1624
+    ],
+    "source_critical_double_pct": 31.62435705989713,
+    "retained_sites": 3,
+    "mean_station_error": 0.1008774753923311,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9704,
+      10064
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 5261,
+    "source_pose": 2221,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.47990096498310536,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      281,
+      681,
+      1564,
+      2221
+    ],
+    "source_critical_double_pct": 89.17835671342685,
+    "retained_sites": 3,
+    "mean_station_error": 0.1860926568680891,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10064
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 10062,
+    "source_pose": 1702,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.4127007206009791,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      1021,
+      1702,
+      2565
+    ],
+    "source_critical_double_pct": 89.45119208277103,
+    "retained_sites": 3,
+    "mean_station_error": 0.33831248942553155,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10062
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2629,
+    "source_pose": 669,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.1079777299033527,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      1021,
+      1702,
+      2565
+    ],
+    "source_critical_double_pct": 89.45119208277103,
+    "retained_sites": 3,
+    "mean_station_error": 0.33831248942553155,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10062
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 9705,
+    "source_pose": 245,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.09587027739300358,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      245,
+      1361,
+      1389,
+      1529
+    ],
+    "source_critical_double_pct": 79.80580794584002,
+    "retained_sites": 3,
+    "mean_station_error": 0.38289104481714864,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9705,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 5249,
+    "source_pose": 1389,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.5029321950399857,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      245,
+      1361,
+      1389,
+      1529
+    ],
+    "source_critical_double_pct": 79.80580794584002,
+    "retained_sites": 3,
+    "mean_station_error": 0.38289104481714864,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9705,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 10069,
+    "source_pose": 1529,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.14263984622355796,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      245,
+      1361,
+      1389,
+      1529
+    ],
+    "source_critical_double_pct": 79.80580794584002,
+    "retained_sites": 3,
+    "mean_station_error": 0.38289104481714864,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9705,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 5225,
+    "source_pose": 1201,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.21317492848405528,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      641,
+      1201,
+      1361,
+      2485
+    ],
+    "source_critical_double_pct": 78.82593978264742,
+    "retained_sites": 3,
+    "mean_station_error": 0.4943220266828076,
+    "priority_pair_potential": 9,
+    "priority_pair_ids": [
+      9701,
+      10061
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2645,
+    "source_pose": 701,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.16444121651941823,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      381,
+      409,
+      701,
+      1445
+    ],
+    "source_critical_double_pct": 93.62745098039215,
+    "retained_sites": 4,
+    "mean_station_error": 0.19333537402586193,
+    "priority_pair_potential": 8,
+    "priority_pair_ids": [
+      9701,
+      2629
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 9707,
+    "source_pose": 187,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.007581138689320366,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      187,
+      451,
+      807,
+      1069
+    ],
+    "source_critical_double_pct": 88.74412833466276,
+    "retained_sites": 3,
+    "mean_station_error": 0.09558599699527771,
+    "priority_pair_potential": 5,
+    "priority_pair_ids": [
+      9707,
+      2661
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 975,
+    "source_pose": 451,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.015648233366794884,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      187,
+      451,
+      807,
+      1069
+    ],
+    "source_critical_double_pct": 88.74412833466276,
+    "retained_sites": 3,
+    "mean_station_error": 0.09558599699527771,
+    "priority_pair_potential": 5,
+    "priority_pair_ids": [
+      9707,
+      2661
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 965,
+    "source_pose": 781,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.008428955267355764,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      781,
+      1021,
+      1427,
+      2565
+    ],
+    "source_critical_double_pct": 87.08951866846604,
+    "retained_sites": 3,
+    "mean_station_error": 0.2554055306564455,
+    "priority_pair_potential": 5,
+    "priority_pair_ids": [
+      9701,
+      2661
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2617,
+    "source_pose": 297,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.16492170579427712,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      297,
+      381,
+      700,
+      1281
+    ],
+    "source_critical_double_pct": 95.50843593251254,
+    "retained_sites": 4,
+    "mean_station_error": 0.3133473617545554,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9701,
+      5261
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2600,
+    "source_pose": 120,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.5504638744689758,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      120,
+      381,
+      801,
+      1269
+    ],
+    "source_critical_double_pct": 90.59507523939808,
+    "retained_sites": 3,
+    "mean_station_error": 0.39043215103709644,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      2600,
+      5225
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 5244,
+    "source_pose": 1284,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.13511610308596267,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      1,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.23939715904833492,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      10064,
+      5244
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 9321,
+    "source_pose": 1,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.1420811079231381,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      1,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.23939715904833492,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      10064,
+      5244
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 9320,
+    "source_pose": 0,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.1420811079231381,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      0,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.23939715904833492,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      10064,
+      5244
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 969,
+    "source_pose": 785,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.6991925371642632,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      785,
+      821,
+      1265,
+      1565
+    ],
+    "source_critical_double_pct": 86.06753522999202,
+    "retained_sites": 4,
+    "mean_station_error": 0.4921255339807785,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      10061,
+      5265
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2585,
+    "source_pose": 1265,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.18163698844895415,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      785,
+      821,
+      1265,
+      1565
+    ],
+    "source_critical_double_pct": 86.06753522999202,
+    "retained_sites": 4,
+    "mean_station_error": 0.4921255339807785,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      10061,
+      5265
+    ]
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 961,
+    "source_pose": 527,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.19377847585573804,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      527,
+      627,
+      1224,
+      1269
+    ],
+    "source_critical_double_pct": 91.49566803465572,
+    "retained_sites": 3,
+    "mean_station_error": 0.19996727943510892,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 2584,
+    "source_pose": 1224,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.19078751460420806,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      527,
+      627,
+      1224,
+      1269
+    ],
+    "source_critical_double_pct": 91.49566803465572,
+    "retained_sites": 3,
+    "mean_station_error": 0.19996727943510892,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_14061129032",
+    "selected": 0,
+    "pose": 9325,
+    "source_pose": 105,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.16171636043129223,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      105,
+      501,
+      661,
+      1425
+    ],
+    "source_critical_double_pct": 30.807409376938757,
+    "retained_sites": 3,
+    "mean_station_error": 0.20564387668404668,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 9069,
+    "source_pose": 409,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.6176456407065047,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      381,
+      409,
+      701,
+      1445
+    ],
+    "source_critical_double_pct": 93.62745098039215,
+    "retained_sites": 3,
+    "mean_station_error": 0.3695283073722208,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9069,
+      11565
+    ]
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 11565,
+    "source_pose": 701,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.021059763337868465,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      381,
+      409,
+      701,
+      1445
+    ],
+    "source_critical_double_pct": 93.62745098039215,
+    "retained_sites": 3,
+    "mean_station_error": 0.3695283073722208,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9069,
+      11565
+    ]
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2221,
+    "source_pose": 1445,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.4698795180722891,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      381,
+      409,
+      701,
+      1445
+    ],
+    "source_critical_double_pct": 93.62745098039215,
+    "retained_sites": 3,
+    "mean_station_error": 0.3695283073722208,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9069,
+      11565
+    ]
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 9077,
+    "source_pose": 297,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.32848901420048066,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      297,
+      381,
+      700,
+      1281
+    ],
+    "source_critical_double_pct": 95.50843593251254,
+    "retained_sites": 3,
+    "mean_station_error": 0.4337853354846706,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9077,
+      11564
+    ]
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 11564,
+    "source_pose": 700,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.021059763337868465,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      297,
+      381,
+      700,
+      1281
+    ],
+    "source_critical_double_pct": 95.50843593251254,
+    "retained_sites": 3,
+    "mean_station_error": 0.4337853354846706,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9077,
+      11564
+    ]
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 9060,
+    "source_pose": 120,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.057053154474218104,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      120,
+      381,
+      801,
+      1269
+    ],
+    "source_critical_double_pct": 90.59507523939808,
+    "retained_sites": 3,
+    "mean_station_error": 0.5039492858570408,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9060,
+      11565
+    ]
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2149,
+    "source_pose": 1269,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.9518072289156626,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      120,
+      381,
+      801,
+      1269
+    ],
+    "source_critical_double_pct": 90.59507523939808,
+    "retained_sites": 3,
+    "mean_station_error": 0.5039492858570408,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9060,
+      11565
+    ]
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1544,
+    "source_pose": 1084,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.046809660230250294,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      1,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.13702685865489334,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2204,
+    "source_pose": 1284,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.007949076653969933,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      1,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.13702685865489334,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2148,
+    "source_pose": 1624,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.3563218390804598,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      1,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.13702685865489334,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1502,
+    "source_pose": 728,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.03498311337393639,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      381,
+      728,
+      1141,
+      1645
+    ],
+    "source_critical_double_pct": 93.16409490625519,
+    "retained_sites": 3,
+    "mean_station_error": 0.20678578706322104,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1541,
+    "source_pose": 1141,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.229052408735267,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      381,
+      728,
+      1141,
+      1645
+    ],
+    "source_critical_double_pct": 93.16409490625519,
+    "retained_sites": 3,
+    "mean_station_error": 0.20678578706322104,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1504,
+    "source_pose": 720,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.03498311337393639,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      720,
+      1024,
+      1624
+    ],
+    "source_critical_double_pct": 31.62435705989713,
+    "retained_sites": 3,
+    "mean_station_error": 0.23799222721672122,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2205,
+    "source_pose": 1265,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.45025956697842795,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      785,
+      821,
+      1265,
+      1565
+    ],
+    "source_critical_double_pct": 86.06753522999202,
+    "retained_sites": 3,
+    "mean_station_error": 0.31232897856735176,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1481,
+    "source_pose": 1087,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.17004490832326616,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1564,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 3,
+    "mean_station_error": 0.3389984381690234,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2220,
+    "source_pose": 2584,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.37414965986394555,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1564,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 3,
+    "mean_station_error": 0.3389984381690234,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1542,
+    "source_pose": 1702,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.07510320576517515,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      1021,
+      1702,
+      2565
+    ],
+    "source_critical_double_pct": 89.45119208277103,
+    "retained_sites": 3,
+    "mean_station_error": 0.3548525868164229,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1558,
+    "source_pose": 1498,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.6904878211497905,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1498,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 3,
+    "mean_station_error": 0.4115607964456674,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2157,
+    "source_pose": 2653,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.2727272727272727,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      821,
+      1427,
+      1881,
+      2653
+    ],
+    "source_critical_double_pct": 87.03328834907782,
+    "retained_sites": 3,
+    "mean_station_error": 0.4899943551347601,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1529,
+    "source_pose": 1389,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.33772058065495114,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      841,
+      1389,
+      2330
+    ],
+    "source_critical_double_pct": 80.27792624265099,
+    "retained_sites": 3,
+    "mean_station_error": 0.5127577965342555,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2154,
+    "source_pose": 2330,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.5683453237410072,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      841,
+      1389,
+      2330
+    ],
+    "source_critical_double_pct": 80.27792624265099,
+    "retained_sites": 3,
+    "mean_station_error": 0.5127577965342555,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1505,
+    "source_pose": 681,
+    "branch": "north",
+    "side": "left",
+    "station_error": 0.00451641901027483,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      185,
+      521,
+      681,
+      1445
+    ],
+    "source_critical_double_pct": 41.73506611947104,
+    "retained_sites": 2,
+    "mean_station_error": 0.23719796854128197,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1549,
+    "source_pose": 1529,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.3451640801425963,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      245,
+      1361,
+      1389,
+      1529
+    ],
+    "source_critical_double_pct": 79.80580794584002,
+    "retained_sites": 2,
+    "mean_station_error": 0.3284008650144801,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2145,
+    "source_pose": 1421,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.49367088607594933,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      511,
+      785,
+      1101,
+      1421
+    ],
+    "source_critical_double_pct": 89.53292564034388,
+    "retained_sites": 2,
+    "mean_station_error": 0.7468354430379747,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 9065,
+    "profile": "geometry"
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1495,
+    "profile": "geometry"
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1514,
+    "profile": "geometry"
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1523,
+    "profile": "geometry"
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 1547,
+    "profile": "geometry"
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2142,
+    "profile": "geometry"
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2166,
+    "profile": "geometry"
+  },
+  {
+    "case": "guwol_436868592",
+    "selected": 0,
+    "pose": 2193,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4440,
+    "source_pose": 120,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.30379746835443033,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      120,
+      785,
+      1069,
+      1265
+    ],
+    "source_critical_double_pct": 84.4899406186298,
+    "retained_sites": 4,
+    "mean_station_error": 0.3187111730542444,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 1869,
+    "source_pose": 785,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.664366184054407,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      120,
+      785,
+      1069,
+      1265
+    ],
+    "source_critical_double_pct": 84.4899406186298,
+    "retained_sites": 4,
+    "mean_station_error": 0.3187111730542444,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4409,
+    "source_pose": 1069,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.22197229054190565,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      120,
+      785,
+      1069,
+      1265
+    ],
+    "source_critical_double_pct": 84.4899406186298,
+    "retained_sites": 4,
+    "mean_station_error": 0.3187111730542444,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4385,
+    "source_pose": 1265,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.08470874926623473,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      120,
+      785,
+      1069,
+      1265
+    ],
+    "source_critical_double_pct": 84.4899406186298,
+    "retained_sites": 4,
+    "mean_station_error": 0.3187111730542444,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4449,
+    "source_pose": 669,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.9784172661870504,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      841,
+      1389,
+      2330
+    ],
+    "source_critical_double_pct": 80.27792624265099,
+    "retained_sites": 4,
+    "mean_station_error": 0.5550977625069051,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 1865,
+    "source_pose": 841,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.1374560665787673,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      841,
+      1389,
+      2330
+    ],
+    "source_critical_double_pct": 80.27792624265099,
+    "retained_sites": 4,
+    "mean_station_error": 0.5550977625069051,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4389,
+    "source_pose": 1389,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.8948353315447157,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      841,
+      1389,
+      2330
+    ],
+    "source_critical_double_pct": 80.27792624265099,
+    "retained_sites": 4,
+    "mean_station_error": 0.5550977625069051,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4410,
+    "source_pose": 2330,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.20968238571708714,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      841,
+      1389,
+      2330
+    ],
+    "source_critical_double_pct": 80.27792624265099,
+    "retained_sites": 4,
+    "mean_station_error": 0.5550977625069051,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 1861,
+    "source_pose": 527,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.15895212274588177,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      527,
+      627,
+      1224,
+      1269
+    ],
+    "source_critical_double_pct": 91.49566803465572,
+    "retained_sites": 3,
+    "mean_station_error": 0.13609662177147697,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4384,
+    "source_pose": 1224,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.07555822311098082,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      527,
+      627,
+      1224,
+      1269
+    ],
+    "source_critical_double_pct": 91.49566803465572,
+    "retained_sites": 3,
+    "mean_station_error": 0.13609662177147697,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 6325,
+    "source_pose": 1565,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.22435798942577323,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      785,
+      821,
+      1265,
+      1565
+    ],
+    "source_critical_double_pct": 86.06753522999202,
+    "retained_sites": 3,
+    "mean_station_error": 0.32447764091547165,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 6341,
+    "source_pose": 1881,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.41794015239866517,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      821,
+      1427,
+      1881,
+      2653
+    ],
+    "source_critical_double_pct": 87.03328834907782,
+    "retained_sites": 3,
+    "mean_station_error": 0.3306244642134622,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4413,
+    "source_pose": 2653,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.5053004367308216,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      821,
+      1427,
+      1881,
+      2653
+    ],
+    "source_critical_double_pct": 87.03328834907782,
+    "retained_sites": 3,
+    "mean_station_error": 0.3306244642134622,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 1875,
+    "source_pose": 511,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.28461934861136895,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      511,
+      785,
+      1101,
+      1421
+    ],
+    "source_critical_double_pct": 89.53292564034388,
+    "retained_sites": 3,
+    "mean_station_error": 0.4128206271116465,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4401,
+    "source_pose": 1421,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.284356823382145,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      511,
+      785,
+      1101,
+      1421
+    ],
+    "source_critical_double_pct": 89.53292564034388,
+    "retained_sites": 3,
+    "mean_station_error": 0.4128206271116465,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 1851,
+    "source_pose": 451,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.014224790050992864,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      187,
+      451,
+      807,
+      1069
+    ],
+    "source_critical_double_pct": 88.74412833466276,
+    "retained_sites": 2,
+    "mean_station_error": 0.11809854029644926,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 6305,
+    "source_pose": 781,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.019078255908922093,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      781,
+      1021,
+      1427,
+      2565
+    ],
+    "source_critical_double_pct": 87.08951866846604,
+    "retained_sites": 2,
+    "mean_station_error": 0.20624529037581593,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4405,
+    "source_pose": 2565,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.39341232484270977,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      781,
+      1021,
+      1427,
+      2565
+    ],
+    "source_critical_double_pct": 87.08951866846604,
+    "retained_sites": 2,
+    "mean_station_error": 0.20624529037581593,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4404,
+    "source_pose": 1624,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.4217058703776346,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      1,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 2,
+    "mean_station_error": 0.4743625549841637,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4457,
+    "source_pose": 297,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.6746987951807228,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      297,
+      381,
+      700,
+      1281
+    ],
+    "source_critical_double_pct": 95.50843593251254,
+    "retained_sites": 2,
+    "mean_station_error": 0.5222230882475254,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 6324,
+    "source_pose": 2584,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.04008174728334668,
+    "source": "a_cross_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1087,
+      1564,
+      2584
+    ],
+    "source_critical_double_pct": 89.07815631262525,
+    "retained_sites": 1,
+    "mean_station_error": 0.04008174728334668,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 6343,
+    "source_pose": 1563,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.041829962543863564,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      728,
+      1141,
+      1563
+    ],
+    "source_critical_double_pct": 81.99767711962834,
+    "retained_sites": 1,
+    "mean_station_error": 0.041829962543863564,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 1845,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 1864,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4395,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4414,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4443,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 4467,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 6302,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 6326,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 6353,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_13719080796",
+    "selected": 0,
+    "pose": 1844,
+    "profile": "geometry"
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6144,
+    "source_pose": 184,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.03037147002338403,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      943,
+      985,
+      1161
+    ],
+    "source_critical_double_pct": 97.75208734746307,
+    "retained_sites": 4,
+    "mean_station_error": 0.16143382473980877,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6103,
+    "source_pose": 943,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.42237437746973433,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      943,
+      985,
+      1161
+    ],
+    "source_critical_double_pct": 97.75208734746307,
+    "retained_sites": 4,
+    "mean_station_error": 0.16143382473980877,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 2685,
+    "source_pose": 985,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.15717593906067295,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      943,
+      985,
+      1161
+    ],
+    "source_critical_double_pct": 97.75208734746307,
+    "retained_sites": 4,
+    "mean_station_error": 0.16143382473980877,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6081,
+    "source_pose": 1161,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.03581351240544384,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      943,
+      985,
+      1161
+    ],
+    "source_critical_double_pct": 97.75208734746307,
+    "retained_sites": 4,
+    "mean_station_error": 0.16143382473980877,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6147,
+    "source_pose": 227,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.11745335174294802,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      227,
+      487,
+      1044,
+      1167
+    ],
+    "source_critical_double_pct": 53.385247674670126,
+    "retained_sites": 4,
+    "mean_station_error": 0.16468592268424478,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 521,
+    "source_pose": 487,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.18228382085430062,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      227,
+      487,
+      1044,
+      1167
+    ],
+    "source_critical_double_pct": 53.385247674670126,
+    "retained_sites": 4,
+    "mean_station_error": 0.16468592268424478,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 2684,
+    "source_pose": 1044,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.16605638417165025,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      227,
+      487,
+      1044,
+      1167
+    ],
+    "source_critical_double_pct": 53.385247674670126,
+    "retained_sites": 4,
+    "mean_station_error": 0.16468592268424478,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6087,
+    "source_pose": 1167,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.19295013396808025,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      227,
+      487,
+      1044,
+      1167
+    ],
+    "source_critical_double_pct": 53.385247674670126,
+    "retained_sites": 4,
+    "mean_station_error": 0.16468592268424478,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6158,
+    "source_pose": 198,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.016187528958137853,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      198,
+      585,
+      901,
+      1081
+    ],
+    "source_critical_double_pct": 92.60220635950681,
+    "retained_sites": 4,
+    "mean_station_error": 0.18376448341149176,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 549,
+    "source_pose": 585,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.2950623404383213,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      198,
+      585,
+      901,
+      1081
+    ],
+    "source_critical_double_pct": 92.60220635950681,
+    "retained_sites": 4,
+    "mean_station_error": 0.18376448341149176,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6101,
+    "source_pose": 901,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.414226552647968,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      198,
+      585,
+      901,
+      1081
+    ],
+    "source_critical_double_pct": 92.60220635950681,
+    "retained_sites": 4,
+    "mean_station_error": 0.18376448341149176,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6111,
+    "source_pose": 1311,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.11621347146294225,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      1311,
+      1529,
+      1545
+    ],
+    "source_critical_double_pct": 92.50629722921914,
+    "retained_sites": 4,
+    "mean_station_error": 0.22296538652587683,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6089,
+    "source_pose": 1529,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.48869974117184917,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      1311,
+      1529,
+      1545
+    ],
+    "source_critical_double_pct": 92.50629722921914,
+    "retained_sites": 4,
+    "mean_station_error": 0.22296538652587683,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 524,
+    "source_pose": 860,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.30766055382597024,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      860,
+      1105,
+      1739
+    ],
+    "source_critical_double_pct": 42.88413098236776,
+    "retained_sites": 4,
+    "mean_station_error": 0.2279571789366826,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6099,
+    "source_pose": 1739,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.21659089763443418,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      860,
+      1105,
+      1739
+    ],
+    "source_critical_double_pct": 42.88413098236776,
+    "retained_sites": 4,
+    "mean_station_error": 0.2279571789366826,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6145,
+    "source_pose": 365,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.06929897447464667,
+    "source": "a_t_junction_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      365,
+      641,
+      801,
+      1567
+    ],
+    "source_critical_double_pct": 91.20910794062544,
+    "retained_sites": 4,
+    "mean_station_error": 0.2453896674946683,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 661,
+    "source_pose": 641,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.09934452680847633,
+    "source": "a_t_junction_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      365,
+      641,
+      801,
+      1567
+    ],
+    "source_critical_double_pct": 91.20910794062544,
+    "retained_sites": 4,
+    "mean_station_error": 0.2453896674946683,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 525,
+    "source_pose": 801,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.35294859911401555,
+    "source": "a_t_junction_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      365,
+      641,
+      801,
+      1567
+    ],
+    "source_critical_double_pct": 91.20910794062544,
+    "retained_sites": 4,
+    "mean_station_error": 0.2453896674946683,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 667,
+    "source_pose": 267,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.17700562905975184,
+    "source": "a_t_junction_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      267,
+      540,
+      929,
+      1062
+    ],
+    "source_critical_double_pct": 91.93572836137638,
+    "retained_sites": 4,
+    "mean_station_error": 0.2504719075617598,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 2682,
+    "source_pose": 1062,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.24686446497973114,
+    "source": "a_t_junction_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      267,
+      540,
+      929,
+      1062
+    ],
+    "source_critical_double_pct": 91.93572836137638,
+    "retained_sites": 4,
+    "mean_station_error": 0.2504719075617598,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6149,
+    "source_pose": 329,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.02784402654487861,
+    "source": "a_t_junction_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      329,
+      641,
+      781,
+      1489
+    ],
+    "source_critical_double_pct": 84.97347623687344,
+    "retained_sites": 4,
+    "mean_station_error": 0.260633416551367,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6115,
+    "source_pose": 1415,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.15589537207447274,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      1415,
+      1529,
+      1904
+    ],
+    "source_critical_double_pct": 30.9823677581864,
+    "retained_sites": 4,
+    "mean_station_error": 0.27492406673634706,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 2706,
+    "source_pose": 1904,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.3459119496855346,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      1415,
+      1529,
+      1904
+    ],
+    "source_critical_double_pct": 30.9823677581864,
+    "retained_sites": 4,
+    "mean_station_error": 0.27492406673634706,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6118,
+    "source_pose": 738,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.4971658524153232,
+    "source": "a_t_junction_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      145,
+      381,
+      738,
+      929
+    ],
+    "source_critical_double_pct": 93.11808397756556,
+    "retained_sites": 4,
+    "mean_station_error": 0.2954085301485157,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6104,
+    "source_pose": 1244,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.2794787775853912,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      681,
+      1244,
+      1529,
+      1904
+    ],
+    "source_critical_double_pct": 88.37111670864819,
+    "retained_sites": 4,
+    "mean_station_error": 0.31049447023424853,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 523,
+    "source_pose": 449,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.5922273926096765,
+    "source": "a_t_junction_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      145,
+      381,
+      449,
+      929
+    ],
+    "source_critical_double_pct": 93.39093527360922,
+    "retained_sites": 4,
+    "mean_station_error": 0.31917391519710403,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 2707,
+    "source_pose": 1885,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.2955974842767296,
+    "source": "a_t_junction_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      641,
+      761,
+      1101,
+      1885
+    ],
+    "source_critical_double_pct": 81.41171375987875,
+    "retained_sites": 4,
+    "mean_station_error": 0.3440868341609718,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6085,
+    "source_pose": 1085,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.009581511601539972,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      145,
+      376,
+      585,
+      1085
+    ],
+    "source_critical_double_pct": 87.3026173480424,
+    "retained_sites": 3,
+    "mean_station_error": 0.12990738195551116,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6114,
+    "source_pose": 854,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.037395737472794455,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      854,
+      943,
+      1144
+    ],
+    "source_critical_double_pct": 97.36673089274245,
+    "retained_sites": 3,
+    "mean_station_error": 0.18425151248641097,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 663,
+    "source_pose": 383,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.06783580564458273,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      383,
+      810,
+      943,
+      1118
+    ],
+    "source_critical_double_pct": 95.22586169985014,
+    "retained_sites": 3,
+    "mean_station_error": 0.21939258768394332,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 6110,
+    "source_pose": 810,
+    "branch": "south",
+    "side": "left",
+    "station_error": 0.22130378344980595,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      383,
+      810,
+      943,
+      1118
+    ],
+    "source_critical_double_pct": 95.22586169985014,
+    "retained_sites": 3,
+    "mean_station_error": 0.21939258768394332,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "wanjeong_2450327775",
+    "selected": 0,
+    "pose": 2698,
+    "source_pose": 1118,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.16605638417165025,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      383,
+      810,
+      943,
+      1118
+    ],
+    "source_critical_double_pct": 95.22586169985014,
+    "retained_sites": 3,
+    "mean_station_error": 0.21939258768394332,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2785,
+    "source_pose": 105,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.43100739939206706,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      105,
+      501,
+      661,
+      1425
+    ],
+    "source_critical_double_pct": 30.807409376938757,
+    "retained_sites": 3,
+    "mean_station_error": 0.17839087829618308,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2785,
+      2805
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2805,
+    "source_pose": 1425,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.046266172605730516,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      105,
+      501,
+      661,
+      1425
+    ],
+    "source_critical_double_pct": 30.807409376938757,
+    "retained_sites": 3,
+    "mean_station_error": 0.17839087829618308,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2785,
+      2805
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1069,
+    "source_pose": 501,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.05789906289075175,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      105,
+      501,
+      661,
+      1425
+    ],
+    "source_critical_double_pct": 30.807409376938757,
+    "retained_sites": 3,
+    "mean_station_error": 0.17839087829618308,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2785,
+      2805
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2781,
+    "source_pose": 1021,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.25820212526049563,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      781,
+      1021,
+      1427,
+      2565
+    ],
+    "source_critical_double_pct": 87.08951866846604,
+    "retained_sites": 3,
+    "mean_station_error": 0.22699615735318557,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2781,
+      2805
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1085,
+    "source_pose": 781,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.26746467273276586,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      781,
+      1021,
+      1427,
+      2565
+    ],
+    "source_critical_double_pct": 87.08951866846604,
+    "retained_sites": 3,
+    "mean_station_error": 0.22699615735318557,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2781,
+      2805
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2787,
+    "source_pose": 187,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.22847575382244678,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      187,
+      451,
+      807,
+      1069
+    ],
+    "source_critical_double_pct": 88.74412833466276,
+    "retained_sites": 3,
+    "mean_station_error": 0.3106420597464607,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2787,
+      2809
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2809,
+    "source_pose": 1069,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.46006294131832015,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      187,
+      451,
+      807,
+      1069
+    ],
+    "source_critical_double_pct": 88.74412833466276,
+    "retained_sites": 3,
+    "mean_station_error": 0.3106420597464607,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2787,
+      2809
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1095,
+    "source_pose": 451,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.24338748409861521,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      187,
+      451,
+      807,
+      1069
+    ],
+    "source_critical_double_pct": 88.74412833466276,
+    "retained_sites": 3,
+    "mean_station_error": 0.3106420597464607,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2787,
+      2809
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2804,
+    "source_pose": 1624,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.18361521960122007,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      1,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.5168679984645648,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2781,
+      2804
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 10220,
+    "source_pose": 1284,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.632183908045977,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      1,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.5168679984645648,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2781,
+      2804
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2780,
+    "source_pose": 0,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.7348048677464973,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      0,
+      1084,
+      1284,
+      1624
+    ],
+    "source_critical_double_pct": 41.9943587190974,
+    "retained_sites": 3,
+    "mean_station_error": 0.5168679984645648,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2780,
+      2804
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2784,
+    "source_pose": 184,
+    "branch": "west",
+    "side": "left",
+    "station_error": 0.27503475280396866,
+    "source": "a_cross_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      720,
+      1024,
+      1624
+    ],
+    "source_critical_double_pct": 31.62435705989713,
+    "retained_sites": 2,
+    "mean_station_error": 0.22932498620259437,
+    "priority_pair_potential": 1,
+    "priority_pair_ids": [
+      2784,
+      2804
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 10225,
+    "source_pose": 1389,
+    "branch": "north",
+    "side": "right",
+    "station_error": 1.0,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      285,
+      841,
+      1389,
+      2101
+    ],
+    "source_critical_double_pct": 82.47817566363798,
+    "retained_sites": 3,
+    "mean_station_error": 0.4537088369490083,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      2785,
+      10225
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1081,
+    "source_pose": 527,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.06525724160967206,
+    "source": "a_cross_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      527,
+      627,
+      1224,
+      1269
+    ],
+    "source_critical_double_pct": 91.49566803465572,
+    "retained_sites": 3,
+    "mean_station_error": 0.2192834344699733,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      10220,
+      2809
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 10221,
+    "source_pose": 1265,
+    "branch": "north",
+    "side": "right",
+    "station_error": 0.189873417721519,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      120,
+      785,
+      1069,
+      1265
+    ],
+    "source_critical_double_pct": 84.4899406186298,
+    "retained_sites": 3,
+    "mean_station_error": 0.36252741912454295,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      2809,
+      10221
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2810,
+    "source_pose": 2330,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.028408265059327364,
+    "source": "a_cross_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      669,
+      841,
+      1389,
+      2330
+    ],
+    "source_critical_double_pct": 80.27792624265099,
+    "retained_sites": 3,
+    "mean_station_error": 0.3717205209453713,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      10225,
+      2810
+    ]
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1079,
+    "source_pose": 511,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.05789906289075175,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      511,
+      785,
+      1101,
+      1421
+    ],
+    "source_critical_double_pct": 89.53292564034388,
+    "retained_sites": 2,
+    "mean_station_error": 0.18060371127675734,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2801,
+    "source_pose": 1421,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.046266172605730516,
+    "source": "a_cross_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      511,
+      785,
+      1101,
+      1421
+    ],
+    "source_critical_double_pct": 89.53292564034388,
+    "retained_sites": 2,
+    "mean_station_error": 0.18060371127675734,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2813,
+    "source_pose": 2653,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.26720978595440714,
+    "source": "a_cross_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      821,
+      1427,
+      1881,
+      2653
+    ],
+    "source_critical_double_pct": 87.03328834907782,
+    "retained_sites": 2,
+    "mean_station_error": 0.21139317339953057,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 10235,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 954,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 963,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 987,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1062,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1086,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 2815,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 10234,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 943,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 967,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 982,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1066,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708202",
+    "selected": 0,
+    "pose": 1093,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3045,
+    "source_pose": 781,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.024508342673372874,
+    "source": "a_t_junction_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      329,
+      641,
+      781,
+      1489
+    ],
+    "source_critical_double_pct": 84.97347623687344,
+    "retained_sites": 2,
+    "mean_station_error": 0.18665682928319446,
+    "priority_pair_potential": 12,
+    "priority_pair_ids": [
+      3045,
+      9289
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9289,
+    "source_pose": 1489,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.34880531589301605,
+    "source": "a_t_junction_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      329,
+      641,
+      781,
+      1489
+    ],
+    "source_critical_double_pct": 84.97347623687344,
+    "retained_sites": 2,
+    "mean_station_error": 0.18665682928319446,
+    "priority_pair_potential": 12,
+    "priority_pair_ids": [
+      3045,
+      9289
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 1,
+    "pose": 3043,
+    "source_pose": 449,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.21589258467736006,
+    "source": "a_t_junction_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      145,
+      381,
+      449,
+      929
+    ],
+    "source_critical_double_pct": 93.39093527360922,
+    "retained_sites": 2,
+    "mean_station_error": 0.2726410539516525,
+    "priority_pair_potential": 12,
+    "priority_pair_ids": [
+      3043,
+      9289
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3024,
+    "source_pose": 860,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.057378487143126544,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      860,
+      1105,
+      1739
+    ],
+    "source_critical_double_pct": 42.88413098236776,
+    "retained_sites": 3,
+    "mean_station_error": 0.05901860167947315,
+    "priority_pair_potential": 7,
+    "priority_pair_ids": [
+      3024,
+      9299
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9299,
+    "source_pose": 1739,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.07826256641912577,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      860,
+      1105,
+      1739
+    ],
+    "source_critical_double_pct": 42.88413098236776,
+    "retained_sites": 3,
+    "mean_station_error": 0.05901860167947315,
+    "priority_pair_potential": 7,
+    "priority_pair_ids": [
+      3024,
+      9299
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 1,
+    "pose": 2385,
+    "source_pose": 1105,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.041414751476167126,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      244,
+      860,
+      1105,
+      1739
+    ],
+    "source_critical_double_pct": 42.88413098236776,
+    "retained_sites": 3,
+    "mean_station_error": 0.05901860167947315,
+    "priority_pair_potential": 7,
+    "priority_pair_ids": [
+      3024,
+      9299
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9302,
+    "source_pose": 1062,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.10154260824530037,
+    "source": "a_t_junction_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      267,
+      540,
+      929,
+      1062
+    ],
+    "source_critical_double_pct": 91.93572836137638,
+    "retained_sites": 3,
+    "mean_station_error": 0.22855716355801303,
+    "priority_pair_potential": 7,
+    "priority_pair_ids": [
+      3024,
+      9289
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3025,
+    "source_pose": 801,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.012090441855081235,
+    "source": "a_t_junction_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      247,
+      801,
+      1501,
+      1739
+    ],
+    "source_critical_double_pct": 42.16745928808186,
+    "retained_sites": 2,
+    "mean_station_error": 0.05497622822254186,
+    "priority_pair_potential": 7,
+    "priority_pair_ids": [
+      3025,
+      9299
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9287,
+    "source_pose": 1567,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.3216382383662263,
+    "source": "a_t_junction_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      365,
+      641,
+      801,
+      1567
+    ],
+    "source_critical_double_pct": 91.20910794062544,
+    "retained_sites": 2,
+    "mean_station_error": 0.16686434011065376,
+    "priority_pair_potential": 7,
+    "priority_pair_ids": [
+      3025,
+      9287
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3021,
+    "source_pose": 507,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.06196827486544443,
+    "source": "a_t_junction_l100_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      145,
+      381,
+      507,
+      929
+    ],
+    "source_critical_double_pct": 94.90677580718508,
+    "retained_sites": 2,
+    "mean_station_error": 0.19567889904569466,
+    "priority_pair_potential": 7,
+    "priority_pair_ids": [
+      3021,
+      9289
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 12141,
+    "source_pose": 1161,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.06616964932287261,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      184,
+      943,
+      985,
+      1161
+    ],
+    "source_critical_double_pct": 97.75208734746307,
+    "retained_sites": 2,
+    "mean_station_error": 0.07298350952941335,
+    "priority_pair_potential": 7,
+    "priority_pair_ids": [
+      2385,
+      12141
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 12147,
+    "source_pose": 1167,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.22330627088550903,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      227,
+      487,
+      1044,
+      1167
+    ],
+    "source_critical_double_pct": 53.385247674670126,
+    "retained_sites": 3,
+    "mean_station_error": 0.19613739335122882,
+    "priority_pair_potential": 5,
+    "priority_pair_ids": [
+      3021,
+      12147
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9304,
+    "source_pose": 1044,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.18235068905338125,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      227,
+      487,
+      1044,
+      1167
+    ],
+    "source_critical_double_pct": 53.385247674670126,
+    "retained_sites": 3,
+    "mean_station_error": 0.19613739335122882,
+    "priority_pair_potential": 5,
+    "priority_pair_ids": [
+      3021,
+      12147
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3029,
+    "source_pose": 585,
+    "branch": "south",
+    "side": "right",
+    "station_error": 0.6637678783426443,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      145,
+      376,
+      585,
+      1085
+    ],
+    "source_critical_double_pct": 87.3026173480424,
+    "retained_sites": 3,
+    "mean_station_error": 0.24115143369830347,
+    "priority_pair_potential": 5,
+    "priority_pair_ids": [
+      3029,
+      12145
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 12145,
+    "source_pose": 1085,
+    "branch": "east",
+    "side": "right",
+    "station_error": 0.020774625315888806,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      145,
+      376,
+      585,
+      1085
+    ],
+    "source_critical_double_pct": 87.3026173480424,
+    "retained_sites": 3,
+    "mean_station_error": 0.24115143369830347,
+    "priority_pair_potential": 5,
+    "priority_pair_ids": [
+      3029,
+      12145
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3136,
+    "source_pose": 376,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.03891179743637729,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      145,
+      376,
+      585,
+      1085
+    ],
+    "source_critical_double_pct": 87.3026173480424,
+    "retained_sites": 3,
+    "mean_station_error": 0.24115143369830347,
+    "priority_pair_potential": 5,
+    "priority_pair_ids": [
+      3029,
+      12145
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9305,
+    "source_pose": 1885,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.07760738222544472,
+    "source": "a_t_junction_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      641,
+      761,
+      1101,
+      1885
+    ],
+    "source_critical_double_pct": 81.41171375987875,
+    "retained_sites": 2,
+    "mean_station_error": 0.07983484086667497,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      3045,
+      9305
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3128,
+    "source_pose": 628,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.11667051670453055,
+    "source": "a_t_junction_l160_w12",
+    "profile": "redundancy",
+    "layout_ids": [
+      247,
+      628,
+      801,
+      1501
+    ],
+    "source_critical_double_pct": 31.9354373829082,
+    "retained_sites": 2,
+    "mean_station_error": 0.06438047927980589,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      3128,
+      3025
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3120,
+    "source_pose": 240,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.20351244498786508,
+    "source": "a_t_junction_l100_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      240,
+      263,
+      901,
+      929
+    ],
+    "source_critical_double_pct": 91.57473502054943,
+    "retained_sites": 2,
+    "mean_station_error": 0.2905473696490737,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      3120,
+      9289
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9244,
+    "source_pose": 1964,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.005377002352582982,
+    "source": "a_t_junction_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      245,
+      1101,
+      1489,
+      1964
+    ],
+    "source_critical_double_pct": 84.38887084551261,
+    "retained_sites": 2,
+    "mean_station_error": 0.17709115912279952,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": [
+      9289,
+      9244
+    ]
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 1951,
+    "source_pose": 31,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.0,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      31,
+      184,
+      943,
+      985
+    ],
+    "source_critical_double_pct": 92.99935773924213,
+    "retained_sites": 2,
+    "mean_station_error": 0.03989868486797704,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 1940,
+    "source_pose": 100,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.10062893081761004,
+    "source": "a_t_junction_l160_w16",
+    "profile": "redundancy",
+    "layout_ids": [
+      100,
+      641,
+      1101,
+      1885
+    ],
+    "source_critical_double_pct": 81.41171375987875,
+    "retained_sites": 2,
+    "mean_station_error": 0.08911815652152738,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 1950,
+    "source_pose": 30,
+    "branch": "west",
+    "side": "right",
+    "station_error": 0.0,
+    "source": "a_t_junction_l160_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      30,
+      681,
+      1244,
+      1529
+    ],
+    "source_critical_double_pct": 88.37111670864819,
+    "retained_sites": 2,
+    "mean_station_error": 0.17518570497827038,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9318,
+    "source_pose": 1118,
+    "branch": "east",
+    "side": "left",
+    "station_error": 0.18235068905338125,
+    "source": "a_t_junction_l100_w8",
+    "profile": "redundancy",
+    "layout_ids": [
+      383,
+      810,
+      943,
+      1118
+    ],
+    "source_critical_double_pct": 95.22586169985014,
+    "retained_sites": 1,
+    "mean_station_error": 0.18235068905338125,
+    "priority_pair_potential": 0,
+    "priority_pair_ids": []
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9284,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 12155,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 2394,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3023,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 2467,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3126,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 3113,
+    "profile": "geometry"
+  },
+  {
+    "case": "yeonsu_2430708224",
+    "selected": 0,
+    "pose": 9257,
+    "profile": "geometry"
+  }
+]

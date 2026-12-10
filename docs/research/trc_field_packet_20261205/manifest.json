@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "yeongjong/pair_domain.json": "b2cbc116f1ee6c6720b243a113bb33e7bad931f5b72c86bde7db5a9c837cf773",
+    "yeongjong/cost.json": "b85423d5a2423a6112df4ceabe8e846d65c8cb048fdafe797517c35c2ac8b29c",
+    "cheongna/pair_domain.json": "eade7a3afb2a5bdc6e554c89fa1b433c77ff0cbf732f4d11005bac2d89b47ffd",
+    "cheongna/cost.json": "622b89b246dead50e2f742d44d6249bb9c53e08c6f86d564e264123804111644"
+  },
+  "rules_sha256": "2575eb8d58f1653548add9aed5498fc556d7638eee54999c2c97495551a6a89f",
+  "generator_sha256": "fce27cdd9e222a2186437f8d440c2826c24ca0c6244f46567f0255d1bbd824ce",
+  "artifacts": {
+    "model_key.csv": "f17d152c618d9983deccd5d44109519573b5ed2a52290f68a137ba3a3225f661",
+    "observer_poses.csv": "b0784ee2724044951af4193f73719c48d070ae95563d187209ab260c35b078ae",
+    "sites.csv": "77beab35d71ab16eb3cf4279956610230b9099a4c9811bb6e787f397ae1ee19c",
+    "views.csv": "f9beb4ba0f1841e7b156cbc52d3e578a6681278d76026ac12c5bbdc49cc84534"
+  }
+}

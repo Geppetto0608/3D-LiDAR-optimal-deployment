@@ -1,0 +1,27 @@
+{
+  "town": "Carla/Maps/Town10HD_Opt",
+  "junction": 189,
+  "source_drive": 2,
+  "recording_sha256": "06cce4817168a1bc0f5885728f00d4616b9ada1079ad4b67fddc8855be5e7f4c",
+  "render_frame": 52558,
+  "vehicles_within_30m": 9,
+  "server": "1.0",
+  "camera_xyz_yaw_pitch": {
+    "junction": [
+      -63.76010513305664,
+      20.43044090270996,
+      41.0,
+      0,
+      -69
+    ],
+    "pole": [
+      -35.640953063964844,
+      7.0299906730651855,
+      3.15,
+      133.13922834455312,
+      -3
+    ]
+  },
+  "purpose": "Presentation-only RGB replay; not a scored detection frame.",
+  "fov_deg": 88
+}

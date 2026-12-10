@@ -1,0 +1,39 @@
+{
+  "status": "locked_before_visibility",
+  "date": "2026-12-06T08:23:44.069016+00:00",
+  "source_pins": {
+    "library/a_cross_l100_w12/layouts.json": "e1af984df076886d96963e97eaf97440c62fecf90ba77265b82adea6be7e8217",
+    "library/a_cross_l100_w16/layouts.json": "5a90bc1ebff552591b23a2520109454074bce8063628e544be2db9d7c194ddb5",
+    "library/a_cross_l100_w8/layouts.json": "23803f8d8f58861cf99282339217d05b12ea2052c58739a25f61ee36447eae97",
+    "library/a_cross_l160_w12/layouts.json": "3461479ead86f79b364c046a5ed9622192a29d7e970d79dea27851f08d3ba585",
+    "library/a_cross_l160_w16/layouts.json": "8932a3c56632dfbc8ac3b466fdf7b8ca2a4888c670b2e8aae7714ffc1cb4c283",
+    "library/a_cross_l160_w8/layouts.json": "3cfec0ab15ad4598b5754429acebc182e850ab651ce5fffba44d0b6138cc22d9",
+    "library/a_t_junction_l100_w12/layouts.json": "7f28f6b7160ec70d432ada46b551cbd3fb25d531a1b0a5be10bcd51295724b51",
+    "library/a_t_junction_l100_w16/layouts.json": "f031e5d3d27228dcf5bc861d3c5e1201b5e7a7d6eb8de9363ab1f11b66aa8594",
+    "library/a_t_junction_l100_w8/layouts.json": "ca70dafcf933706e0d85b727d5d85f859ada49069c6e2fa70dcc8b10bc08e447",
+    "library/a_t_junction_l160_w12/layouts.json": "af6c73bcd0274114d479d2415488a32a716b4d2a583f1fae9dde69c1405316ba",
+    "library/a_t_junction_l160_w16/layouts.json": "997baa1bb7cb385dfde6f7e6abb3b1d09a104f9792beb9a11c2780b285033fd3",
+    "library/a_t_junction_l160_w8/layouts.json": "c8ac8d3985c42b0332ccd44b93312cfb16b0aebd4afab5d9daaa18ebbddc2995"
+  },
+  "code": {
+    "trc_pole_survey.py": "dd4b6b76b23fcad34e5f63aea111ddaba30a654235766d6790ae4d1074b9c508",
+    "docs/research/TRC_POLE_SURVEY_PROTOCOL.md": "6e1f0abd927a04a07d504ae9cda450cd5105ff6d572dfe9af5fbf08f2b4e0b35",
+    "trc_district_study.py": "3d0b51f2715a8fec4b1deeb3413bfa2d8c97cdc981cd566d4281edf6dbc5714e",
+    "trc_yeongjong_network.py": "1854369a7ad097d58235e7894ff28c879144f9dc5491aa18eec4a633e1133e07",
+    "trc_yeongjong_case.py": "fde0149a5fe9fe3e4b0aeeba97cb996de996a5eb3b0eca913a12d131207fd05f",
+    "src/core/visibility.py": "959df50b7a3620fe3badcf12c6e1c80ff92a0349be73d56754a9be2340477e7a",
+    "src/environment.py": "9b85869524b8672cce02c8369dccb637b5d8a58bd10c43ac4f62fa6efb9aac37",
+    "scripts/freeze_trc_field_packet.py": "fce27cdd9e222a2186437f8d440c2826c24ca0c6244f46567f0255d1bbd824ce"
+  },
+  "geometry": {
+    "map.osm.gz": "a14ad5e4a74052fb4ca37d652c54c816ed3a89104d9a2b9cd75954a457471f34",
+    "incheon_road_poi_20221031.zip": "8aec9adb45189505ff46c66f48a2ab78f642decfd2462e0e8dfb1bd1784b25eb"
+  },
+  "key": "1b1f9d522b779152738884376086c745ae97e754daa66f11d29c9e5f069e659e",
+  "blind": {
+    "intake.json": "1551ee638e853db1307245f87594f671d06e37f9d30bc2c15d4cdd5e20c4db92",
+    "poses.csv": "ae24948e747644c45ec3fc2c1361717d86343dc45d1a3c1d9338d35304d94f50",
+    "sites.csv": "b10f19154ee961291b12844ec48bff067c833f258072fb1ff5ce5d26ee956e10",
+    "targets.csv": "24471c9c26fa3a4c9bd2f3050c9f7d80ca0d9b9ae06f91e782ac7357c776abb9"
+  }
+}

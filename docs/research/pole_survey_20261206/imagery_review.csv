@@ -1,0 +1,15 @@
+facility_id,image_presence,reason_at_capture
+F00412822,unknown,Apartment entrance and pedestrian signal visible; entrance has multiple possible supports.
+F0045428,unknown,Commercial corner has a pedestrian signal and separate overhead signal equipment; head POI does not locate its mast foot.
+F0045430,unknown,Overhead signal extends across the approach; the matching ground support is not identifiable at this point.
+F0045431,unknown,Shared panorama with F0045430 faces a different approach; junction signals cannot be tied to a specific inventory pole.
+F0045433,unknown,Overhead signal heads visible across a wide crossing; several curb fixtures could be the support.
+F0045436,unknown,Commercial frontage and crossing visible but no unique signal support at the inventoried bearing.
+F0045438,unknown,Pedestrian signal and signed column beside dense foliage; no unique match to the road signal support.
+F0045441,unknown,Signal head at upper edge and separate lamp on planted sidewalk; exact supporting mast uncertain.
+F0045442,unknown,Intersection and signals across a multi-lane road; the nearby head coordinate does not identify a curb mast.
+F0045448,unknown,View faces a crossing and several signs and signals on the opposite verge; exact mast unconfirmed.
+F0045450,unknown,Multiple crossing signal arms and fixtures along a wide junction; individual inventoried support not identified.
+F01238327,consistent,Distinct angled lighting arm and shaft at the ramp outside the corner shop beside blue direction signs.
+F01238568,consistent,Lighting head and continuous shaft at the ramp beside the green shade canopy; distinct from the adjacent pedestrian fixture.
+F01262699,consistent,Lamp arm and column in front of planted verge and commercial building; separate large signal structure at the corner.

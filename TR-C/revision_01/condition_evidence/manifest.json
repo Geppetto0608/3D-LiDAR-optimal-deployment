@@ -1,0 +1,335 @@
+{
+  "status": "complete",
+  "started": "2026-12-06T12:13:35.883709+00:00",
+  "code": {
+    "TR-C/revision_01/CONDITION_TRANSFER_PROTOCOL.md": "04b8417a502063167ef77c7a246a78a5057c67b6b23c4555ddde2c2d952ea658",
+    "TR-C/revision_01/adaptive_evidence/provenance.json": "cee269c5624ba6c67f4a575ec1ee4be7fbd41a24101e3741a533971b30438294",
+    "docs/research/TRC_SPATIAL_TRANSFER_PROTOCOL.md": "c31f9a80b0bf593e50821a7c86200f3ffc8bbf433bf685d1f110bed8a0af4707",
+    "scripts/acquire_spatial_windows.py": "3d8f25d3599202212a3f5206908a11d3ae71ba7847482bdd76da0f8632afb4b3",
+    "src/core/visibility.py": "959df50b7a3620fe3badcf12c6e1c80ff92a0349be73d56754a9be2340477e7a",
+    "src/environment.py": "9b85869524b8672cce02c8369dccb637b5d8a58bd10c43ac4f62fa6efb9aac37",
+    "src/methods/adaptive_pose_query.py": "b3bf47be2eb6ab27c03e0c2dcc0fd672a4f4f9b240c703c056b20cfa6d8d31f2",
+    "src/methods/condition_siting.py": "44ef6f0750ebc10705da26b17161f2abce2552afcd5aaecb71d8405d5d1878c3",
+    "trc_adaptive_query.py": "f0a4632b8e4bfe9ed00311fa281ceb12e238376bb6df124bfcb3651dfce6db54",
+    "trc_cheongna_reopt.py": "a810e8240be13b00f64c9d976e4f7eac23e7e00490a17123aa7809aae2626170",
+    "trc_cold_transfer.py": "2bfcd825d0d5e5f96c315fc3f10c3ba72564752ff7a1dd2e102a5704bd3cbb60",
+    "trc_condition_transfer.py": "e37af0aaa84bd0d6a811d4403b89164a5c549db57c923b1c528ee5f817795058",
+    "trc_district_study.py": "3d0b51f2715a8fec4b1deeb3413bfa2d8c97cdc981cd566d4281edf6dbc5714e",
+    "trc_spatial_transfer.py": "269156e289c9cdc19ca8a810a9b740a3cc797c2b768bdea1c211c615146b59ca",
+    "trc_yeongjong_case.py": "fde0149a5fe9fe3e4b0aeeba97cb996de996a5eb3b0eca913a12d131207fd05f",
+    "trc_yeongjong_network.py": "1854369a7ad097d58235e7894ff28c879144f9dc5491aa18eec4a633e1133e07"
+  },
+  "cases": {
+    "guwol_14061129032": {
+      "topology": "CROSS",
+      "road": 113,
+      "priority": 12,
+      "sites": 18,
+      "blocked": [
+        "east",
+        "right"
+      ]
+    },
+    "guwol_436868592": {
+      "topology": "CROSS",
+      "road": 185,
+      "priority": 12,
+      "sites": 16,
+      "blocked": [
+        "south",
+        "right"
+      ]
+    },
+    "yeonsu_2430708202": {
+      "topology": "CROSS",
+      "road": 155,
+      "priority": 17,
+      "sites": 13,
+      "blocked": [
+        "south",
+        "left"
+      ]
+    },
+    "yeonsu_2430708224": {
+      "topology": "T_JUNCTION",
+      "road": 111,
+      "priority": 12,
+      "sites": 18,
+      "blocked": [
+        "west",
+        "left"
+      ]
+    },
+    "wanjeong_13719080796": {
+      "topology": "CROSS",
+      "road": 168,
+      "priority": 13,
+      "sites": 13,
+      "blocked": [
+        "south",
+        "left"
+      ]
+    },
+    "wanjeong_2450327775": {
+      "topology": "T_JUNCTION",
+      "road": 85,
+      "priority": 12,
+      "sites": 11,
+      "blocked": [
+        "west",
+        "right"
+      ]
+    }
+  },
+  "windows": {
+    "guwol": {
+      "planned": 2,
+      "eligible": 2
+    },
+    "yeonsu": {
+      "planned": 2,
+      "eligible": 2
+    },
+    "wanjeong": {
+      "planned": 2,
+      "eligible": 2
+    }
+  },
+  "layout_pins": {
+    "library/a_cross_l100_w12/layouts.json": "e1af984df076886d96963e97eaf97440c62fecf90ba77265b82adea6be7e8217",
+    "library/a_cross_l100_w16/layouts.json": "5a90bc1ebff552591b23a2520109454074bce8063628e544be2db9d7c194ddb5",
+    "library/a_cross_l100_w8/layouts.json": "23803f8d8f58861cf99282339217d05b12ea2052c58739a25f61ee36447eae97",
+    "library/a_cross_l160_w12/layouts.json": "3461479ead86f79b364c046a5ed9622192a29d7e970d79dea27851f08d3ba585",
+    "library/a_cross_l160_w16/layouts.json": "8932a3c56632dfbc8ac3b466fdf7b8ca2a4888c670b2e8aae7714ffc1cb4c283",
+    "library/a_cross_l160_w8/layouts.json": "3cfec0ab15ad4598b5754429acebc182e850ab651ce5fffba44d0b6138cc22d9",
+    "library/a_t_junction_l100_w12/layouts.json": "7f28f6b7160ec70d432ada46b551cbd3fb25d531a1b0a5be10bcd51295724b51",
+    "library/a_t_junction_l100_w16/layouts.json": "f031e5d3d27228dcf5bc861d3c5e1201b5e7a7d6eb8de9363ab1f11b66aa8594",
+    "library/a_t_junction_l100_w8/layouts.json": "ca70dafcf933706e0d85b727d5d85f859ada49069c6e2fa70dcc8b10bc08e447",
+    "library/a_t_junction_l160_w12/layouts.json": "af6c73bcd0274114d479d2415488a32a716b4d2a583f1fae9dde69c1405316ba",
+    "library/a_t_junction_l160_w16/layouts.json": "997baa1bb7cb385dfde6f7e6abb3b1d09a104f9792beb9a11c2780b285033fd3",
+    "library/a_t_junction_l160_w8/layouts.json": "c8ac8d3985c42b0332ccd44b93312cfb16b0aebd4afab5d9daaa18ebbddc2995"
+  },
+  "source_layout_counts": {
+    "('CROSS', 'union')": 27,
+    "('CROSS', 'redundancy')": 27,
+    "('T_JUNCTION', 'union')": 28,
+    "('T_JUNCTION', 'redundancy')": 28
+  },
+  "inputs": {
+    "guwol": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6970,37.4440,126.7115,37.4566",
+      "bbox": "126.6970,37.4440,126.7115,37.4566",
+      "sha256": "713cb9c9f7c0dc61a088c1e6719cf16e211b963f2843778380ec4b48053dc7d0"
+    },
+    "yeonsu": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6720,37.4090,126.6865,37.4216",
+      "bbox": "126.6720,37.4090,126.6865,37.4216",
+      "sha256": "4594cbe0620908f33b8bfc374a7f614731f40e90844147eb5f84abcfbacdb5a1"
+    },
+    "wanjeong": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6655,37.5850,126.6800,37.5976",
+      "bbox": "126.6655,37.5850,126.6800,37.5976",
+      "sha256": "fbfb1dd3f6ecb5c4446f1f6f1dbd0bdabce9b5411b6ed0cd28c065550c03c81d"
+    }
+  },
+  "proposal_pins": {
+    "guwol_14061129032/proposals_00.json": "cf4f0969d853275920e274abdb46ae5c2db9cea8407fa297586d940973f02724",
+    "guwol_14061129032/proposals_01.json": "2d0b39d7228429658567d6decf0fef88b2ecab5fc40e2e014ebe6387e73d15f8",
+    "guwol_14061129032/proposals_10.json": "f73dc120538caaaa3a48c6b6d5cd967f05805f814574329d57df8be62f5eb5c2",
+    "guwol_14061129032/proposals_11.json": "2457a832900f7f66732369da4c8f42e9859388e8b21dbb83c1023f642d38d01e",
+    "guwol_436868592/proposals_00.json": "47fa21e80337ac6d02453dde3cae3655393a4b75e057bda89cb7848a6b5a71c5",
+    "guwol_436868592/proposals_01.json": "4d897b2af5a9805309427533d1a5edc9ccc44572e1335d6d75254452a5683433",
+    "guwol_436868592/proposals_10.json": "7837b74f4ed4d9aa2347da35de93fe30c86e14897ffa94cc9a8ec7d20e57cfe6",
+    "guwol_436868592/proposals_11.json": "515084291409abce92425bfb57adaeb98530279f10d918c9479b8ba6c5d2cc3b",
+    "yeonsu_2430708202/proposals_00.json": "e709a2d40083f485fe913ba3792ea1bdcddbb93fb6fd89a34582a9e47c83b2bd",
+    "yeonsu_2430708202/proposals_01.json": "fee3c7ccc5f947db6e7bfb3ce63a2b6779c4d717f7385d66af3af6c480cbc952",
+    "yeonsu_2430708202/proposals_10.json": "58186a3a660c7a7a917f26e381b5807fb78b806c6057623b2673c5cad9bf1ae1",
+    "yeonsu_2430708202/proposals_11.json": "d672b52cfe6aba8976acbb0af17c547f41a7649b6620164a3b67b310ae1f77bd",
+    "yeonsu_2430708224/proposals_00.json": "fa2701db3c62ffdd049203a0e2146038b777d825b77c2f13b70fcfd5ae27f3c2",
+    "yeonsu_2430708224/proposals_01.json": "b53867de8d14fb2ad5c5ff1d5c25f5c743f68112b7bcc64acd6d09a470c1149e",
+    "yeonsu_2430708224/proposals_10.json": "6575e059f5f41116a766740987c0fd4a4271206360cdee1afb1ea4064168eb50",
+    "yeonsu_2430708224/proposals_11.json": "e1f1f3b8083aea73c973c35d85c7be32305182f12421d8a6b690a8ffb7dd2c7e",
+    "wanjeong_13719080796/proposals_00.json": "cb6a4b7c3ad351c9c5c84be5d2f8f629ebd5b47a2300ae529f8e46b9f37e3368",
+    "wanjeong_13719080796/proposals_01.json": "873a796ba63371a818e76277797f4a496ffc7fa2aeaf2bea968077f53057e928",
+    "wanjeong_13719080796/proposals_10.json": "b723356c933dbb3fb12e939e0ca4422fb4da44f4b46a8bc7c2030538f82ce00e",
+    "wanjeong_13719080796/proposals_11.json": "5b92d7322de16c44783c7aed2125d668fe648dc6547bda1150000b4e3f3f0385",
+    "wanjeong_2450327775/proposals_00.json": "1c1c64b5d4af59053027e57205c6fd0827cca965a7082168342c37c85ba16366",
+    "wanjeong_2450327775/proposals_01.json": "c245e1a5a488fe65ff06caea92f981085924ff72d6355bfd53e91f972364e099",
+    "wanjeong_2450327775/proposals_10.json": "5e13625cb427b031f32c6f8d07036beb2f14ee05d1ab77ca65ffe820905cf626",
+    "wanjeong_2450327775/proposals_11.json": "559828647dd89df0e52771b07760bb887171a1ca47c5ded83a44d815323d0e59"
+  },
+  "rows": 312,
+  "replayed_feasible_plans": 221,
+  "finite_domain_controls": [
+    {
+      "case": "guwol_14061129032",
+      "closed": 0,
+      "double": 0,
+      "full_plans": 24761,
+      "full_feasible": true
+    },
+    {
+      "case": "guwol_14061129032",
+      "closed": 0,
+      "double": 1,
+      "full_plans": 24761,
+      "full_feasible": true
+    },
+    {
+      "case": "guwol_14061129032",
+      "closed": 1,
+      "double": 0,
+      "full_plans": 17881,
+      "full_feasible": true
+    },
+    {
+      "case": "guwol_14061129032",
+      "closed": 1,
+      "double": 1,
+      "full_plans": 17881,
+      "full_feasible": true
+    },
+    {
+      "case": "guwol_436868592",
+      "closed": 0,
+      "double": 0,
+      "full_plans": 6321,
+      "full_feasible": true
+    },
+    {
+      "case": "guwol_436868592",
+      "closed": 0,
+      "double": 1,
+      "full_plans": 6321,
+      "full_feasible": true
+    },
+    {
+      "case": "guwol_436868592",
+      "closed": 1,
+      "double": 0,
+      "full_plans": 641,
+      "full_feasible": true
+    },
+    {
+      "case": "guwol_436868592",
+      "closed": 1,
+      "double": 1,
+      "full_plans": 641,
+      "full_feasible": false
+    },
+    {
+      "case": "yeonsu_2430708202",
+      "closed": 0,
+      "double": 0,
+      "full_plans": 3861,
+      "full_feasible": true
+    },
+    {
+      "case": "yeonsu_2430708202",
+      "closed": 0,
+      "double": 1,
+      "full_plans": 3861,
+      "full_feasible": false
+    },
+    {
+      "case": "yeonsu_2430708202",
+      "closed": 1,
+      "double": 0,
+      "full_plans": 1361,
+      "full_feasible": true
+    },
+    {
+      "case": "yeonsu_2430708202",
+      "closed": 1,
+      "double": 1,
+      "full_plans": 1361,
+      "full_feasible": false
+    },
+    {
+      "case": "yeonsu_2430708224",
+      "closed": 0,
+      "double": 0,
+      "full_plans": 41961,
+      "full_feasible": true
+    },
+    {
+      "case": "yeonsu_2430708224",
+      "closed": 0,
+      "double": 1,
+      "full_plans": 41961,
+      "full_feasible": true
+    },
+    {
+      "case": "yeonsu_2430708224",
+      "closed": 1,
+      "double": 0,
+      "full_plans": 22241,
+      "full_feasible": true
+    },
+    {
+      "case": "yeonsu_2430708224",
+      "closed": 1,
+      "double": 1,
+      "full_plans": 22241,
+      "full_feasible": true
+    },
+    {
+      "case": "wanjeong_13719080796",
+      "closed": 0,
+      "double": 0,
+      "full_plans": 261,
+      "full_feasible": true
+    },
+    {
+      "case": "wanjeong_13719080796",
+      "closed": 0,
+      "double": 1,
+      "full_plans": 261,
+      "full_feasible": false
+    },
+    {
+      "case": "wanjeong_13719080796",
+      "closed": 1,
+      "double": 0,
+      "full_plans": 181,
+      "full_feasible": true
+    },
+    {
+      "case": "wanjeong_13719080796",
+      "closed": 1,
+      "double": 1,
+      "full_plans": 181,
+      "full_feasible": false
+    },
+    {
+      "case": "wanjeong_2450327775",
+      "closed": 0,
+      "double": 0,
+      "full_plans": 221,
+      "full_feasible": true
+    },
+    {
+      "case": "wanjeong_2450327775",
+      "closed": 0,
+      "double": 1,
+      "full_plans": 221,
+      "full_feasible": false
+    },
+    {
+      "case": "wanjeong_2450327775",
+      "closed": 1,
+      "double": 0,
+      "full_plans": 161,
+      "full_feasible": true
+    },
+    {
+      "case": "wanjeong_2450327775",
+      "closed": 1,
+      "double": 1,
+      "full_plans": 161,
+      "full_feasible": false
+    }
+  ],
+  "independent_unique_poses": 1780,
+  "finished": "2026-12-06T12:13:47.987726+00:00"
+}

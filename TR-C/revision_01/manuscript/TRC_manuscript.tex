@@ -1,0 +1,793 @@
+% Consolidated edition of the project manuscript, including the December 6 pole-budget case.
+% Working manuscript: unresolved evidence and author declarations remain visible.
+\documentclass[review,12pt,authoryear]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{lineno}
+\setlength{\belowcaptionskip}{5pt}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\tbd}[1]{\textbf{[TBD: #1]}}
+\newcommand{\ind}{\mathbf{1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\journal{Transportation Research Part C: Emerging Technologies}
+\bibliographystyle{elsarticle-harv}
+\biboptions{authoryear,round}
+\setlength{\emergencystretch}{2em}
+% The template's default "Preprint submitted to" footer is not true of this draft.
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize\itshape Working manuscript; not submitted\hfill\thepage}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\hypersetup{pdftitle={Reusing roadside LiDAR layouts under a limited pose-evaluation budget}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Reusing roadside LiDAR layouts under a limited pose-evaluation budget\tnoteref{draft}}
+\tnotetext[draft]{Working manuscript, December 6, 2026. Site-level field validation and author declarations remain outstanding.}
+\input{authors.tex}
+
+\begin{abstract}
+Which roadside LiDAR poses should a planner evaluate first on a new road? We transfer alternative layouts from source roads to eligible destination sites and evaluate their visibility before selecting a constrained installation. On eight reserved synthetic maps, the hybrid shortlist improved map-balanced coverage by 1.82 percentage points over random proposals on the 177 conditions feasible for all methods. Its prespecified advantage over a geometry-only portfolio was 4.50 points on 181 jointly feasible conditions. In separate development runs at 60 seconds, the shortlist gained 1.74 points over random proposals and 0.02 over full-domain search with the same heuristic; it did not generally reach the same quality sooner. Across four mapped Incheon windows, the 256-pose shortlist gained 2.70 points over random proposals and 1.33 over randomized poses on the same poles, but fell 0.87 points short of batched full search. When a stricter crossing requirement was introduced, reselection met the new floor in three windows for both the library and full search, compared with one for geometry-only proposals. When the budget instead limited the number of distinct poles to investigate, the two Yeongjong shortlists served the same number of approaches. These results support reusing layouts to prioritize pose evaluations under an imposed query limit, not a general reduction in planning time, survey effort or installation cost.
+\end{abstract}
+
+\begin{keyword}
+roadside LiDAR \sep sensor placement \sep deployment reuse \sep geometric coverage
+\sep constrained optimization \sep infrastructure planning
+\end{keyword}
+\end{frontmatter}
+\modulolinenumbers[5]
+\linenumbers
+
+\section{Introduction}\label{sec:introduction}
+Infrastructure light detection and ranging (LiDAR) sensing requires decisions
+about where sensors can be installed, how many are available, and which road
+regions must remain observable. A useful deployment procedure must distinguish
+physical visibility from installation feasibility and from the eventual
+accuracy of a perception system. This paper addresses the first two stages.
+Detection, tracking and traffic safety outcomes are outside the evaluated
+objective.
+
+The computational task recurs across geometrically related road segments and
+intersections. Treating each scene independently discards previously computed
+placement information. Conversely, copying a previously successful absolute
+pose can violate the target road's mounting geometry or overlook new occlusions.
+The research question is whether reusable, road-relative deployment alternatives
+can narrow target-map candidate evaluation while retaining useful constrained
+solutions. The question concerns the value of prior deployment information,
+not a replacement for target-scene visibility verification.
+
+Two reuse tracks are considered. Track A transfers complete deployment
+alternatives within a compatible topology. Track B transfers component
+alternatives to prescribed intervals of a connected corridor and jointly selects
+their candidate poses. The present Track B implementation does not automatically
+decompose arbitrary street networks. Both tracks reconstruct target poses,
+project them to a declared eligible domain and evaluate the resulting coverage
+under the target geometry.
+
+We test which poses a planner should evaluate on a new road when the number
+of queries is fixed. Unlike methods that change the sensor or perception
+score (Section~\ref{sec:related}), we change the candidates offered to the
+same target evaluator and optimizer. A full-domain reference distinguishes
+loss from restricting the candidates from uncertainty about the optimum.
+
+The intended transportation contribution is a decision-support procedure for
+reusing deployment knowledge under local installation and service requirements.
+Whether this leads to fewer sensors, faster planning or better protected regions
+cannot be inferred from average coverage alone. We therefore also ask whether
+adding a mounting site changes the best two-sensor plan on mapped approaches.
+
+\section{Related work and positioning}\label{sec:related}
+Roadside placement has been addressed using perception-oriented objectives and
+optimization. \citet{Jiang2023Placement} describe sequential greedy placement
+based on perceptual gain and a learned placement evaluator in a benchmark using
+the CARLA simulator. Their objective is not the geometric target-union objective
+used here, so an implementation of ordinary union greedy is not a reproduction
+of their full method.
+
+\citet{Chen2024Chance} formulate roadside LiDAR placement using stochastic
+simulation and a chance constraint on recall under traffic uncertainty. The
+present static coverage constraints do not reproduce that uncertainty or
+perception guarantee. Our critical-region floor instead specifies a geometric
+service proxy.
+
+\citet{Ma2022PointCloud} use point-cloud road backgrounds for roadside LiDAR
+placement at constructed highways. This motivates distinguishing a parametric
+synthetic scene from an as-built case. Merely attaching a real district name to
+the former does not establish geographical validity.
+
+\citet{Jiang2025Surrogate} propose an entropy-guided visibility surrogate using
+traffic occupancy information to reduce costly perception evaluation. Thus,
+accelerating placement by substituting or prioritizing evaluations is already
+an active research direction. The present hypothesis is specifically about
+reusing deployment alternatives through road-relative coordinates, followed by
+new physical target-scene evaluation.
+
+The distinction is which part of evaluation the method changes. The single-frame predictor
+of \citet{Jiang2023Placement} scores the perception value of a proposed
+configuration. The traffic-occupancy grids of \citet{Jiang2025Surrogate} can
+be reused across placements within a scene to score configurations against a
+perception surrogate. Here the reusable object is instead a set of poses from
+\emph{other roads}. It changes which candidates are evaluated, not how their
+visibility is scored on the destination road. A numerical ranking against
+either perception method would require a common sensing endpoint.
+The set-union objective is a variant of maximal covering location
+\citep{Church1974}. Reusing solutions to related facility-location instances is
+also established: \citet{Lodi2020} predict which decisions to retain when
+parameters of an existing instance change. Here both the road frame and the
+eligible poses change, and the proposals are re-scored rather than imposed
+as fixed decisions. \citet{Kim2023Urban} optimize multi-LiDAR positions on an
+urban point-cloud map; \citet{Ma2023Virtual} optimize scanner poses against
+simulated returns in reconstructed intersections with moving agents. These
+studies motivate a sharper distinction: destination-specific scoring can be
+improved independently of the cross-road shortlist evaluated here. We do not
+infer measured traffic perception from a geometric service floor.
+
+The closest planning comparison is \citet{Vijay2021}, who combine raycast
+visibility and integer programming to trade off roadside coverage, cost and
+redundancy. These constraints are not themselves a contribution here. A separate
+line of work changes the quantity being scored: \citet{Jin2022} use an
+information-theoretic metric for roadside LiDAR, and \citet{Zheng2025InSPE}
+combine coverage, occlusion and information gain for multi-modal infrastructure.
+Either type of evaluator could in principle score a transferred shortlist.
+Whether it would preserve the observed candidate ranking is untested.
+
+\citet{Qu2023SEIP} formulate site, height and configuration choices under
+installation and cost constraints and evaluate layouts in simulation using
+object detection. \citet{Cai2023RLS} simulate sensor-specific point clouds
+and compare detectors across infrastructure LiDAR placements.
+\citet{Geissler2019} use genetic search to choose roadside sensor counts and
+positions in the presence of static obstacles and dynamic occlusions. These
+studies establish that sensing fidelity and traffic can change how a layout
+is judged. Our comparison instead holds the destination evaluator fixed and
+asks whether cross-road reuse improves the poses it receives; it does not
+rank those perception models or dynamic-occlusion methods.
+
+\section{Problem formulation}\label{sec:problem}
+\subsection{Finite-domain geometric coverage}
+Let $G$ describe a road scene, $T(G)$ its $N$ target samples and $C(G)$ its $M$
+eligible candidate poses. A pose $p_i=(x_i,y_i,z_i,\psi_i,\theta_i)$ specifies
+location, yaw and pitch; roll is not optimized. Let $a_{ij}(G)$ be one when
+target $j$ satisfies range, angular field-of-view and mesh line-of-sight tests
+from candidate $i$. For a selected set $S$, define
+\begin{align}
+ d_j(S)&=\sum_{i\in S}a_{ij},\label{eq:density}\\
+ F(S;G)&=\sum_{j=1}^{N}\ind\{d_j(S)\geq1\}.\label{eq:coverage}
+\end{align}
+Coverage is $100F/N$. Double coverage is
+\begin{equation}
+ O(S;G)=\frac{100}{N}\sum_{j=1}^{N}\ind\{d_j(S)\geq2\}.\label{eq:overlap}
+\end{equation}
+The latter is not the fraction of already-covered targets that are doubly
+observed, and neither metric is an empirical detection or handoff success rate.
+The current objective uses equal target weights, not traffic-volume or risk
+weights.
+
+\subsection{Installation and service constraints}
+The mixed-integer linear programming (MILP) model uses binary $x_i$ to select
+candidate $i$; $y_j$ denotes coverage, and $z_j$ denotes double coverage when
+double-coverage constraints are active. Here $z_j$ is an indicator, distinct
+from the height coordinate $z_i$ of pose $p_i$. Let $R$ be the critical target
+subset, $c_i$ a nonnegative installation-cost proxy and $E$ a set of incompatible
+candidate pairs. The finite problem is
+\begin{align}
+ \max_{\boldsymbol{x},\boldsymbol{y}}\quad&\sum_{j=1}^{N}y_j\label{eq:milp}\\
+ \text{s.t.}\quad&\sum_{i=1}^{M}x_i\leq K,\qquad
+                   \sum_{i=1}^{M}c_i x_i\leq B,\label{eq:budgets}\\
+ &y_j\leq\sum_{i=1}^{M}a_{ij}x_i\leq K y_j\quad(j=1,\ldots,N),\label{eq:indicator}\\
+ &\sum_{j\in R}y_j\geq\lceil\rho_c|R|\rceil,\label{eq:critical}\\
+ &x_i+x_l\leq1\quad((i,l)\in E),\label{eq:conflicts}\\
+ &x_i,y_j\in\{0,1\}.\nonumber
+\end{align}
+Candidates at one XY pole are mutually exclusive, including different heights
+and orientations. $E$ also excludes pairs closer than the minimum installation
+spacing. Forbidden locations are removed before optimization. Optional
+redundancy constraints use binary $z_j$ and
+\begin{align}
+ 2z_j&\leq d_j\leq1+(K-1)z_j\quad(j=1,\ldots,N),\label{eq:double}\\
+ \sum_{j=1}^{N}z_j&\geq\lceil\rho_oN\rceil,\qquad
+ \sum_{j\in R}z_j\geq\lceil\rho_{oc}|R|\rceil.\label{eq:doublefloors}
+\end{align}
+The reserved synthetic evaluation sets $\rho_o=\rho_{oc}=0$; it measures overlap but
+does not require it. Some source-library configurations were computed under
+positive redundancy floors. Positive critical/overlap lower bounds prevent a
+blanket application of the standard unconstrained/cardinality-only greedy
+guarantee. No approximation ratio is claimed for the proposed constrained
+heuristics.
+
+\subsection{Certificates and minimum sensor counts}
+A feasible reference value $L_{\mathrm{ref}}$ is a lower bound on the full
+finite-domain optimum $F^*$. A valid solver/analytic upper bound
+$U_{\mathrm{ref}}$ provides $F^*\leq U_{\mathrm{ref}}$. For a feasible online
+value $L_{\mathrm{online}}$, the optimum-relative coverage loss is bounded by
+\begin{equation}
+ \frac{100\max(0,L_{\mathrm{ref}}-L_{\mathrm{online}})}{N}
+ \leq\frac{100(F^*-L_{\mathrm{online}})}{N}
+ \leq\frac{100(U_{\mathrm{ref}}-L_{\mathrm{online}})}{N}.\label{eq:lossbounds}
+\end{equation}
+This requires identical targets, installation constraints, cost budget and a
+candidate domain containing the online deployment. The solver-relative gap
+$(U-L)/L$ is not a percentage-point coverage loss. Certificates concern the
+specified finite grid only. A flat incumbent curve is not an optimality proof.
+
+For fixed constraints and service level $\eta$, the minimum-count question is
+the smallest $K$ with feasible coverage at least $\eta N$. A witnessed deployment
+gives an upper bound on that $K$. A smaller-$K$ infeasibility certificate, or an
+upper coverage bound below $\eta N$, gives a lower bound. Heuristic failure,
+skipped $K$ values and changing cost budgets cannot be silently treated as such
+proofs.
+
+\subsection{Minimum cost for connected junctions}
+The district pair study uses a different objective from maximum road coverage.
+Let $\mathcal I$ denote the selected mounting sites, $\kappa(i)$ the cabinet
+assigned to site $i$, and $\mathcal R_i$ its fixed set of conduit edges.
+Write $\lambda_i$ for the site's connection length and $b_e$ for the length
+of conduit edge $e$, both in metres. The cost index to minimize is
+\begin{equation}
+ \sum_{i\in\mathcal I}(a_i^{\rm mount}+0.02\lambda_i)
+ +6|\{\kappa(i):i\in\mathcal I\}|
+ +0.1\sum_{e\in\bigcup_{i\in\mathcal I}\mathcal R_i} b_e .
+ \label{eq:sharedworks}
+\end{equation}
+The mount charge $a_i^{\rm mount}$ is 10 for a lamp and 12 for a signal.
+Cable length is charged per site, shared works once per edge and cabinet
+activation once per cabinet; at most four sites may use one cabinet.
+For crossing group $g$ with point set $\mathcal X_g$, the minimum is
+$\lceil0.60|\mathcal X_g|\rceil$ observed points. For approach $a$ with
+sample set $\mathcal A_a$, it is $\lceil r|\mathcal A_a|\rceil$ at the
+specified approach floor $r$. Spacing
+and one sensor per site also apply. These are cost-index units and assumed
+routes, not quotations. The pole-survey case ranks service first, not cost.
+
+\section{Deployment library and target adaptation}\label{sec:method}
+\subsection{Stored information}
+Each source entry stores its geometry descriptor, candidate poses, road-relative
+coordinates, $K$-indexed feasible layouts, alternatives, constraints, objective,
+solver bounds/status, and provenance hashes. Alternatives are retained feasible
+solutions, not a certified ranking of the globally best configurations. The
+source library supports $K=1$ through 8. Not every profile/$K$ combination is
+feasible or certified optimal. Original source visibility is not target
+visibility.
+
+\subsection{Retrieval and geometric transfer}
+Topology compatibility restricts retrieval. Track A ranks source maps using
+width and map-size differences. Track B uses width, component length and turn
+angle differences. Three source entries and up to twelve alternatives per
+source profile/$K$ record define the evaluated anchor. Retrieval is a geometry
+heuristic, not a learned model or an oracle selected using target coverage.
+
+Specifically, let $w$ be road width, $h$ the side of a square map, $\ell$ road
+length, $m_t$ the number of prescribed target modules and $\alpha$ turn angle.
+Subscripts $s,t$ denote source and target. Within the compatible family we rank
+by increasing
+\begin{align}
+ D_A(s,t)&=|w_s-w_t|/4+|h_s-h_t|/100,\nonumber\\
+ D_B(s,t)&=|w_s-w_t|/4+|\ell_s-\ell_t/m_t|/80+|\alpha_s-\alpha_t|/60 .
+ \label{eq:retrieval}
+\end{align}
+Length scales are in metres and the angular scale is in degrees. These are
+fixed heuristic scales; source name breaks ties. Source alternatives from the
+stored profiles and sensor budgets contribute individual poses to the pool.
+The target solver can combine poses that never belonged to one source layout.
+
+In Track A, a mounting position is represented by a branch, installation side,
+normalized station $u$, lateral offset, height and relative orientation. If a
+target installation interval is $[s_{\min},s_{\max}]$, the transferred station is
+\begin{equation}
+ s'=s_{\min}+u(s_{\max}-s_{\min}).\label{eq:transfer}
+\end{equation}
+Target road frames reconstruct world poses, which are projected to compatible
+eligible candidates. Track B rescales a source station into each prescribed
+target component interval, retaining side and supported relative orientation.
+Figure~\ref{fig:roadframe} shows where this transformation enters the workflow. Transferred candidates are deduplicated and selected jointly over the target
+budget. Local source coverage scores are not summed as a network objective;
+target-mask union accounts for cross-component overlap.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{road_relative_transfer.pdf}
+\caption{From source layouts to an installation on a new road. Retrieval,
+transfer and optional supplementation use geometry; only the fixed shortlist
+is queried for target visibility. The installation budget $K$ is separate
+from the pose-evaluation budget $Q$.}\label{fig:roadframe}
+\end{figure}
+\subsection{Fixed-query proposals and physical evaluation}
+Transferred alternatives are combined into a candidate pool. A geometry-only
+diversity ranking reduces a pool larger than $Q$. If fewer than $Q$ distinct
+poses are available, a disclosed geometry-union fill reaches the common query
+budget. Consequently, the evaluated method is a library-informed hybrid. In
+the reserved Track A cases, 110--117 of the 256 poses are fill candidates.
+
+Prefix takes transferred poses in source order; diverse ranks within the
+transferred pool for geometric coverage diversity. Geometry union ranks without
+source layouts by incremental unobstructed optical coverage. Geometry portfolio
+instead pools alternative geometry-only optimization solutions and completes
+the list with the union ranking. The union source profile optimizes single
+coverage, not overlap. A service anchor in the synthetic cost model is a
+reference location for a distance charge; it is not an actual powered cabinet.
+
+The shortlist is finalized before querying physical target visibility. Queried
+masks are passed to the final constrained optimizer. An independently computed
+full-domain reference does not receive the online result as a warm start. The
+pipeline transfers deployment knowledge, not a trained policy. No reinforcement
+learning is used in the reported experiment.
+
+\section{Experimental design}\label{sec:experiments}
+\begin{table}[p]\centering
+\renewcommand{\baselinestretch}{1}\footnotesize\selectfont
+\caption{Design register. A query counts a pose, not a site visit. Rows with
+different service denominators are analyzed separately.}\label{tab:register}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}YY@{}}\toprule
+Study / status & Sources and query unit & Service and design\\\midrule
+Reserved (prospective) & 24 source geometries; 20 poses per eligible XY; $Q=256$ or full &
+A road grid/B corridor samples at three heights; maximize union subject to site, cost and critical floors; shared MILP.\\
+Factorial / width ladder (development) & Same source library and orientation grid; factorial $Q=256$ or full; ladder also random 512 &
+Four profiles in factorial; sidewalk expansion at fixed targets in ladder. Factorial analysis frozen after partial results; ladder rule fixed before its run.\\
+Four Yeongjong crossings (pilot) & Matching 100 m synthetic layouts, widths 8/12/16 m; eight poses per pole; 24 poses or 32 with infill &
+50 m per arm, 1 m bins at 1.5 m; crossing representatives. Compare two-sensor plans with exact pairs.\\
+Districts and junction pairs (development/spatial check) & 12 synthetic junction sources; 20 poses/site; $Q=256$ or full &
+District: road midpoints at up to 2 m spacing and crossing points, $K\le16/32$. Pair: up to 40 m per arm at up to 2 m spacing; minimize shared cost at each group floor. Cheongna layer sensitivity is exploratory.\\
+East pilot / four additional windows & Same 12 sources; 20 poses/site; empty target cache; 256 or full &
+Road samples and crossing points. At most $K=32$ sensors; $B_{\rm map}=1.35K=43.2$; 30\% then 60\% crossing service. Pilot is separate; four window boundaries fixed before outcomes.\\
+Pole lists (development) & Same 12 sources; eight unique sites per list, 20 poses/site, $K\le2$ &
+Previously studied pair, seven arms (140 samples) and seven crossing points. Lists fixed before scoring; entire-domain count check post hoc.\\
+Matched fill (post hoc) & Four previously studied Track A development maps; same 24-source archive, 256 poses; $K=2,3,4$ &
+Same fill IDs and constraints, transferred slots versus three uniform disjoint replacements; common repair/exchange selector.\\\bottomrule
+\end{tabularx}\end{table}
+\subsection{Completed reserved evaluation}
+The fixed source library contains 24 geometries. Eight additional geometry
+descriptors were reserved before the evaluated source/layout/query settings
+were applied. Track A uses T and cross intersections in 140 m and 200 m square
+maps, with road widths 9 m and 13 m and displaced junctions. Track B uses
+connected corridors of 200, 280, 360 and 520 m, prescribed component counts
+3/4/5/7, and turn angles 22.5/37.5/67.5/82.5 degrees.
+
+Track A target sampling uses 0.5 m XY road cells; Track B uses 1 m station/lateral
+sampling. Both use target heights 1/1.5/2 m. Candidate positions use a 4 m
+installation step, heights 3/5 m, relative yaw $-45/-22.5/0/22.5/45$ degrees and
+pitch $-20/-10$ degrees. The exhaustive 0.5 m candidate grid is a separate domain. The LiDAR profile has 30 m range, 360-degree horizontal field of view
+and 26.9-degree vertical field of view. The 30 m cutoff is a fixed operating assumption for comparability, not a calibrated roadside detection distance. No cross-range robustness estimate is available.
+
+Each geometry has mixed and dense static-box occlusion scenes. All box footprints
+are removed from candidate and target support before planning, including boxes
+inactive in the mixed scene. This keeps the denominator fixed but gives every
+method footprint-related information; it is not an unknown-occlusion experiment.
+Roadside boxes are opaque surrogates, not simulated moving vehicles.
+
+Sensor budgets are 2/3/4 for A, 3/4/6 for the shorter B corridors, and 6/8 for
+the 520 m corridor. Four profiles use base installation rules, a synthetic cost
+cap, or that cap with 60\%/80\% critical-region coverage. For the cost-capped synthetic profiles only, $B=1.25K$ and
+\begin{equation}
+ c_i=1+0.1\max(z_i-3,0)+0.008\,\operatorname{dist}_{XY}
+       (p_i,\text{nearest service anchor}).\label{eq:cost}
+\end{equation}
+Distances are Euclidean XY distances, not routed cable lengths. These units are
+not currency and do not imply power/backhaul capacity. Minimum spacing is 4 m.
+
+The mapped-window experiments use a separate budget, $B_{\rm map}=1.35K$.
+At $K=32$ this allows 43.2 cost-index units. A lamp costs 1 unit and a signal
+pole 1.5, plus $0.005\min(D,150)$ in either case, where $D$ is the distance
+in metres to the nearest mapped traffic-signal controller. This additive
+district budget differs from both the synthetic cap and the shared-conduit
+objective for junction pairs in Eq.~\eqref{eq:sharedworks}.
+
+The campaign contains 16 geometry/scene cases, 1,840 online rows and 184
+full-domain reference rows. Random proposal and random-source arms use three
+seeds. Timing uses CPU workers on a shared Xeon Gold 6128 server, with one
+Gurobi thread per solve. Source snapshots, input hashes and package versions
+are retained; there is no exclusive-hardware timing claim.
+
+\subsection{Estimands and validation}
+Random seeds are averaged within each condition, and geometry-level values are
+weighted equally in the map-balanced summaries. The all-method table uses 177
+conditions feasible for every compared method/seed. Pairwise contrasts use their
+own explicitly reported feasible intersections. Feasibility rates use all
+planned rows. Seed repetitions, profiles and $K$ values are not independent maps.
+No inferential significance claim is made from these descriptive results.
+
+The audit re-evaluated all 46,400 target candidate masks by fresh direct raycasting,
+checked 1,994 feasible final deployments, retained 30 missing-solution records,
+replayed candidate proposals and verified 3,910 input files remained unchanged.
+The direct path differs from the run's XYZ-memoized line-of-sight path but shares
+the same optics, geometry and Open3D implementation. It establishes numerical
+consistency, not a field-measurement validation.
+
+\subsection{Matched-time development comparison}\label{sec:pending}
+The development comparison crossed library, random and geometry-union shortlists with greedy repair and exchange or MILP selection. Each single-budget run paid for preparation, proposals, visibility and selection. An initial campaign stopped after 27 jobs on a cost-summation replay discrepancy. After correcting summation order, a fresh run completed 7,176 online jobs and 184 separate 1,800-second references on eight development maps. The failed campaign contributes no observations. These are not the eight reserved maps. The analysis specification was frozen after some interim results were known; it was not a preregistration.
+
+The primary comparisons used the best feasible coverage observed by 60 seconds from the start of preparation. Methods were paired by map, occlusion, constraint profile, budget, timing repeat and concurrent-worker cohort, holding the selector fixed. We report feasibility before comparing coverage among jointly feasible pairs. Random seeds were averaged within repeat, then repeats within condition, conditions within map, and maps equally; no best seed was selected. The separate installation-width ladder widened admissible sidewalk sites while preserving the target set and direction grid. Its 300-second results are not pooled with the factorial comparison.
+
+\subsection{Public-map planning case: Yeongjong Haneul City}\label{sec:yeongjong}
+We selected the four Yeongjong junctions in Incheon's smart-crosswalk register
+listed with 2022 floor-mounted pedestrian signals operated by the Incheon Free
+Economic Zone Authority. The authority's
+\href{https://www.ifez.go.kr/main/pst/view.do?pst_id=noti03&pst_sn=271821}{2022 project announcement}
+identifies four Yeongjong crossings chosen for pedestrian activity and child
+protection, but does not list their registry IDs. Neither that announcement
+nor the register establishes an existing LiDAR deployment. Likewise, the
+\href{https://www.fhwa.dot.gov/publications/rtnow/18jul_aug_rtnow.cfm}{US connected-vehicle pilots}
+in New York City and Tampa illustrate roadside communications, not optical
+sensing ranges. We use local facilities to define candidate sites rather
+than importing a communications coverage threshold. In UTM zone 52N we matched each
+register point to the nearest three- or four-arm OpenStreetMap junction within
+25 m. For each arm we followed the mapped centreline for 50 m, taking the
+straightest continuation if needed. Targets are the midpoints of 1 m bins at
+1.5 m elevation. Separately, municipal crosswalk points within 35 m of the
+register location form the critical set; they do not describe crossing paths.
+
+Both plans select exactly two sensors at least 4 m apart. One permits only
+mapped street lamps within 60 m of the junction. The other also permits at most
+one hypothetical pole midway between adjacent lamps on the same road, arm and
+side (12--55 m apart), at least 3 m from the mapped centrelines and 4 m from a
+mapped lamp. These are siting proxies, not verified sidewalks or approved
+mounts. The assumed mounting height is 4 m, pitch is $-10^\circ$, and eight
+yaws are spaced $45^\circ$ apart. Range and field of view match the synthetic
+study. On flat ground we treat available closed building footprints as opaque
+9 m extrusions; their heights are assumed. At least $\lceil0.6|R|\rceil$
+crosswalk points must be visible. Within that constraint we maximize observed
+approach bins, breaking ties in favour of fewer new poles, then pose ID.
+We report the longest contiguous run of unobserved bins on any one approach;
+it is not a crossing distance or a measured tracking interruption.
+
+The library-free shortlist spreads poses in position and yaw by farthest-point
+selection. The adapted Track A hybrid proposes up to half of its poses from
+synthetic length-100 m, width-8/12/16 m source layouts of the matching topology,
+using the union profile at $K=2$. It aligns branch headings up to rotation,
+maps normalized station onto the 50 m arm, and selects compatible arm/side
+poses by station and relative yaw; geometry fills unused slots. Both methods
+query 24 existing poses, retaining these same poses and adding eight if infill
+is allowed. They enumerate all admissible pairs in their respective shortlists.
+Two library-free controls use all poses: greedy followed by single-sensor
+exchange, and exhaustive pair enumeration. These are not the synthetic
+$Q=256$ arms; the four sites are illustrative, not a reserved field test.
+
+\section{Completed results}\label{sec:results}
+\subsection{Candidate reuse under a common final optimizer}
+Table~\ref{tab:coverage} reports the completed reserved evaluation. All rows use
+the same final constrained MILP and the same 177-condition feasible intersection.
+Geometry union uses greedy proposal ranking, not greedy final deployment.
+Random refers to the proposal pool, not random final installations. This table
+identifies an association between candidate-generation policy and achieved
+constrained coverage within the declared evaluation.
+
+\begin{table}[htbp]
+\centering
+\caption{Map-balanced geometric coverage on the 177-condition common-feasible
+intersection. All entries are percentages. Critical coverage uses the critical
+target subset as its denominator; double coverage uses all targets.}
+\label{tab:coverage}
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+Proposal method & Coverage & Critical & Double\\
+\midrule
+Nearest-source diverse library hybrid & 74.343 & 85.963 & 3.791\\
+Nearest-source prefix library hybrid & 74.185 & 85.502 & 3.975\\
+Random-source diverse library hybrid & 74.271 & 86.450 & 3.830\\
+Geometry portfolio & 69.954 & 82.179 & 3.585\\
+Geometry union & 67.633 & 81.023 & 2.810\\
+Random poses & 72.519 & 84.516 & 3.850\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The prespecified nearest-diverse versus geometry-portfolio pairwise contrast is
+$+4.498$ percentage points over 181 feasible pairs, with 172 wins, six ties and
+three losses. Its denominator differs from Table~\ref{tab:coverage}, whose
+corresponding difference is $+4.389$ percentage points. On the same 177-condition intersection, the random proposal exceeds the portfolio by 2.565 points and the hybrid exceeds random by 1.824. The prespecified portfolio comparison therefore yields a larger effect than the comparison with random proposals. Nearest-source versus
+random-source selection gives only $+0.074$ percentage points over 182 feasible
+pairs. Thus, the larger candidate-reuse benefit does not establish a strong
+advantage for the particular nearest-source retrieval heuristic.
+
+\subsection{Which slots in the hybrid shortlist contribute?}
+In a post-hoc development replay, we held the exact geometry-fill IDs fixed
+(94--117 per shortlist). The transferred slots were either retained or replaced
+by equally many distinct eligible poses drawn uniformly outside the original
+shortlist. Excluding chance matches makes this a disjoint replacement control,
+not the ordinary random arm in Table~\ref{tab:coverage}. We used each
+development Track A road in both occlusion scenes, with four profiles and
+$K=2,3,4$: 96 cells. All lists and seeds were fixed before scoring the
+replacements with archived masks. Both arms used the same greedy repair and
+exchange selector, eight ranked starts and a 60\,s selector limit, not the
+reserved-study MILP. This replay does not measure cold query time.
+All 384 returns were feasible and none reached the time limit. Averaging the
+three replacements within cell and weighting roads equally, keeping the
+transferred slots increased coverage from 71.84\% to 74.12\% (+2.28 points).
+Effects were +2.33 and +2.67 points on the 120 and 180\,m T-junctions,
++4.36 on the 120\,m cross, and $-0.25$ on the 180\,m cross. Thus a fixed
+supplement does not explain the whole hybrid advantage in these development
+cases, but the source slots were not uniformly better. These data do not
+measure the contribution of the nearest-source ranking separately.
+
+\subsection{Does the shortlist or the solver explain the difference?}
+For a feasible shortlist $H\subseteq C(G)$, let $F^*(H)$ be the best feasible
+target count attainable inside $H$ and $\widehat F(H)$ the returned count.
+With the same constraints and targets throughout, the full-domain loss splits as
+\begin{equation}
+ F^*(C)-\widehat F(H) =
+ \underbrace{F^*(C)-F^*(H)}_{\text{loss from excluding poses}}+
+ \underbrace{F^*(H)-\widehat F(H)}_{\text{loss within the shortlist}} .
+ \label{eq:poolloss}
+\end{equation}
+Both terms are nonnegative. The second vanishes when the pool incumbent meets
+its upper bound. This gives a diagnostic even when the full optimum is unknown.
+In a post hoc check, 179 of the 181 feasible pairs had matching incumbents and
+upper bounds (within $10^{-5}$ target counts) for \emph{both} shortlists.
+On these pairs the library won 170, tied six and lost three; its map-balanced
+advantage was 4.532 points. This identifies a difference between the two pools
+as constructed, not the isolated effect of retrieval, geometry fill or any
+individual source pose. It does not mean that either pool contains a full-domain
+optimum.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{reserved_geometry_effects.pdf}
+\caption{Library hybrid minus geometry portfolio, in percentage points of
+geometric coverage. Dots are within-road means over jointly feasible conditions;
+lines span their observed minimum and maximum, not confidence intervals.
+Labels give the number of paired conditions. Each of the eight means has equal
+weight in the primary contrast.}\label{fig:geometry}
+\end{figure}
+
+The means in Fig.~\ref{fig:geometry} range from 2.298 points on the 200~m cross
+intersection to 6.864 on the 200~m corridor. Leaving out any one geometry gives
+means between 4.160 and 4.812 points. This descriptive sensitivity check does
+not quantify uncertainty on unobserved roads. Resampling the eight observed
+map means with replacement (20,000 draws) gives an exploratory central 95\%
+percentile range of 3.58--5.46 points for the hybrid--portfolio contrast. This
+describes sensitivity to the mix of these selected roads, not a population
+confidence interval. Nor is the advantage uniform:
+on the 140~m cross in mixed occlusion at $K=4$, the portfolio leads by 0.138
+points under both critical-region floors.
+
+\subsection{Feasibility and certification}
+The nearest-diverse arm is feasible in 182/184 conditions, the geometry portfolio
+in 181/184 and geometry union in 177/184. The latter has six infeasible statuses
+and one no-feasible-found result. Random poses are feasible in 544/552 trial
+rows. The full-domain references have 182 feasible cases and two solver-infeasible
+cases. Infeasibility remains relative to the declared finite domain and profile.
+
+Among the 182 feasible full references, 120 are certified exact within numerical
+tolerance and 164 have relative gap at most 1\%, including the exact cases.
+Eighteen exceed 1\%; the largest gap is 151.757\%. These weak certificates prevent
+a universal near-optimality conclusion. The library anchor's mean lower bound
+on optimum-relative coverage loss is 0.360 percentage points and its upper bound
+is 3.202 percentage points on the common summary conditions. The lower number
+alone must not be reported as exact regret.
+
+Consider the 360~m corridor with dense blockers. At $K=4$, cost cap 5 and an
+80\% critical-region floor, the library selects four poses costing 4.994853
+units. They observe 1,786 of 2,100 critical samples (85.048\%) and 4,818 of
+7,956 total samples (60.558\%). The portfolio shortlist is certified infeasible
+under those same requirements. Searching the full grid gives an exact 4,838
+covered samples (60.809\%): the library misses 20 relative to this optimum.
+The shortlist therefore changes whether a planner can produce an admissible
+four-sensor option, even though neither the physical budget nor the road
+changed. This is a synthetic illustration, not a minimum sensor count for a
+surveyed corridor.
+
+\subsection{Computational interpretation}
+In the reserved study, mean online all-$K$ times were 91.09 s for the nearest-diverse library
+hybrid, 98.38 s for geometry portfolio, 53.75 s for geometry union and 108.83 s
+for random proposals. These times include all profiles/cases, including failures,
+and refer to multi-$K$ executions rather than one independently timed $K$. They
+were measured with shared hardware and no repeated randomized execution order.
+They therefore do not establish a controlled speedup. $Q=256$ also does not mean
+equal ray counts or equal scene-construction cost.
+
+At 60 seconds, with the same greedy repair and exchange selector, library minus random was +1.739 percentage points (1,526 jointly feasible seed pairs); library minus full was +0.024 points (502 pairs). The map-balanced full contrast ranged from -0.145 to +0.157 points when one map at a time was omitted. The 95th percentile of paired loss against full was 1.695 points; the maximum, 4.011, occurred on a densely occluded T-junction with two sensors. These are comparisons to a full-domain heuristic, not to the optimal coverage.
+
+Across all 509 matched library/full pairs, median return times were 7.86 and 13.03 seconds, respectively; the median of the paired savings was 2.81 seconds, not the difference of the two marginal medians. Only 352 pairs reached 70\% feasible coverage with both methods by 60 seconds; the library reached it first in 146. At least one method was censored in the other 157 pairs. A simple time ledger divides the 68,382 worker-seconds spent building the source library by 2.81 seconds saved per return: about 24,300 reuses. This is an illustration, not an observed break-even point: it assumes each reuse saves the median time, treats a worker-second as one online second, and does not match coverage. At matched 50\%, 70\% or 90\% coverage, no pair recovered the construction cost within 1,000 reuses. Widening the mounting strip did not reverse the finding. In the 270-run development ladder, at the highest density the median full-minus-library time to 70\% coverage was $-1.283$ seconds on the primary conditions, while the median coverage loss at 300 seconds was 1.119 points. The ladder did not meet its decision rule for a promising speed advantage.
+
+\subsection{What would a new pole buy in Yeongjong?}
+Table~\ref{tab:yeongjong} gives the existing-lamp results for all four sites.
+In both mounting regimes the library hybrid matched the full-domain coverage
+optimum at each junction. Full greedy/exchange also matched it at three sites,
+but stopped at 86\% at 11305. At JungSan Elementary School the two proposals
+both saw all five crosswalk points. Their clearest difference was along the
+approaches: the hybrid observed five additional one-metre bins out of 200,
+and its longest blind stretch was 10 m shorter (Fig.~\ref{fig:school}).
+\begin{table}[htbp]
+\centering\small
+\caption{Existing lamps only, two sensors. Each entry is observed approach
+length (\%) / longest unobserved stretch (m). Gap length is a diagnostic,
+not an optimized tie-breaker.}\label{tab:yeongjong}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Registry ID & Geometry & Library & Full exchange & Full exact\\
+\midrule
+11305 & 86/13 & 88/11 & 86/13 & 88/11\\
+11313 & 62.5/29 & 80/19 & 80/19 & 80/19\\
+11319 (school) & 76/26 & 78.5/16 & 78.5/16 & 78.5/16\\
+11343 & 77/27 & 80.5/20 & 80.5/20 & 80.5/20\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{yeongjong_school.pdf}
+\caption{Two-sensor options using existing lamps at Incheon JungSan Elementary
+School. Left: geometry, longest blind stretch 26\,m; right: library, 16\,m.
+Allowing one additional pole left both gaps unchanged. Arrows indicate tilt
+direction. Grey polygons are mapped buildings. Colours along each approach
+denote modelled line-of-sight coverage, not detections. Geometry:
+\copyright{} OpenStreetMap contributors; facility points: Incheon Metropolitan City.}
+\label{fig:school}
+\end{figure}
+
+Allowing an infill pole increased the geometry shortlist's coverage at 11313
+from 62.5 to 68.5\%, but full enumeration attained 80\% there using existing
+lamps alone. In fact, no site's full-domain optimum increased when infill was
+permitted. A better plan inside a restricted search is not evidence that
+construction is necessary. Nor does this rule out useful poles outside the
+tested midpoints. Dropping mapped building walls changed zero pose--target
+visibility decisions across the 480 poses: this case provides no evidence
+of robustness to urban occlusion.
+
+\subsection{Mapped districts and connected junctions}\label{sec:district}
+We distinguished two planning decisions: which poses to evaluate across a district, and which poles to equip for a specified service. We transferred poses from 12 synthetic junction sources to lamp and signal-pole proxies in Yeongjong (678 poles, 6,734 road samples and 84 crossing points) and Cheongna (602 poles, 11,919 samples and 122 crossing points). The mapped areas have no common facility IDs and are 7.159 km apart at their nearest boundaries, but share the same Incheon inventory and optical model. Cheongna is a spatial check, not a second city. For the district-wide comparison, masks were computed before shortlists were applied: the experiment measures candidate quality at 256 allowed poses, not online raycasting time.
+
+In the original district models, three of four settings yielded admissible library plans in each district. The flat Cheongna network included below-grade targets, so the at-grade reoptimization below is the relevant comparison for surface siting. We retain the original domain only as a sensitivity case.
+
+\paragraph{Minimum cost at fixed service} We minimized a cost index on one connected junction pair per district. The plan had to cover at least 60\% of crossing points at each junction and meet the specified floor on every approach. The index includes equipment, mounting, cabinets and connection lengths, counting shared modeled conduit once; routing to a cabinet was fixed and capacity assumed. The full finite domains contained 940 poses in Yeongjong and 740 in Cheongna. Table~\ref{tab:districtcost} gives the certified costs within the declared finite domains. In all four settings the library, a low-cost-first shortlist and the full domain achieved the same minimum; the union of independently optimized junction plans was feasible and equally inexpensive. The number of sensors is that of a cost-optimal solution, not a certified minimum count. In Cheongna, 103 of the 256 pair-study proposals came from geometry-based supplementation. Neither construction savings attributable to transfer nor a necessary advantage of joint planning follows from these cases.
+
+\begin{table}[htbp]
+\centering
+\caption{Minimum modeled installation cost (index units), for two crossing
+and approach service plans per district. The 60\% crossing requirement
+holds at each junction. Counts are sensors in a library cost-optimal plan,
+not certificates of minimum sensor count.}\label{tab:districtcost}
+\begin{tabular}{lrrrrr}
+\toprule
+District & Arm floor & Library & Low-cost-first & Full & Sensors\\
+\midrule
+Yeongjong & 40\% & 47.99 & 47.99 & 47.99 & 3\\
+Yeongjong & 60\% & 60.26 & 60.26 & 60.26 & 4\\
+Cheongna & 40\% & 39.08 & 39.08 & 39.08 & 2\\
+Cheongna & 60\% & 49.53 & 49.53 & 49.53 & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Direct raycasting reproduced the selected network masks and all 940 and 740 junction-pair masks on the same maps. This checks numerical consistency, not physical visibility. For independent inspection we froze eight distinct library-selected assets and eight matched never-selected controls, plus eight modeled sight-line endpoints across the four plans. Street imagery agreed with the mapped lamp type and location in six cases (three selected and three controls); the other ten were indeterminate. This was a desktop comparison at the image date, not a field survey. No asset-level evidence established mount suitability, serviceable cabinet connections or visibility at design height. These remain unknown, not failures or successes.
+
+\paragraph{Cheongna: grade-separated service} A mapped surface signal proxy was near an underpass. Two tunnel carriageways accounted for 1,241 of 11,919 samples on the original flat map. Removing only tunnel samples reversed the ordering of two fixed plans, motivating a new surface-domain optimization. The fixed-plan diagnostic is reported in \ref{app:layer}.
+
+We then re-optimized rather than merely rescoring the old plans. In the primary Cheongna service definition we excluded tagged tunnel and bridge links before reconstructing the road graph, mounting poses, cabinet routes and visibility. This left 10,567 road samples, 601 candidate poles and the same 122 crossing points. At up to 32 sensors with a 60\% crossing floor, the library and full search each observed 74 crossing points, compared with 65 for geometry alone. Full search also covered more road samples than the library (16.438\% versus 15.454\%). Across jointly feasible settings, the library gained 2.309 points over geometry and 0.737 over random orientations on the same poles (two settings each), but lost 1.394 points against the full heuristic (three settings). In a second definition retaining bridges but excluding tunnels, the corresponding differences were +2.608, +0.729 and -1.380 points. In both definitions the low-cost-first shortlist, library and full domain still attained the same junction-pair costs (39.08 and 49.53). This development check changes the road network used for planning; it does not simulate bridge decks or establish which real poles have power.
+
+\paragraph{Cold evaluation in Yeongjong East} In a separate development pilot on a previously unused area directly east of the Yeongjong window, each method started with an empty visibility cache and queried only its own poses. With 6,366 road samples, 101 crossing points and at most 32 sensors, the union-coverage library evaluated 256 of 9,580 poses and returned 23.09\% road coverage in 2.04 s, compared with 19.34\% for 256 geometry-only poses and 23.45\% in 2.26 s for full-domain batch greedy with exchange. Progressive full search returned its first admissible plan sooner than the library (1.76 versus 1.99 s), but with lower road coverage (15.10\% versus 21.74\%). When we raised the crossing requirement from 30\% to 60\%, the original library plan already observed 61 crossings; full search reselected a plan observing 62 without new visibility queries. Times are medians of three repetitions on one area, not three spatial replicates or evidence of general speed superiority.
+
+\paragraph{Independent window selection and changed service} We next fixed four additional, nonoverlapping Incheon windows before inspecting their outcomes: eastern Cheongna, Songdo, Bupyeong and Gyesan. We kept the same layout libraries from twelve synthetic roads, sensor model, budget, crossing floors and selector, and again started each arm with no target visibility cache. The proposal rule supplements with geometry-ranked poses only when transfer returns fewer than 256 unique poses. In these four windows all 256 came from transfer; the 103 supplemented poses reported for the Cheongna junction pair belong to a different case. Each window had 10,020--14,180 eligible poses. All methods met the 30\% crossing floor. With 256 queried poses, the library improved road-sample coverage over geometry-spread proposals in all four windows (equal-window mean, 2.79 percentage points) and over uniform random proposals (2.70 points, three seeds averaged within each window). Holding the library's pole order and the number of poses per pole fixed, but drawing new height and orientation labels, reduced coverage by 1.33 points on average. Batched full search still exceeded the library by 0.87 points on average. Progressive full search returned the first admissible deployment sooner in all four windows and reached 95\% of the batched-full coverage in all four, versus two for the library. After increasing the crossing floor to 60\%, none of the original library plans remained admissible; selecting again without new visibility queries found admissible plans in three windows for both the library and batched full search, versus one for geometry-spread proposals. In Songdo the library and batched full both reached 56 of 93 crossings, geometry attained 48, and none of the three random or same-pole seeds reached 56. Conversely, in Bupyeong the library reached 68 and batched full 86, both below the required 101 of 167. This is not an infeasibility certificate. These are geometric service proxies in four selected areas of one city, not verified installations or four independent cities.
+
+\subsection{When the scarce resource is a pole inspection}\label{sec:polebudget}
+We revisited two Yeongjong intersections with a different decision: which eight of
+47 mapped poles should be investigated if at most two sensors can be installed?
+Before evaluating visibility, we retained the first eight distinct poles from the
+transferred layouts of 12 synthetic sources. A non-library rule instead prioritized
+proximity to crossings and coverage of the different approaches. Both lists were
+frozen and each pole was granted all 20 allowed poses. Thus a method could benefit
+from recommending a different pole, but not from receiving more orientation trials.
+This was a modeled survey budget on a previously studied area, not a record of visits.
+
+Only two poles occurred in both lists. Exhaustive selection among the 11,361
+admissible zero-, one- and two-pose plans per list changed one of the two selected
+poles. Both plans observed five of seven crossing points and met the service
+floors for one of two crossing groups and four of seven approaches. The library
+plan observed 88 of 140 approach samples, versus 95 for the service-priority plan;
+the longest consecutive blind stretch was 32 versus 28\,m. Neither plan satisfied
+all service groups. We do not compare their costs as competing feasible designs.
+
+To distinguish a poor shortlist from an insufficient installation budget, a
+post-hoc check removed the survey limit. Across all 47 poles, none of the empty
+plan, 940 single poses or 428,800 admissible pairs met all service floors. A
+previously found four-sensor plan was checked against the same service vector.
+Hence $3\le K_{\min}\le4$ in this discrete domain: locating more poles within
+this inventory does not make two sensors sufficient. This is not a bound on the
+number required in the field.
+
+Street-image review of the 14 distinct recommendations yielded conditional
+appearance matches at three sites. The remaining cases are unknown, not
+documented absences. No site was visited, and no operator-approved mount, serviceable
+power and backhaul, or target-specific field sight line was established. A comparison
+after actual site inspection is therefore not assessable.
+
+\section{Discussion}\label{sec:discussion}
+The results indicate that prior feasible deployment alternatives can supply
+useful candidate poses when geometry changes, even though the alternatives
+are not all certified optimal. This interpretation is narrower than claiming
+an optimal placement policy: the target scene still determines actual visibility,
+and the final constrained optimizer decides which proposals to retain.
+
+The near equality of nearest-source and random-source library performance
+suggests that having reusable alternatives may matter more than the current
+retrieval distance. It does not prove that geometry-aware retrieval is
+unnecessary outside this small source pool. Similarly, weak gains from
+library-size expansion on the development maps motivate reporting
+source/query saturation rather than assuming more offline computation always
+helps.
+
+The larger cross intersections qualify the average result. On the 180\,m
+development cross, transferred candidates lost 0.25 points to replacements
+when the geometry fill was held fixed. A post hoc breakdown of its 24 cells
+shows that the mean masks a reversal: $+0.31$, $-7.35$ and $+6.28$ points
+at $K=2,3,4$, respectively (eight cells each). On the 200\,m reserved cross, the
+hybrid still beat the geometry portfolio by 2.298 points, the smallest of
+the eight map effects. These are different comparators and do not estimate
+a size effect. One possible explanation is that, at fixed sensor range and
+$K$, lengthening four approaches makes the choice of which arm to serve more
+consequential; transferring station fractions can put a limited set of
+candidates too far from useful stretches on an arm. Occluder layout and
+source composition also vary. A test would vary arm length alone, retain
+the same source entries and compare per-arm candidate and service coverage
+against the same control.
+
+For infrastructure decisions, a coverage improvement is useful only if it occurs
+under an appropriate installation and service definition. A 60\% critical-region
+floor is a scenario parameter here, not an operationally validated safety
+requirement. The Yeongjong school example shows why to report continuity
+along approaches as well as point coverage. Before procurement, a planner
+would need to check the surviving lamps, allowable load, power, backhaul and
+actual line of sight; none was verified here.
+
+Limitations include synthetic static geometry; footprint-aware support; coarse
+candidate discretization; limited topology families; synthetic costs; zero
+target overlap floors in the reserved synthetic evaluation; incomplete full-reference
+certificates; and absent field-survey validation, detection, dynamic traffic,
+calibration and hardware-failure experiments. The evaluation geometries have now
+been inspected and cannot remain an untouched test set for subsequent tuning.
+Generalization to cities with different mounting inventories or occlusions
+requires new cases. Whether an expensive perception evaluator changes the
+time and quality trade-off also remains untested.
+
+\section{Conclusions}\label{sec:conclusion}
+Reusing road-relative layouts improved the quality of the poses considered under a fixed evaluation budget. The reserved geometries distinguish this effect from an unfinished shortlist solve, and matched development runs distinguish it from drawing 256 random poses. Searching the full domain remained competitive, especially for time to the first usable layout. The mapped cases show where the choice of candidates changes whether a crossing requirement is met, but a low-cost-first shortlist was sufficient for both junction pairs at both service levels. We recommend the library for prioritizing alternatives in comparable planning studies, not as evidence of lower construction costs, verified mounts or better detection.
+
+The planner's decision depends on what is scarce. When all poses can be evaluated cheaply, our results give no general reason to restrict search to library poses. When only a fixed number can be evaluated, transferred layouts can change whether an admissible crossing-service plan is found. With eight distinct poles to investigate, the library changed the inspection list but did not serve more crossing groups or approaches than a service-priority rule. In that case the two-sensor cap, not just the shortlist, prevented a feasible mapped installation. Actual inspection effort and visibility would need to be measured before claiming savings in field work. No site-level authorization, design-height survey or pose-specific reading-time record was available for the studied sites. If one survey of a pole serves every orientation, the field budget must count poles and shared acquisition costs, not individual poses.
+
+\appendix
+\section{Fixed-plan layer diagnostic}\label{app:layer}
+In the original Cheongna flat network at $K\le32$ and the 60\% crossing floor,
+library/full coverage was 16.18\%/17.77\%. Rescoring identical poses after
+excluding tunnel road samples changed this to 15.63\%/14.71\%. This reversal
+is a denominator effect, not a new placement optimum. The surface reoptimization
+in Section~\ref{sec:district} rebuilds roads, poses, routes and visibility.
+The road-layer check used OpenStreetMap ways 235985370 and 235985371 and
+\href{https://map.kakao.com/link/roadview/37.5358166,126.6498447}{the recorded street-view location}.
+
+\section*{Data availability}
+Experiment inputs, frozen source snapshots, result arrays and audit records are
+retained locally. Large result arrays are not included in a normal repository
+clone. \tbd{Author-approved repository/archive URL, access terms, persistent
+identifier and data-release statement.} Unrestricted redistribution is not
+assumed under the project's existing license.
+The Yeongjong pilot uses Incheon's
+\href{https://www.data.go.kr/data/15089392/fileData.do}{smart-crosswalk register}
+and \href{https://www.data.go.kr/data/15111545/fileData.do}{road-facility POIs}
+(2026 and 2022 releases, respectively), with map data
+\href{https://www.openstreetmap.org/copyright}{\copyright{} OpenStreetMap contributors, ODbL}.
+
+\section*{CRediT authorship contribution statement}
+\tbd{Named authors and their confirmed CRediT contributions.}
+
+\section*{Declaration of competing interest}
+\tbd{Authors must declare actual financial and non-financial competing interests
+or confirm that there are none.}
+
+\section*{Acknowledgements and funding}
+\tbd{Funding organizations, grant identifiers, funder roles and approved
+acknowledgements, or an author-confirmed no-specific-funding statement.}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI Codex was used to assist with drafting, language editing, reference
+metadata checks and LaTeX preparation. A coding assistant also assisted with
+experiment implementation; this is distinct from a learned deployment method.
+\tbd{Authors must verify the complete tool-use record, describe research-related
+use in the methods where applicable, review and edit the output, and confirm
+their responsibility for the final manuscript.} This working statement does
+not assert that the authors have already completed that review.
+
+\bibliography{references}
+\end{document}
