@@ -89,8 +89,8 @@ def _audit_one(item):
         pts, boxes, sensor, parked = f["points"], f["boxes"], f["sensor"], int(f["parked"])
     if (pts.ndim != 2 or pts.shape[1] != 4 or not len(pts) or boxes.ndim != 2 or boxes.shape[1] != 7
             or len(sensor) != len(pts) or len(np.unique(sensor)) > k or not np.isfinite(pts).all()
-            or not np.isfinite(boxes).all() or not (boxes[:, 3:6] > 0).all() or (np.abs(pts[:, :2]) >= 48.).any()
-            or (pts[:, 2] < -4.).any() or (pts[:, 2] >= 8.).any()):
+            or not np.isfinite(boxes).all() or not (boxes[:, 3:6] > 0).all() or (np.abs(pts[:, :2]) > 48.).any()
+            or (pts[:, 2] < -4.).any() or (pts[:, 2] > 8.).any()):  # float32 storage can round onto the bound
         raise ValueError(f"Invalid sample: {path}")
     n = points_in_boxes(pts, boxes)
     pillars = len(np.unique(np.floor((pts[:, :2] + 48.) / SIZE[0]).astype(np.int32), axis=0))
@@ -362,6 +362,37 @@ def evaluate_saved(data, report_path, upstream, model_dir):
     print(json.dumps(result, indent=1))
 
 
+def evaluate_shards(shards, report_path, model_dir):
+    """Score a checkpoint on whole shards from any site (no split rules): used for transfer checks."""
+    import torch
+    from easydict import EasyDict
+    from pcdet import models
+    items, digests = [], {}
+    for shard in shards:
+        m = json.loads((shard / "manifest.json").read_bytes())
+        if m["status"] != "complete" or m["roi"] != ROI:
+            raise ValueError(f"Wrong or incomplete shard: {shard}")
+        digests[str(shard)] = sha(shard / "manifest.json")
+        for d in m["drives"]:
+            for layout in d["layouts"]:
+                for sample in layout["samples"]:
+                    path = shard / "samples" / (sample["id"] + ".npz")
+                    if sha(path) != sample["sha256"]:
+                        raise ValueError(f"Changed sample: {path}")
+                    items.append((path, layout["k"], sample["sha256"]))
+    meta = json.loads((model_dir / "model_config.json").read_bytes())
+    caps = (meta.get("max_pillars", 24000), meta.get("max_points_per_pillar", 24))
+    model = build(EasyDict(meta["config"]), models)
+    model.load_state_dict(torch.load(model_dir / "latest.pt", map_location="cuda")["model_state"])
+    result = evaluate(model, loaders({"val": items}, 4, caps)("val"))
+    with report_path.open("x") as f:
+        json.dump(dict(model=str(model_dir), checkpoint_sha256=sha(model_dir / "latest.pt"), shards=digests,
+                       frames=len(items), by_k=result), f, indent=2)
+        f.write("\n")
+    print(json.dumps({k: (round(v["ap50"], 1), round(v["ap50_gt_with_points"], 1), v["gt"], v["gt_with_points"])
+                      for k, v in result.items()}))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("dataset", type=Path)
@@ -372,8 +403,11 @@ if __name__ == "__main__":
     p.add_argument("--audit", action="store_true")
     p.add_argument("--evaluate", type=Path, metavar="MODEL_DIR")
     p.add_argument("--execute", action="store_true")
+    p.add_argument("--shards", type=Path, nargs="+", help="with --evaluate: score these shard folders; DATASET is the report path")
     a = p.parse_args()
-    if a.audit:
+    if a.shards:
+        evaluate_shards(a.shards, a.dataset, a.evaluate)
+    elif a.audit:
         print(json.dumps(audit(a.dataset), indent=1))
     elif a.evaluate:
         evaluate_saved(a.dataset, a.out, a.upstream, a.evaluate)

@@ -6,6 +6,9 @@ No placement arm is compared here and no evaluation town is loaded.
 
 Run through the session wrapper, one shard per dedicated loopback server:
   bash scripts/carla_detector_session_k10.sh OUT_DIR/SHARD PORT --split train --junctions 664 841 --drives 14
+
+With --site SITE.json (from carla_generated_site.py) the same collection runs on a road-only world
+generated from that site's OpenDRIVE file; its poles are the sensor candidates and --junctions is 0.
 """
 import argparse
 import collections
@@ -65,16 +68,17 @@ def parked_boxes(world, carla):
     return rows
 
 
-def collect(out, port, tmport, split, junction_ids, drives, seed_base):
+def collect(out, port, tmport, split, junction_ids, drives, seed_base, site=None):
     import carla
     sys.path.insert(0, str(SCRIPTS))
     import carla_g0_probe as g0
 
-    if DEVELOPMENT_JUNCTION in junction_ids:
+    if site is None and DEVELOPMENT_JUNCTION in junction_ids:
         raise ValueError("The placement development junction is not a detector data site")
     out.mkdir(parents=True, exist_ok=False)
     (out / "samples").mkdir()
-    state = dict(status="collecting", town=TOWN, split=split, junctions=list(junction_ids), drives=[],
+    spec = json.loads(site.read_bytes()) if site else None
+    state = dict(status="collecting", town=spec["name"] if spec else TOWN, split=split, junctions=list(junction_ids), drives=[],
                  collector_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                  g0_code_sha256=hashlib.sha256(Path(g0.__file__).read_bytes()).hexdigest(),
                  roi=[-LIMIT, -LIMIT, -4, LIMIT, LIMIT, 8], lidar=g0.LIDAR, ks=KS, save_ticks=SAVE_TICKS)
@@ -84,16 +88,38 @@ def collect(out, port, tmport, split, junction_ids, drives, seed_base):
         client = carla.Client("127.0.0.1", port)
         client.set_timeout(60.)
         world = client.get_world()
-        cmap = world.get_map()
-        if cmap.name.split("/")[-1] != TOWN or client.get_server_version() != client.get_client_version():
-            raise ValueError("Wrong map/build: never load evaluation towns here")
         if world.get_settings().synchronous_mode or world.get_actors().filter("vehicle.*"):
             raise ValueError("Need a fresh, dedicated server")
+        if client.get_server_version() != client.get_client_version():
+            raise ValueError("Client and server builds differ")
+        if spec:
+            xodr = (site.parent / spec["xodr"]).read_text()
+            if hashlib.sha256(xodr.encode()).hexdigest() != spec["xodr_sha256"]:
+                raise ValueError("Road file changed")
+            client.set_timeout(300.)
+            from carla_network_coverage import generate_world  # serialised and checked against the road sent
+            world = generate_world(client, xodr)[0]
+        cmap = world.get_map()
+        if not spec and cmap.name.split("/")[-1] != TOWN:
+            raise ValueError("Wrong map: never load evaluation towns here")
         tm = client.get_trafficmanager(tmport)
         original = world.get_settings()
-        rows = {r["id"]: r for r in g0.junctions(cmap)}
-        poles = g0.sites(world)
-        parked = parked_boxes(world, carla)
+        if spec:
+            # Keep inventoried or generated poles that stand clear of every driving lane.
+            poles = []
+            for s in spec["poles"]:
+                wp = cmap.get_waypoint(carla.Location(x=s["x"], y=s["y"]), lane_type=carla.LaneType.Driving)
+                gap = math.hypot(wp.transform.location.x - s["x"], wp.transform.location.y - s["y"])
+                if gap > wp.lane_width / 2 + .5:
+                    poles.append(s)
+            rows = {0: dict(x=spec["centre"][0], y=spec["centre"][1])}
+            parked = []
+            state.update(site_sha256=hashlib.sha256(site.read_bytes()).hexdigest(), poles_listed=len(spec["poles"]),
+                         poles_clear_of_lanes=len(poles))
+        else:
+            rows = {r["id"]: r for r in g0.junctions(cmap)}
+            poles = g0.sites(world)
+            parked = parked_boxes(world, carla)
         bps = sorted([b for b in world.get_blueprint_library().filter("vehicle.*") if b.id in G0_VEHICLES or
                       (b.has_attribute("base_type") and b.get_attribute("base_type").as_str() in ("car", "bus", "truck"))],
                      key=lambda b: b.id)
@@ -114,12 +140,24 @@ def collect(out, port, tmport, split, junction_ids, drives, seed_base):
             sites = sorted((s for s in poles if math.hypot(s["x"] - x, s["y"] - y) <= 55), key=lambda s: (s["x"], s["y"]))
             static = [b for b in ([px - origin[0], -(py - origin[1]), pz - origin[2], l, w, h, -math.radians(yaw)]
                                   for px, py, pz, l, w, h, yaw in parked) if inside(b)]
-            spawns = sorted(cmap.get_spawn_points(), key=lambda t: math.hypot(t.location.x - x, t.location.y - y))[:100]
+            if spec:
+                # Generated maps have few built-in spawn points: use lane waypoints within 300 m, 9 m apart.
+                spawns = []
+                for wp in cmap.generate_waypoints(3.0):
+                    t = wp.transform
+                    if (not wp.is_junction and wp.lane_type == carla.LaneType.Driving
+                            and math.hypot(t.location.x - x, t.location.y - y) <= 300
+                            and all(math.hypot(t.location.x - k.location.x, t.location.y - k.location.y) >= 9 for k in spawns)):
+                        spawns.append(carla.Transform(t.location + carla.Location(z=.3), t.rotation))
+                if len(sites) < KS[-1]:
+                    raise ValueError(f"Only {len(sites)} usable poles within 55 m")
+            else:
+                spawns = sorted(cmap.get_spawn_points(), key=lambda t: math.hypot(t.location.x - x, t.location.y - y))[:100]
             for d in range(drives):
                 seed = seed_base + jid * 100 + d
                 rng = np.random.default_rng(seed)
                 tm.set_random_device_seed(seed)
-                wanted = int(rng.integers(30, 81))
+                wanted = int(rng.integers(30, 81)) if not spec else int(rng.integers(len(spawns) // 2, len(spawns) * 3 // 4 + 1))
                 batch = [carla.command.SpawnActor(bps[int(rng.integers(len(bps)))], spawns[i]).then(
                     carla.command.SetAutopilot(carla.command.FutureActor, True, tmport))
                     for i in rng.permutation(len(spawns))[:wanted]]
@@ -220,10 +258,11 @@ if __name__ == "__main__":
     p.add_argument("--junctions", type=int, nargs="+", required=True)
     p.add_argument("--drives", type=int, required=True)
     p.add_argument("--seed-base", type=int, default=5_000_000)
+    p.add_argument("--site", type=Path, help="site JSON from carla_generated_site.py; use --junctions 0")
     p.add_argument("--execute", action="store_true")
     a = p.parse_args()
     frames = len(a.junctions) * a.drives * len(KS) * LAYOUTS_PER_K * len(SAVE_TICKS)
     if a.execute:
-        collect(a.output, a.port, a.port + 6000, a.split, a.junctions, a.drives, a.seed_base)
+        collect(a.output, a.port, a.port + 6000, a.split, a.junctions, a.drives, a.seed_base, a.site)
     else:
-        print(f"Plan only: {TOWN}, {a.split}, junctions {a.junctions}, {a.drives} drives each, {frames} fused frames. No RPC.")
+        print(f"Plan only: {a.site or TOWN}, {a.split}, junctions {a.junctions}, {a.drives} drives each, {frames} fused frames. No RPC.")

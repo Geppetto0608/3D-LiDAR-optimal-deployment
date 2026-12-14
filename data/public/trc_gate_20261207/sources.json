@@ -1,0 +1,22 @@
+{
+  "dongchun": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6610,37.3970,126.6700,37.4070",
+    "bbox": "126.6610,37.3970,126.6700,37.4070",
+    "sha256": "247fff46d6424f6903fef715e227bff7c288a4cfa7038cd5eb9899408b4df6b8"
+  },
+  "simgok": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6680,37.5415,126.6825,37.5541",
+    "bbox": "126.6680,37.5415,126.6825,37.5541",
+    "sha256": "84459cda5749494b8a0a1376c4f2714d086728286b3764abd65777704de60354"
+  },
+  "ganseok": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6930,37.4660,126.7075,37.4786",
+    "bbox": "126.6930,37.4660,126.7075,37.4786",
+    "sha256": "76d4322898dc373bdf32ebf9c789a6008ff809a100e535dd6b74bc42af7c8a0f"
+  },
+  "samsan": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7350,37.4990,126.7495,37.5116",
+    "bbox": "126.7350,37.4990,126.7495,37.5116",
+    "sha256": "c22e37f6652f5fb031406b30a2eb7c59ef9a148ecf3ad2e5e66a81f06c7595c6"
+  }
+}

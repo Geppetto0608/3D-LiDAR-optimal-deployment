@@ -16,6 +16,7 @@ mkdir -p "$(dirname "$OUT")"
 export LD_PRELOAD="$E/loopback.so" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 setsid "$PKG/CarlaUnreal/Binaries/Linux/CarlaUnreal-Linux-Shipping" CarlaUnreal \
     -nullrhi -nosound -carla-rpc-port="$PORT" -carla-streaming-port=$((PORT+1)) -carla-secondary-port=$((PORT+2)) \
+    -userdir="$OUT.server_state" \
     >"$OUT.server.log" 2>&1 &
 pid=$!
 cleanup() {

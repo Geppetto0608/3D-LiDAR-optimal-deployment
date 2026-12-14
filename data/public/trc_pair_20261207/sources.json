@@ -1,0 +1,22 @@
+{
+  "nonhyeon": {
+    "bbox": "126.7190,37.3920,126.7335,37.4046",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7190,37.3920,126.7335,37.4046",
+    "sha256": "f2c1c777eab436e282887856c25b54a7e66bfe61bf4823ead39a3ba2301d2a19"
+  },
+  "gajeong": {
+    "bbox": "126.6670,37.5115,126.6815,37.5241",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6670,37.5115,126.6815,37.5241",
+    "sha256": "91769fc96767f7bce85c8aa7529e187ecfeefd7da70a1902fdc7f92f6ec19ada"
+  },
+  "unseo": {
+    "bbox": "126.4830,37.4870,126.4975,37.4996",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.4830,37.4870,126.4975,37.4996",
+    "sha256": "c631a6f3e3ef8f8b182edecde4308fcbeb1424d97fcdbcbb89c6edd01c7b7d39"
+  },
+  "mansu": {
+    "bbox": "126.7315,37.4470,126.7460,37.4596",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7315,37.4470,126.7460,37.4596",
+    "sha256": "c7ad458467a5b1c9a3020026d50ff6d25a75aaf56db90bdcdbd0532e20af0ae9"
+  }
+}

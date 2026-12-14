@@ -1,0 +1,22 @@
+{
+  "cheongna_east": {
+    "bbox": "126.6565,37.5280,126.6710,37.5406",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6565,37.5280,126.6710,37.5406",
+    "sha256": "08ad5dcab67d496d3214925740bfd645c70dcf211721e4e267913d4726b05fe4"
+  },
+  "songdo": {
+    "bbox": "126.6320,37.3850,126.6465,37.3976",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6320,37.3850,126.6465,37.3976",
+    "sha256": "860040926841ac3284d9b651dc4b4a4c9382cbed7b6eb9e34c37a5f7491db5cb"
+  },
+  "bupyeong": {
+    "bbox": "126.7170,37.4850,126.7315,37.4976",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7170,37.4850,126.7315,37.4976",
+    "sha256": "77dc0840f017c39b8a9692bb96ff274bb2592d24fe38cef907bbf5ed9805ecd0"
+  },
+  "gyesan": {
+    "bbox": "126.7200,37.5360,126.7345,37.5486",
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.7200,37.5360,126.7345,37.5486",
+    "sha256": "caa921b8822525c35a859be0344728898431b94c72458022d9542cbd31646fb5"
+  }
+}

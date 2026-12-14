@@ -1,0 +1,17 @@
+{
+  "guwol": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6970,37.4440,126.7115,37.4566",
+    "bbox": "126.6970,37.4440,126.7115,37.4566",
+    "sha256": "713cb9c9f7c0dc61a088c1e6719cf16e211b963f2843778380ec4b48053dc7d0"
+  },
+  "yeonsu": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6720,37.4090,126.6865,37.4216",
+    "bbox": "126.6720,37.4090,126.6865,37.4216",
+    "sha256": "4594cbe0620908f33b8bfc374a7f614731f40e90844147eb5f84abcfbacdb5a1"
+  },
+  "wanjeong": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.6655,37.5850,126.6800,37.5976",
+    "bbox": "126.6655,37.5850,126.6800,37.5976",
+    "sha256": "fbfb1dd3f6ecb5c4446f1f6f1dbd0bdabce9b5411b6ed0cd28c065550c03c81d"
+  }
+}
